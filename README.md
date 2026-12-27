@@ -4,7 +4,9 @@ A star map for studying the Qur'an through Dr. Israr Ahmed's Muntakhab Nisab. Ev
 
 The first visit opens with the surah read phrase by phrase, and each branch grows out of its own words. Every lesson is one story to read from top to bottom. The key words, verses, hadith and scholars are there for a closer look.
 
-**To open it:** double-click `dist/index.html`. It works without the internet.
+**To open it:** https://ansmou.github.io/muntakhab-nisab/
+
+On a computer with the project, `npm run build` makes `dist/index.html`, one file that opens with a double click and works without the internet. Every push to `main` publishes the site by itself.
 
 ## Add a lesson
 
