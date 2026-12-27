@@ -11,7 +11,49 @@
     "arabicReference": "103:1-3",
     "arabic": "وَٱلْعَصْرِ ۝ إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ ۝ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
     "urdu": "",
-    "english": "By time. Humankind is in loss, except those who believe and do good deeds, and urge one another to truth, and urge one another to patience.",
+    "english": "By time, humankind is in loss, except those who believe, and do good deeds, and urge one another to truth, and urge one another to patience.",
+    "story": [
+      {
+        "text": "Picture a man selling ice in the summer sun. Every minute he waits, his stock turns to water. He is losing his profit, and he is also losing the only thing he had to trade with. Your stock is your time. It is melting now, while you read this."
+      },
+      {
+        "text": "Surah Al-Asr calls time as a witness. The word asr holds the feeling of time rushing by, like the late afternoon when the day is nearly gone. Time has watched every nation rise and fall, and this is what it has seen: humankind is in loss."
+      },
+      {
+        "text": "Part of that loss you already know. [We were created into toil](90:4): the bills, the worry over children, the hopes that did not work out. Money does not end it. It only changes the kind of worry. And the toil leads somewhere, because [each of us is working our way towards our Lord, and will meet Him](84:6). [The best of people think of that day and tremble](24:37). [Others will wish they had been dust](78:40)."
+      },
+      {
+        "text": "It is a heavy sentence. Then comes one small word: except. Four things lift a person out of the loss, and each one grows out of the one before it."
+      },
+      {
+        "pillar": "iman",
+        "text": "It starts with faith. Think how a sensible person deals with anything that matters. First they find out what is true, and then they accept it. The prophets told us what our eyes cannot reach: that One made us, and that we will answer to Him. Faith is saying yes to that with the tongue, and becoming sure of it in the heart."
+      },
+      {
+        "pillar": "amal",
+        "text": "When you are sure of something, it shows. Nobody puts a hand into fire, because everybody is certain that it burns. You slow down when you see a policeman at the crossing. In the same way, faith that has reached the heart comes out as good deeds. The Prophet ﷺ said that a man whose neighbour does not feel safe from him does not truly believe."
+      },
+      {
+        "pillar": "haqq",
+        "text": "Goodness does not stay locked inside one person either. Ice cools whatever is near it, and fire warms the room. If you have found something true, you want it for the people you love. So believers urge one another to truth. It can be as small as telling a friend to pay back a loan. At its greatest, it is telling people who made them and what He asks."
+      },
+      {
+        "pillar": "sabr",
+        "text": "And truth is often bitter. Mention that loan to your friend, and you may hear: who asked you? So the fourth thing follows straight after the third. They urge one another to patience. Notice the words \"one another\". Nobody is meant to walk this road alone, and Surah Al-Balad says it again: [believe, then urge one another to patience and to mercy](90:17)."
+      },
+      {
+        "pillar": "iman amal haqq sabr",
+        "text": "So the four are really one thing, growing. Real faith becomes action. Action spreads as truth. Truth asks for patience. That is why nobody can keep two and leave two. If a doctor writes four medicines on one prescription and you drop one of them, what you are taking is no longer the doctor's cure."
+      },
+      {
+        "pillar": "iman amal haqq sabr",
+        "text": "One life shows all four at their fullest. The Prophet ﷺ [searched, and was guided](93:7). He [believed in what was sent down to him](2:285). [His character was great](68:4). Then he called people for twenty-three years, and stayed patient through boycott, stones and the loss of those he loved."
+      },
+      {
+        "text": "This is why the whole map grows from here. The Qur'an says that [its verses were first made firm, and then spelled out in detail](11:1). Al-Asr is like a seed that holds the entire tree. Each star on this map is a place where one of its four words opens up, and in the first of them, Ayat al-Birr, all four open together."
+      }
+    ],
+    "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 1, and his Bayan ul Quran",
     "keyTerms": [
       {
         "arabic": "ٱلْعَصْر",
@@ -31,26 +73,69 @@
     ],
     "quranCrossRefs": [
       {
+        "reference": "11:1",
+        "why": "Short, firm verses came first. The details followed. Al-Asr is one of the firm ones."
+      },
+      {
+        "reference": "54:17",
+        "why": "The heart of the Qur'an is easy to take a lesson from. Its depths have no end."
+      },
+      {
+        "reference": "22:11",
+        "why": "The Qur'an has many words for success, but one main word for its opposite: loss."
+      },
+      {
+        "reference": "90:4",
+        "why": "The first part of the loss. Toil is every person's share, rich or poor."
+      },
+      {
+        "reference": "84:6",
+        "why": "The second part. After the toil comes the meeting, and the questions."
+      },
+      {
+        "reference": "24:37",
+        "why": "Even the best of people live with that day in mind."
+      },
+      {
+        "reference": "78:40",
+        "why": "How heavy that day is: the one who refused the truth will wish to have been dust."
+      },
+      {
         "reference": "90:17",
-        "arabic": "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ",
-        "english": "Then to be one of those who believe, and urge one another to patience, and urge one another to mercy.",
-        "why": "The same call to urge one another, with mercy added."
+        "why": "The same call as Al-Asr, with mercy added."
+      },
+      {
+        "reference": "93:7",
+        "why": "The Prophet ﷺ searched for the truth, and Allah guided him to it."
+      },
+      {
+        "reference": "2:285",
+        "why": "The first of the four in his life: he believed."
+      },
+      {
+        "reference": "68:4",
+        "why": "The second of the four in his life: his character."
       },
       {
         "reference": "31:17",
-        "arabic": "وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ",
-        "english": "Call to what is good, forbid what is wrong, and be patient with whatever befalls you.",
-        "why": "Luqman gives his son the same road."
+        "why": "Luqman also puts patience straight after calling people to good."
+      },
+      {
+        "reference": "2:155",
+        "why": "Whoever takes the road of truth is told in advance that tests will come."
       }
     ],
     "hadith": [
+      {
+        "text": "The Prophet ﷺ said three times: By Allah, he does not believe. They asked: who? He said: the one whose neighbour does not feel safe from his harm.",
+        "source": "Sahih al-Bukhari 6016"
+      },
       {
         "text": "When two Companions met, they would not part until one had recited Surah Al-Asr to the other.",
         "source": "At-Tabarani, quoted by Ibn Kathir on Surah 103"
       }
     ],
     "explanation": {
-      "summary": "Life is like ice melting in a seller's hands. Four things together turn the loss into gain: faith, good deeds, truth and patience.",
       "scholars": [
         {
           "name": "Dr. Israr Ahmed",
@@ -74,38 +159,82 @@
         }
       ]
     },
-    "linkBack": "This is the centre. Every star on the map grows out of these three verses.",
     "opensNext": "ayat-al-birr",
-    "reviewed": false
+    "reviewed": false,
+    "opening": [
+      {
+        "arabic": "وَٱلْعَصْرِ",
+        "english": "By time.",
+        "says": "Time is called as a witness. It has watched every life and every nation, and it is running out for us too."
+      },
+      {
+        "arabic": "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ",
+        "english": "Humankind is in loss.",
+        "says": "Like a seller of ice, we watch the only thing we own melt away. Then comes one word of hope: except."
+      },
+      {
+        "arabic": "إِلَّا ٱلَّذِينَ ءَامَنُوا۟",
+        "english": "Except those who believe,",
+        "says": "First, find out what is true and accept it. This is the first branch, Faith.",
+        "branch": "iman"
+      },
+      {
+        "arabic": "وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ",
+        "english": "and do good deeds,",
+        "says": "If the heart is sure, it shows in the life. Nobody who knows that fire burns puts a hand in it.",
+        "branch": "amal"
+      },
+      {
+        "arabic": "وَتَوَاصَوْا۟ بِٱلْحَقِّ",
+        "english": "and urge one another to truth,",
+        "says": "Good does not stay inside one person. Fire warms the room, and ice cools whatever is near it.",
+        "branch": "haqq"
+      },
+      {
+        "arabic": "وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+        "english": "and urge one another to patience.",
+        "says": "Truth is often bitter to hear. Those who speak it will need patience, and friends to be patient with.",
+        "branch": "sabr"
+      },
+      {
+        "arabic": "",
+        "english": "Four phrases, four branches.",
+        "says": "The surah asks for all four together. Every lesson on this map opens up its words."
+      }
+    ]
   },
   "branches": [
     {
       "id": "iman",
       "title": "Faith",
       "name": "Iman",
-      "arabic": "ءَامَنُوا۟",
-      "line": "What do I hold to be true?"
+      "arabic": "ٱلَّذِينَ ءَامَنُوا۟",
+      "words": "those who believe",
+      "short": "Believe"
     },
     {
       "id": "amal",
       "title": "Good deeds",
       "name": "Amal-e-Saleh",
-      "arabic": "عَمِلُوا۟ ٱلصَّٰلِحَٰتِ",
-      "line": "How does faith show in my life?"
+      "arabic": "وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ",
+      "words": "and do good deeds",
+      "short": "Do good"
     },
     {
       "id": "haqq",
       "title": "Truth",
       "name": "Tawasi bil-Haqq",
-      "arabic": "تَوَاصَوْا۟ بِٱلْحَقِّ",
-      "line": "How do I invite others to it?"
+      "arabic": "وَتَوَاصَوْا۟ بِٱلْحَقِّ",
+      "words": "and urge one another to truth",
+      "short": "Truth"
     },
     {
       "id": "sabr",
       "title": "Patience",
       "name": "Tawasi bis-Sabr",
-      "arabic": "تَوَاصَوْا۟ بِٱلصَّبْرِ",
-      "line": "How do we hold on when it is hard?"
+      "arabic": "وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+      "words": "and urge one another to patience",
+      "short": "Patience"
     }
   ],
   "lessons": [
@@ -122,6 +251,44 @@
       "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
       "urdu": "",
       "english": "You alone we worship; You alone we ask for help. Show us the straight path.",
+      "story": [
+        {
+          "text": "You may have said these seven lines thousands of times, perhaps today, perhaps while thinking about dinner. Slow down for a moment and hear them as one person speaking. It is someone with an honest mind, like Luqman, who has looked at the world and seen that there is One behind it. This is what that heart says next."
+        },
+        {
+          "pillar": "iman",
+          "text": "First comes thanks: [all praise is for Allah, Lord of all the worlds](1:2). When you admire a painting, you are really admiring the painter, so every beautiful thing leads back to Him. He is Rabb, the One who owns each thing and also raises it to what it can become. [Rahman and Rahim](1:3) are two sides of His mercy. One is like a sea in full surge, and the other like a river that never stops. Our own kindness is not like that. After an accident, everyone wants to take home the baby who was left alone, and a week later the feeling has cooled. His mercy surges, and it stays."
+        },
+        {
+          "pillar": "iman",
+          "text": "Then comes the other side: [Master of the Day of Judgement](1:4). Life [was made to test us](67:2), and a test needs a day of results. [On that day nobody else will have any power](40:16). Love comes first in this surah, and being answerable comes right behind it."
+        },
+        {
+          "pillar": "iman amal",
+          "text": "Now the speaker turns. Until this point the words were about Him. Suddenly they are to Him: [You alone we worship, You alone we ask for help](1:5). It is like a handshake. Worship here is wider than prayer and fasting. It means belonging to Him all day long, and [it is what we were made for](51:56). It does not work as [this part yes, that part no](2:85). And it needs love, because a person can be forced to obey and feel nothing but anger."
+        },
+        {
+          "pillar": "amal",
+          "text": "A promise that size makes anyone nervous. The morning adhan sounds, and something inside says: five more minutes. [Whose word will I follow](25:43)? That is why the second half comes in the same breath. You alone we ask for help. I have promised, and I cannot keep it without You."
+        },
+        {
+          "pillar": "iman",
+          "text": "And what does this person ask for? [Show us the straight path](1:6). Reason can bring you to the door. It can tell you that there is a Maker, and that good and evil matter. But how should a husband and wife share a life? What is fair between a worker and an owner, or between one person and a whole society? Each of us looks from our own corner, so the world keeps swinging from one extreme to the other. Only the One who made us all can show the middle, and so [He sent messengers with the truth](7:43)."
+        },
+        {
+          "pillar": "iman",
+          "text": "The path already has people on it: [the prophets, the truthful, the martyrs and the righteous](4:69). There are also [two ways to lose it](1:7). One is to know the truth and refuse it. The other is to miss the way and wander. We ask to be kept from both."
+        },
+        {
+          "pillar": "iman",
+          "text": "The Prophet ﷺ taught us that Allah answers these lines as we say them, and that the last answer is: My servant shall have what he asked for. Turn one page and the reply begins. We ask to be guided, and Al-Baqarah opens: [this is the Book, a guidance](2:2). The whole Qur'an is the answer to this prayer."
+        },
+        {
+          "pillar": "iman",
+          "text": "Al-Asr says that the way out of loss begins with faith. Al-Fatiha is that faith finding its voice. And guidance does not stop at the first step, because [those who accept it are given more](47:17). Next we meet the same kind of person at night, standing under the stars."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 5, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "نَعْبُدُ",
@@ -141,26 +308,145 @@
       ],
       "quranCrossRefs": [
         {
+          "reference": "15:87",
+          "why": "Allah's own name for this surah: the seven that are repeated."
+        },
+        {
+          "reference": "10:57",
+          "why": "The Qur'an heals what is in the heart, and Al-Fatiha is its summary."
+        },
+        {
+          "reference": "17:82",
+          "why": "The same healing, sent down with mercy."
+        },
+        {
+          "reference": "1:2",
+          "why": "Thanks and praise together, for the One who raises everything."
+        },
+        {
+          "reference": "14:39",
+          "why": "Ibrahim says the same words of praise in his old age."
+        },
+        {
+          "reference": "7:43",
+          "why": "The people of Paradise say them too, and thank Him for guidance."
+        },
+        {
+          "reference": "1:3",
+          "why": "Mercy that surges, and mercy that never stops."
+        },
+        {
+          "reference": "2:165",
+          "why": "Believers love Allah more than anything. Love is the base."
+        },
+        {
+          "reference": "74:1-2",
+          "why": "Some people need a warning before they will listen."
+        },
+        {
+          "reference": "26:214",
+          "why": "The Prophet ﷺ was told to warn his own family first."
+        },
+        {
+          "reference": "1:4",
+          "why": "The day of results."
+        },
+        {
+          "reference": "67:2",
+          "why": "Life is a test of who does best."
+        },
+        {
+          "reference": "51:5-6",
+          "why": "The day of results is certain."
+        },
+        {
+          "reference": "40:16",
+          "why": "On that day the kingdom is His alone."
+        },
+        {
+          "reference": "1:5",
+          "why": "The promise, and the call for help to keep it."
+        },
+        {
+          "reference": "51:56",
+          "why": "Why we were made."
+        },
+        {
+          "reference": "2:208",
+          "why": "Come in completely, not halfway."
+        },
+        {
+          "reference": "2:85",
+          "why": "The warning against taking only the parts we like."
+        },
+        {
+          "reference": "23:47",
+          "why": "Pharaoh's people used the same word for people they forced to serve them."
+        },
+        {
+          "reference": "26:22",
+          "why": "Musa uses it for that forced service too. Allah asks for service with love."
+        },
+        {
+          "reference": "25:43",
+          "why": "The first rival is my own wish."
+        },
+        {
+          "reference": "1:6",
+          "why": "The one thing we ask for."
+        },
+        {
+          "reference": "47:17",
+          "why": "Guidance grows in those who take it."
+        },
+        {
+          "reference": "19:76",
+          "why": "The same promise again."
+        },
+        {
           "reference": "4:69",
-          "arabic": "وَمَن يُطِعِ ٱللَّهَ وَٱلرَّسُولَ فَأُو۟لَٰٓئِكَ مَعَ ٱلَّذِينَ أَنْعَمَ ٱللَّهُ عَلَيْهِم مِّنَ ٱلنَّبِيِّۦنَ وَٱلصِّدِّيقِينَ وَٱلشُّهَدَآءِ وَٱلصَّٰلِحِينَ",
-          "english": "Whoever obeys Allah and the Messenger is with those Allah has favoured: the prophets, the truthful, the martyrs and the righteous.",
-          "why": "This names the people whose path we ask for."
+          "why": "The people we ask to walk with."
+        },
+        {
+          "reference": "1:7",
+          "why": "Two ways to lose the path."
+        },
+        {
+          "reference": "93:7",
+          "why": "To be searching is no shame. The Prophet ﷺ searched, and was guided."
+        },
+        {
+          "reference": "2:61",
+          "why": "What came of knowing the truth and turning away."
+        },
+        {
+          "reference": "57:27",
+          "why": "Good intentions can also go too far, as with monks who gave up normal life."
         },
         {
           "reference": "2:2",
-          "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
-          "english": "This is the Book in which there is no doubt, a guidance for those who are mindful of Allah.",
-          "why": "We ask for guidance, and the next surah opens with the answer."
+          "why": "The answer to our prayer begins."
         }
       ],
       "hadith": [
         {
           "text": "Allah says: I have divided the prayer into two halves between Me and My servant, and My servant shall have what he asks for.",
           "source": "Sahih Muslim 395"
+        },
+        {
+          "text": "There is no prayer for the one who does not recite the Opening of the Book.",
+          "source": "Sahih al-Bukhari 756"
+        },
+        {
+          "text": "Purity is half of faith, and \"all praise is for Allah\" fills the scale.",
+          "source": "Sahih Muslim 223"
+        },
+        {
+          "text": "The Prophet ﷺ took Mu'adh by the hand and taught him to say after every prayer: My Lord, help me to remember You, to thank You and to worship You well.",
+          "source": "Sunan an-Nasa'i 1303"
         }
       ],
       "explanation": {
-        "summary": "Think of a handshake. The servant makes a promise, then asks at once for the help to keep it. The help we ask for is guidance.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -179,7 +465,6 @@
           }
         ]
       },
-      "linkBack": "Al-Asr begins the way out of loss with faith. Al-Fatiha puts that faith into words, and asks to be led on.",
       "opensNext": "aal-e-imran",
       "reviewed": false
     },
@@ -196,6 +481,44 @@
       "arabic": "إِنَّ فِى خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ لَءَايَٰتٍۢ لِّأُو۟لِى ٱلْأَلْبَٰبِ",
       "urdu": "",
       "english": "In the creation of the heavens and the earth, and in the turning of night and day, there are signs for people of understanding.",
+      "story": [
+        {
+          "text": "One night the Prophet ﷺ prayed and wept until dawn. Bilal came to call him for the morning prayer and asked him why. He said that verses had been sent down to him that night, so how could he not weep? These are those verses. They follow a thinking person, step by step, from the sky overhead to a prayer in the heart."
+        },
+        {
+          "pillar": "iman",
+          "text": "Most of us were given our faith by our parents, along with our name. That is a gift. But faith has to go deeper than the tongue, until the heart is sure. This passage shows a person getting there with open eyes."
+        },
+        {
+          "pillar": "iman",
+          "text": "It begins with looking. [In the heavens and the earth, and in night following day, there are signs](3:190). You know how an old handkerchief at the bottom of a suitcase can bring back a friend you had not thought of for years? Nobody proves the friend to you. You simply remember. That is how a sign works. [The world is full of them, and so are you](41:53), and in another place the Qur'an gives [a longer list: ships, rain, winds, clouds](2:164)."
+        },
+        {
+          "pillar": "iman",
+          "text": "Now they have found the loose end of the tangled thread, and they do not let go of it. [They remember Allah standing, sitting and lying down, and they keep on thinking](3:191). These two are the wheels of one cart. With only one of them, you go round in circles."
+        },
+        {
+          "pillar": "iman",
+          "text": "The thinking leads somewhere. If not even a blade of grass is pointless, am I? Honest people struggle to pay the rent while cheats live well. [Good and bad are not equal](41:34), so [would Allah treat them the same](68:35-36)? There must be a day when it is all put right. And so thinking turns into prayer: our Lord, You did not make this for nothing. Save us from the Fire."
+        },
+        {
+          "pillar": "iman",
+          "text": "Then a voice reaches them. [We heard someone calling us to faith, and we believed](3:193). They do not hesitate, because the prophet is saying what their own heart was trying to say. Abu Bakr was like that. [Others wept the moment they heard](5:83). It is like someone who already has wudu and is only waiting for the adhan."
+        },
+        {
+          "pillar": "iman",
+          "text": "They ask for their faults to be forgiven, and [for the promise to come true](3:194). The answer comes at once: [I will not let the work of any of you be lost, man or woman](3:195)."
+        },
+        {
+          "pillar": "amal sabr",
+          "text": "Look at who these thinkers turn out to be. They left their homes. They were driven out and hurt. They stood their ground, and some were killed. The faith that began under the stars had become deeds and patience. So Al-Asr's first word and its last are both here in the open, and the two in between are understood."
+        },
+        {
+          "pillar": "iman",
+          "text": "We work all our lives and hope for something back, from an employer, even from our children, and sometimes it does not come. What is done for Allah is never lost. But what was it that lit up inside such a person? The next star looks into the heart and finds a lamp."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 6, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "ءَايَٰت",
@@ -215,26 +538,81 @@
       ],
       "quranCrossRefs": [
         {
-          "reference": "10:6",
-          "arabic": "إِنَّ فِى ٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ وَمَا خَلَقَ ٱللَّهُ فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَتَّقُونَ",
-          "english": "In the turning of night and day, and in all that Allah has created in the heavens and the earth, there are signs for people who are mindful of Him.",
-          "why": "The same signs, for the same kind of heart."
+          "reference": "3:190",
+          "why": "The first step: look, and see signs."
         },
         {
-          "reference": "38:29",
-          "arabic": "كِتَٰبٌ أَنزَلْنَٰهُ إِلَيْكَ مُبَٰرَكٌۭ لِّيَدَّبَّرُوٓا۟ ءَايَٰتِهِۦ وَلِيَتَذَكَّرَ أُو۟لُوا۟ ٱلْأَلْبَٰبِ",
-          "english": "A blessed Book We have sent down to you, so that they may ponder its verses, and people of understanding may take it to heart.",
-          "why": "The same people read the sky and the Book."
+          "reference": "2:164",
+          "why": "A longer list of the same signs."
+        },
+        {
+          "reference": "41:53",
+          "why": "Signs far away, and signs inside us."
+        },
+        {
+          "reference": "67:14",
+          "why": "The One who made it must know it."
+        },
+        {
+          "reference": "3:191",
+          "why": "Remembering and thinking, side by side, and where they lead."
+        },
+        {
+          "reference": "3:192",
+          "why": "Reason's conclusion becomes a prayer."
+        },
+        {
+          "reference": "31:16",
+          "why": "Luqman saw it too: no deed is ever lost."
+        },
+        {
+          "reference": "41:34",
+          "why": "Good and bad are not the same."
+        },
+        {
+          "reference": "68:35-36",
+          "why": "Would the obedient and the guilty be treated alike?"
+        },
+        {
+          "reference": "29:64",
+          "why": "The next life is the real life."
+        },
+        {
+          "reference": "1:6",
+          "why": "Reason finds Allah, and then needs to be shown the way."
+        },
+        {
+          "reference": "3:193",
+          "why": "The call comes, and they answer at once."
+        },
+        {
+          "reference": "92:17-21",
+          "why": "Said to be about Abu Bakr, who never hesitated."
+        },
+        {
+          "reference": "5:83",
+          "why": "Others whose eyes filled with tears when they recognised the truth."
+        },
+        {
+          "reference": "3:194",
+          "why": "They ask for what was promised."
+        },
+        {
+          "reference": "3:195",
+          "why": "The answer: nothing you do is lost."
         }
       ],
       "hadith": [
         {
           "text": "Ibn Abbas saw the Prophet ﷺ rise in the last third of the night, look up at the sky and recite this verse. Then he stood in prayer.",
           "source": "Sahih al-Bukhari 4569"
+        },
+        {
+          "text": "Bilal asked the Prophet ﷺ why he had wept that night. He said: What could keep me from weeping, when tonight these verses came down to me? How sad for the one who recites them and does not think about them.",
+          "source": "Ibn Marduwyah, quoted by Ibn Kathir on 3:190"
         }
       ],
       "explanation": {
-        "summary": "Look up. Remember. Think. The sky leads to its Maker, and its order tells us that life has a purpose and an answer to give.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -253,7 +631,6 @@
           }
         ]
       },
-      "linkBack": "The first way out of loss is faith. Here faith grows with open eyes, from the sky above to a prayer in the heart.",
       "opensNext": "an-nur",
       "reviewed": false
     },
@@ -270,6 +647,43 @@
       "arabic": "ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ مَثَلُ نُورِهِۦ كَمِشْكَوٰةٍۢ فِيهَا مِصْبَاحٌ ۖ ٱلْمِصْبَاحُ فِى زُجَاجَةٍ ۖ ٱلزُّجَاجَةُ كَأَنَّهَا كَوْكَبٌۭ دُرِّىٌّۭ",
       "urdu": "",
       "english": "Allah is the Light of the heavens and the earth. His light is like a niche with a lamp in it. The lamp is in a glass, and the glass is like a shining star.",
+      "story": [
+        {
+          "text": "The last lesson watched faith being born. This one opens the heart and looks at it. What the Qur'an shows us there is a lamp."
+        },
+        {
+          "pillar": "iman",
+          "text": "Some things are too fine to say straight out, so [Allah gives us a picture](24:35). Imagine the small arch in an old wall where a lamp used to stand. That is the chest. In it is the lamp, the heart. Around the flame is clear glass, so that the wind cannot shake it. The oil comes from an olive tree that stands alone in the open, with the sun on it from morning until evening. It is so pure that it almost glows before the fire touches it."
+        },
+        {
+          "pillar": "iman",
+          "text": "In this reading, which comes from Companions such as Ubayy ibn Ka'b and Ibn Abbas, the oil is the good nature you were born with. In some people it has grown thick with dust, and it needs a wick and some patience. In others it is like petrol, waiting for a spark. Then revelation comes near, and it catches: light upon light. They are the people who [heard the call and believed](3:193)."
+        },
+        {
+          "pillar": "iman",
+          "text": "What does the light do? Think of a bright room when the power goes. Your eyes still work, and you cannot see a thing. Faith is the power coming back. The big questions begin to take shape: where I came from, why I am here, what is right, what death is. [Allah brings those who believe out of the darkness into the light](2:257)."
+        },
+        {
+          "pillar": "amal",
+          "text": "And a lamp shines outwards. You find these people in [the houses of Allah, morning and evening](24:36). You also find them at work. [Neither trade nor sale distracts them from remembering Him, from prayer and from giving](24:37). You know the moment. The adhan sounds in the middle of a deal, and a voice says: let me just close this first. They own the shop, and the shop does not own them. Even so they are not proud, and they still think of the Day when hearts turn over. [Allah will repay them by the best of what they did, and then give more, without counting](24:38)."
+        },
+        {
+          "pillar": "amal",
+          "text": "Then the passage turns the lamp off, because light is best understood against the dark. First, a mirage. Somebody builds a hospital and gives freely, but it is all for votes, for a tax break, or for a name on the wall. From a distance it looks like water. [He arrives thirsty and finds nothing there, except Allah and the account](24:39). Ayat al-Birr already told us that [goodness has its root in faith](2:177). Without that root, deeds are [dust in the air](25:23), or [ash on a stormy day](14:18)."
+        },
+        {
+          "text": "The last picture goes deeper still: [a dark sea, wave above wave, cloud above that, and a hand held up that cannot be seen](24:40). Here a person has even stopped pretending to be good. It would be easy to say that this is about other people. But every heart has hours when its lamp burns low."
+        },
+        {
+          "pillar": "haqq",
+          "text": "So whoever has some of this light has a duty. The Qur'an was sent [to bring people out of darkness into light](57:9), and nobody with a lamp should sit and watch a friend stumble. The Prophet ﷺ himself kept asking for more: light in his heart, light in his sight, light in his hearing."
+        },
+        {
+          "pillar": "iman",
+          "text": "Al-Asr says \"except those who believe\". Now you have seen what that looks like from the inside. The next star steps back out into the day, and asks what such a person does between waking and sleeping."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 7, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "مِشْكَوٰة",
@@ -289,26 +703,161 @@
       ],
       "quranCrossRefs": [
         {
-          "reference": "42:52",
-          "arabic": "مَا كُنتَ تَدْرِى مَا ٱلْكِتَٰبُ وَلَا ٱلْإِيمَٰنُ وَلَٰكِن جَعَلْنَٰهُ نُورًۭا نَّهْدِى بِهِۦ مَن نَّشَآءُ مِنْ عِبَادِنَا",
-          "english": "You did not know what the Book was, nor what faith was. But We made it a light by which We guide whom We will.",
-          "why": "Here revelation itself is called a light."
+          "reference": "24:35",
+          "why": "The lamp: nature and revelation, light upon light."
         },
         {
-          "reference": "57:12",
-          "arabic": "يَوْمَ تَرَى ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ يَسْعَىٰ نُورُهُم بَيْنَ أَيْدِيهِمْ وَبِأَيْمَٰنِهِم",
-          "english": "On the day you see the believing men and women, their light shining before them and on their right.",
-          "why": "The light held now is the light that leads the way then."
+          "reference": "16:44",
+          "why": "The Prophet ﷺ was sent to explain the Book, because we need the explaining."
+        },
+        {
+          "reference": "6:1",
+          "why": "Allah made darkness and light, so this light is something He gives."
+        },
+        {
+          "reference": "2:257",
+          "why": "What faith does: it brings people out of the dark."
+        },
+        {
+          "reference": "33:45-46",
+          "why": "The Prophet ﷺ is called a lamp that gives light."
+        },
+        {
+          "reference": "98:1-3",
+          "why": "A messenger and a pure Book together make the truth clear."
+        },
+        {
+          "reference": "49:7",
+          "why": "Faith made beautiful in the heart."
+        },
+        {
+          "reference": "49:14",
+          "why": "Saying \"we believe\" comes first. Then faith has to enter the heart."
+        },
+        {
+          "reference": "3:193",
+          "why": "People whose oil was ready believed as soon as they heard."
+        },
+        {
+          "reference": "94:1",
+          "why": "The chest opened wide: light filling the niche."
+        },
+        {
+          "reference": "24:36",
+          "why": "Where the light gathers: the houses of Allah."
+        },
+        {
+          "reference": "2:127",
+          "why": "To raise such a house can mean to build it, as Ibrahim and Ismail did."
+        },
+        {
+          "reference": "2:125",
+          "why": "It also means to keep it clean."
+        },
+        {
+          "reference": "72:18",
+          "why": "And to keep it for Allah alone."
+        },
+        {
+          "reference": "20:14",
+          "why": "Prayer is a way of remembering Him."
+        },
+        {
+          "reference": "15:9",
+          "why": "The Qur'an is itself called the Reminder."
+        },
+        {
+          "reference": "11:120",
+          "why": "It brings truth, advice and a reminder."
+        },
+        {
+          "reference": "17:78",
+          "why": "Prayer through the day, from noon to night and at dawn."
+        },
+        {
+          "reference": "24:37",
+          "why": "Busy people whose hearts are not for sale."
+        },
+        {
+          "reference": "63:9",
+          "why": "Do not let wealth and children make you forget."
+        },
+        {
+          "reference": "2:177",
+          "why": "Giving is more than zakat, and all goodness starts with faith."
+        },
+        {
+          "reference": "73:17",
+          "why": "A day that turns children's hair grey."
+        },
+        {
+          "reference": "24:38",
+          "why": "Paid by their best, and then given more."
+        },
+        {
+          "reference": "16:96-97",
+          "why": "The same promise, for men and women who believe."
+        },
+        {
+          "reference": "11:114",
+          "why": "Good deeds wipe away bad ones."
+        },
+        {
+          "reference": "3:195",
+          "why": "The other side of the same people: they also struggle and stay patient."
+        },
+        {
+          "reference": "24:39",
+          "why": "First darkness: good deeds that were a mirage."
+        },
+        {
+          "reference": "18:49",
+          "why": "The record leaves nothing out."
+        },
+        {
+          "reference": "99:7-8",
+          "why": "Not even an atom's weight."
+        },
+        {
+          "reference": "25:23",
+          "why": "Deeds without faith, blown about like dust."
+        },
+        {
+          "reference": "14:18",
+          "why": "Or like ash in a storm."
+        },
+        {
+          "reference": "22:11",
+          "why": "The one who serves Allah only while things go well."
+        },
+        {
+          "reference": "9:100",
+          "why": "The ones who were first to answer, and those who followed them well."
+        },
+        {
+          "reference": "57:9",
+          "why": "Why revelation is sent: to bring people into light."
+        },
+        {
+          "reference": "24:40",
+          "why": "The last darkness, where nothing can be seen."
         }
       ],
       "hadith": [
         {
           "text": "In his night prayer the Prophet ﷺ asked: O Allah, place light in my heart, light in my sight and light in my hearing.",
           "source": "Sahih al-Bukhari 6316"
+        },
+        {
+          "text": "Seven kinds of people will be shaded by Allah on the Day when there is no other shade. One is a person whose heart is attached to the mosques.",
+          "source": "Sahih al-Bukhari 660 and Sahih Muslim 1031"
+        },
+        {
+          "text": "None of you truly believes until he loves for his brother what he loves for himself.",
+          "source": "Sahih al-Bukhari 13 and Sahih Muslim 45"
         }
       ],
       "explanation": {
-        "summary": "Picture an old lamp. In Dr. Israr's reading the chest is the niche and the heart is the lamp. The oil almost glows already. Then revelation touches it: light upon light.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -327,7 +876,6 @@
           }
         ]
       },
-      "linkBack": "Al-Asr says \"except those who believe\". An-Nur lets us look inside that belief, and shows a lamp being lit.",
       "opensNext": "al-muminun",
       "reviewed": false
     },
@@ -344,6 +892,39 @@
       "arabic": "لَّيْسَ ٱلْبِرَّ أَن تُوَلُّوا۟ وُجُوهَكُمْ قِبَلَ ٱلْمَشْرِقِ وَٱلْمَغْرِبِ وَلَٰكِنَّ ٱلْبِرَّ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ وَٱلْمَلَٰٓئِكَةِ وَٱلْكِتَٰبِ وَٱلنَّبِيِّۦنَ وَءَاتَى ٱلْمَالَ عَلَىٰ حُبِّهِۦ",
       "urdu": "",
       "english": "Goodness is not that you turn your faces to the east or the west. Goodness is to believe in Allah and the Last Day, the angels, the Book and the prophets, and to give wealth away though it is loved.",
+      "story": [
+        {
+          "text": "Ask ten people what a good person is, and you will get ten answers. The trader tells you he prays and has been on hajj, and says nothing about his accounts. The office worker says goodness is doing your job properly, and that prayer is a private matter. Even a thief will mention the poor family he helps. Everybody keeps a small list of their own goodness, because the heart needs one as much as the body needs food."
+        },
+        {
+          "text": "This verse came when people were busy arguing about which way to face in prayer. It does not call the direction worthless. It says that goodness is far bigger than its outer shape, and then it draws the whole picture. The word is birr, and it is close to the Arabic word for dry land. Think of stepping off a rolling boat onto the shore. That is the calm real goodness gives."
+        },
+        {
+          "pillar": "iman",
+          "text": "The picture starts inside, with what a person believes. In Al-Asr, faith was one word, like a closed bud. Here the bud opens into five petals: Allah, the Last Day, the angels, the Book and the prophets. What does this have to do with being good? We all know right from wrong, because [that knowledge was placed in every soul](91:7-8). The hard part is doing right when it costs you. Love of Allah pulls you towards it. Knowing that you will be asked keeps you steady on the days when love is weak. And the angels, the Book and the prophets together gave us a balanced human example to follow, so that we are not left to our moods."
+        },
+        {
+          "pillar": "amal",
+          "text": "Then goodness steps outside, and the first thing it touches is somebody else's need. Before prayer is even mentioned, the verse speaks of giving money away while you still love it: to relatives, orphans, the poor, the stranded traveller, the one who asks, and the one whose neck is trapped, in slavery then and perhaps in debt today. [You will never reach goodness until you give from what you love](3:92). The coat you were already tired of is not what this means. Elsewhere the Qur'an calls it [the steep road](90:11-16): to free a captive, or to feed an orphan on a hungry day. And it promises that [giving makes the road easy](92:5-7), while [holding back makes it hard](92:8-10)."
+        },
+        {
+          "pillar": "amal",
+          "text": "Prayer and zakat come next, and they keep the first two alive. [Prayer is for remembering Allah](20:14), so it waters faith before it can dry out. Zakat is the first push that opens a closed hand, and after the first push, giving is easier. Then come promises. A job is a promise. So is a sale, and so is a marriage. [Every promise will be asked about](17:34). Imagine a town where people simply did what they said."
+        },
+        {
+          "pillar": "sabr",
+          "text": "Last of all comes patience, and here the verse raises its voice: especially those who are patient in poverty, in pain, and in the thick of battle. This goodness does not run away to a cave. It stays in the middle of life and stands up to what is wrong, even [when life itself is the price](2:154). For those who hold on there is [good news, and mercy from their Lord](2:155-157)."
+        },
+        {
+          "pillar": "haqq",
+          "text": "Did you notice that one of Al-Asr's four seems to be missing? Urging others to truth is never named here, and yet it is present. People who believe like this, give like this and keep their word like this do not face danger for pride or for land. They do it for the truth, [side by side, like one solid wall](61:4)."
+        },
+        {
+          "pillar": "iman amal haqq sabr",
+          "text": "So read the verse once more from the beginning. Faith is the root. Care, prayer and honesty are the branches. Patience holds the tree up in the storm. It is Al-Asr again, with every bud open, and it ends by saying: these are the people who are true. Next, the same four come back in the softest voice of all, a father talking to his son."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 2, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "ٱلْبِرّ",
@@ -363,26 +944,89 @@
       ],
       "quranCrossRefs": [
         {
-          "reference": "49:15",
-          "arabic": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ ثُمَّ لَمْ يَرْتَابُوا۟ وَجَٰهَدُوا۟ بِأَمْوَٰلِهِمْ وَأَنفُسِهِمْ فِى سَبِيلِ ٱللَّهِ",
-          "english": "The believers are those who believe in Allah and His Messenger, then never doubt, and strive with their wealth and their lives in the way of Allah.",
-          "why": "Faith and action, side by side again."
+          "reference": "2:115",
+          "why": "East and west both belong to Allah. The question of direction runs behind this verse."
         },
         {
-          "reference": "59:9",
-          "arabic": "وَيُؤْثِرُونَ عَلَىٰٓ أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌۭ",
-          "english": "They put others before themselves, even when they are in need.",
-          "why": "The giving goes one step further."
+          "reference": "91:7-8",
+          "why": "Every soul already knows right from wrong."
+        },
+        {
+          "reference": "3:92",
+          "why": "The test of giving: is it something you love?"
+        },
+        {
+          "reference": "92:4",
+          "why": "People work hard, but for very different ends."
+        },
+        {
+          "reference": "92:5-7",
+          "why": "The road to ease begins with giving."
+        },
+        {
+          "reference": "92:8-10",
+          "why": "The road to hardship begins with holding back."
+        },
+        {
+          "reference": "90:8-10",
+          "why": "We were given eyes, a tongue and a choice of two roads."
+        },
+        {
+          "reference": "90:11-16",
+          "why": "The steep road is caring for people who are trapped or hungry."
+        },
+        {
+          "reference": "90:17",
+          "why": "After that care come faith, patience and mercy. It is very close to Al-Asr."
+        },
+        {
+          "reference": "24:35",
+          "why": "Care for people first, then conscious faith on top of it: light upon light."
+        },
+        {
+          "reference": "2:219",
+          "why": "How much to give freely? Whatever you can spare."
+        },
+        {
+          "reference": "20:14",
+          "why": "Why prayer comes here: it keeps faith fresh."
+        },
+        {
+          "reference": "17:34",
+          "why": "Every promise will be asked about."
+        },
+        {
+          "reference": "2:154",
+          "why": "Those who give their lives in the way of Allah are alive."
+        },
+        {
+          "reference": "2:155-157",
+          "why": "Good news, blessings and mercy for those who hold on."
+        },
+        {
+          "reference": "61:4",
+          "why": "Standing together for truth, like one wall."
         }
       ],
       "hadith": [
         {
-          "text": "The Prophet ﷺ was asked about goodness. He said: Goodness is good character.",
-          "source": "Sahih Muslim 2553"
+          "text": "Actions are judged by their intentions.",
+          "source": "Sahih al-Bukhari 1 and Sahih Muslim 1907"
+        },
+        {
+          "text": "On the Day of Judgement Allah will say: I was ill and you did not visit Me. The servant will ask how that could be. Allah will say: My servant was ill. Had you visited him, you would have found Me with him.",
+          "source": "Sahih Muslim 2569"
+        },
+        {
+          "text": "Three men wanted to pray all night, fast every day and never marry. The Prophet ﷺ told them: I sleep and I pray, I fast and I stop, and I marry. Whoever turns away from my way is not of me.",
+          "source": "Sahih al-Bukhari 5063"
+        },
+        {
+          "text": "Whoever is deprived of gentleness is deprived of good.",
+          "source": "Sahih Muslim 2592"
         }
       ],
       "explanation": {
-        "summary": "Think of a tree. Faith is the root, out of sight. Care for people is the first fruit. Then come prayer, charity, kept promises and patience.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -401,7 +1045,6 @@
           }
         ]
       },
-      "linkBack": "Faith at the root, good deeds as the fruit, and patience to the end. Al-Asr opens up inside a single verse.",
       "opensNext": "luqman",
       "reviewed": false
     },
@@ -418,6 +1061,40 @@
       "arabic": "يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
       "urdu": "",
       "english": "My dear son, establish prayer, call to what is good, forbid what is wrong, and be patient with whatever befalls you. That takes firm resolve.",
+      "story": [
+        {
+          "text": "If you had one last talk with your child, what would you say? People with a business leave instructions about the business. Luqman left the best thinking of his whole life. As Dr. Israr tells it, he was a carpenter, and he was neither a prophet nor a follower of one. That is what makes this passage so moving. It shows how far a clean heart and an honest mind can walk, and they arrive at the same four things as Al-Asr."
+        },
+        {
+          "pillar": "iman",
+          "text": "[Allah gave Luqman wisdom, and wisdom began with being thankful](31:12). Think of how thanks grows up along with us. A small child thanks the hand that feeds it. Later you see what your parents did, then your teachers, then your country. Then you look at the sun, the rain and the soil, and wonder who is behind them. An honest mind keeps asking until its thanks reaches Allah. [Wisdom like that is a great gift](2:269)."
+        },
+        {
+          "pillar": "iman",
+          "text": "So the first thing he says is: my dear son, [do not give Allah any partners. That is a great wrong](31:13). To wrong something is to put it where it does not belong, and nothing is more out of place than giving the Maker's seat to something He made. It does not have to be a statue. It can be money, or fame, or [simply whatever I want](25:43). The Qur'an warns that [people can believe in Allah and still mix something in](12:106), so this is a heart to keep checking."
+        },
+        {
+          "pillar": "amal",
+          "text": "Then something tender happens. In the middle of the father's advice, Allah Himself speaks and adds [the right of parents](31:14). Perhaps Luqman was too shy to ask for his own. The Qur'an puts these two together [again](2:83) and [again](17:23): Allah first, then your mother and father. The mother is mentioned on her own, for the weakness upon weakness she carried. And if parents ever push you towards wrong, [you do not obey them in that, and you still stay kind](31:15)."
+        },
+        {
+          "pillar": "iman amal",
+          "text": "Next he tells his son that nothing is ever lost. [If a deed is as small as a mustard seed, and hidden inside a rock, Allah will bring it out](31:16). Life here can be unfair. Kind people go hungry and cruel people do well. But wheat grows from wheat and barley from barley, so good and evil must each have their own harvest, if not here, then in another life. [An atom's weight of good will be seen, and an atom's weight of evil](99:7-8). So pray, my son, and stay close to the One you have found. [Prayer holds you back from what is shameful](29:45)."
+        },
+        {
+          "pillar": "haqq",
+          "text": "Once you have found something good, share it: [call people to what is right, and speak up against what is wrong](31:17). The Qur'an's word for right means \"well known\", and its word for wrong means \"strange\", because the heart recognises both. Every garden needs this. If nobody pulls out the weeds, they eat the food of the flowers. It is what [the best community was raised up to do](3:110), and it [begins with yourself](2:44)."
+        },
+        {
+          "pillar": "sabr",
+          "text": "Few people enjoy being corrected. So the very next words are: be patient with whatever comes to you. That takes a firm heart, and it also takes good manners. [Do not turn your cheek away from people, or walk as if you owned the earth](31:18). [Walk at a steady pace and lower your voice](31:19). A person usually shouts when the argument is weak."
+        },
+        {
+          "pillar": "iman amal haqq sabr",
+          "text": "Now put the two side by side. Al-Asr says faith, and Luqman says one God. Al-Asr says good deeds, and here they are parents and prayer. Al-Asr says truth, and he says call to what is right. And patience is patience in both. A wise old man, thinking honestly, was led to what the Qur'an sends down in a single surah. One question is left. What happens to people who take hold of this and never let go? Fussilat answers it."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 3, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "ٱلْحِكْمَة",
@@ -437,26 +1114,133 @@
       ],
       "quranCrossRefs": [
         {
-          "reference": "17:23",
-          "arabic": "وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا",
-          "english": "Your Lord has decreed that you worship none but Him, and be kind to parents.",
-          "why": "Allah first, then parents: the same order as Luqman."
+          "reference": "31:12",
+          "why": "Wisdom shows first of all as thanks."
         },
         {
-          "reference": "6:82",
-          "arabic": "ٱلَّذِينَ ءَامَنُوا۟ وَلَمْ يَلْبِسُوٓا۟ إِيمَٰنَهُم بِظُلْمٍ أُو۟لَٰٓئِكَ لَهُمُ ٱلْأَمْنُ وَهُم مُّهْتَدُونَ",
-          "english": "Those who believe and do not mix their belief with wrong: safety is theirs, and they are rightly guided.",
-          "why": "The Prophet ﷺ explained this \"wrong\" with Luqman's words."
+          "reference": "2:269",
+          "why": "Wisdom is a gift, and a very great one."
+        },
+        {
+          "reference": "35:10",
+          "why": "Good words rise, and good deeds lift them. In the same way, clear thinking lifts what the heart already knows."
+        },
+        {
+          "reference": "31:13",
+          "why": "Luqman's first advice: no partners for Allah."
+        },
+        {
+          "reference": "4:48",
+          "why": "Why it is so serious: this is the one wrong Allah does not forgive if a person dies holding on to it."
+        },
+        {
+          "reference": "4:116",
+          "why": "The same warning again. Such a person has strayed very far."
+        },
+        {
+          "reference": "12:106",
+          "why": "It can hide inside people who do believe."
+        },
+        {
+          "reference": "19:88-92",
+          "why": "To say that Allah has a son is so grave that the heavens could almost split."
+        },
+        {
+          "reference": "28:88",
+          "why": "Call on nobody else beside Him."
+        },
+        {
+          "reference": "25:43",
+          "why": "A person's own desire can become their god."
+        },
+        {
+          "reference": "45:23",
+          "why": "The same warning in another surah."
+        },
+        {
+          "reference": "31:14",
+          "why": "Parents come straight after Allah, and the mother is named on her own."
+        },
+        {
+          "reference": "2:83",
+          "why": "Allah first, then parents: in the promise taken from the Children of Israel."
+        },
+        {
+          "reference": "4:36",
+          "why": "Allah first, then parents, then everyone around you."
+        },
+        {
+          "reference": "6:151",
+          "why": "Allah first, then parents: at the head of the great commands."
+        },
+        {
+          "reference": "17:23",
+          "why": "Allah first, then parents: worship only Him, and be good to them."
+        },
+        {
+          "reference": "31:15",
+          "why": "Where obeying parents stops, and where kindness to them does not."
+        },
+        {
+          "reference": "31:16",
+          "why": "No deed is too small or too hidden to be brought out."
+        },
+        {
+          "reference": "99:7-8",
+          "why": "The same truth, weighed by the atom."
+        },
+        {
+          "reference": "29:45",
+          "why": "What prayer does for the one who prays."
+        },
+        {
+          "reference": "31:17",
+          "why": "Truth and patience, one after the other, as in Al-Asr."
+        },
+        {
+          "reference": "3:110",
+          "why": "A whole community exists to call to what is right."
+        },
+        {
+          "reference": "2:44",
+          "why": "Do not preach to others and forget yourself."
+        },
+        {
+          "reference": "31:18",
+          "why": "Humility towards people."
+        },
+        {
+          "reference": "17:37",
+          "why": "You cannot split the earth or reach the mountains, so why strut?"
+        },
+        {
+          "reference": "31:19",
+          "why": "A steady walk and a low voice."
+        },
+        {
+          "reference": "25:67",
+          "why": "The same balance in how you spend."
         }
       ],
       "hadith": [
         {
+          "text": "A man asked who most deserved his good company. The Prophet ﷺ said: your mother. He asked again, and again, and the answer was: your mother. The fourth time he said: your father.",
+          "source": "Sahih al-Bukhari 5971 and Sahih Muslim 2548"
+        },
+        {
           "text": "The Companions were worried: who has never done wrong? The Prophet ﷺ told them it meant what Luqman told his son: to give partners to Allah is a great wrong.",
           "source": "Sahih al-Bukhari 4776"
+        },
+        {
+          "text": "Whoever does not thank people does not thank Allah.",
+          "source": "Jami at-Tirmidhi 1954"
+        },
+        {
+          "text": "Whoever sees something wrong should change it with his hand. If he cannot, then with his tongue. If he cannot, then with his heart, and that is the weakest faith.",
+          "source": "Sahih Muslim 49"
         }
       ],
       "explanation": {
-        "summary": "A father hands his son a small map: know your Lord, honour your parents, pray, stand for good, be patient, and walk humbly.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -475,7 +1259,6 @@
           }
         ]
       },
-      "linkBack": "Al-Asr, spoken by a father. One God is faith, prayer and parents are good deeds, calling to good is truth, and patience is patience.",
       "opensNext": "fussilat",
       "reviewed": false
     },
@@ -492,6 +1275,43 @@
       "arabic": "قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ ۝ ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ",
       "urdu": "",
       "english": "Successful indeed are the believers, who are humble in their prayers.",
+      "story": [
+        {
+          "text": "Al-Asr spoke of loss. This surah opens with the opposite: [the believers have succeeded](23:1). The word for success comes from splitting something open. In Arabic a farmer is a fallah, because he opens the earth. Think of a mango stone. The whole tree is inside it, but it is shut in, and something has to crack before the green can come out."
+        },
+        {
+          "text": "You are like that too. You say my hand, my face, my body. So who is the \"I\" that they belong to? The Qur'an says we were [made in the best of forms, and can fall to the lowest](95:4-6). We are [honoured](17:70), and we are also [weak](4:28) and [in a hurry](21:37). Look inside and you will find both. One voice [pushes us towards wrong](12:53), and another [blames us afterwards](75:2). Success is when the better one breaks through, and these verses are the daily plan for it."
+        },
+        {
+          "pillar": "amal",
+          "text": "The plan begins with prayer, [with a heart that is humble and still](23:2). Throw a ball of sand at a window and it falls apart. Bake the same sand into a brick and it holds together. Prayer does the baking. It is also the fire you come to when you are cold. Five times a day, faith that has cooled down is warmed again."
+        },
+        {
+          "pillar": "amal",
+          "text": "Next, [they turn away from what is useless](23:3). That is wider than sin. It is the evening that went into a phone and left nothing behind. Here Dr. Israr goes back to the first word of Al-Asr: by time. The ice is melting. When you are sure that [the next life is the real one](29:64), an hour starts to feel like money."
+        },
+        {
+          "pillar": "amal",
+          "text": "Then [they keep on purifying themselves](23:4). A gardener pulls out the weeds so that the plant can breathe. The toughest weed is love of money, [the feeling that it will keep us alive for ever](104:2-3). The way to pull it out is to give, starting with [something you love](3:92)."
+        },
+        {
+          "pillar": "amal",
+          "text": "Then [they guard their private life](23:5-7). Some people have called desire evil, and others have given it no limits. The Qur'an does neither. Within what is lawful there is no blame, and beyond that there is a line. It protects the family, and everything else in society stands on the family."
+        },
+        {
+          "pillar": "amal haqq",
+          "text": "The next two face other people: [they look after what they are trusted with, and they keep their word](23:8). A friend's secret is a trust. So is an employer's time, and so is honest advice. The largest trust of all is the message itself. It was handed to us so that we would [be witnesses for other people](2:143), and here urging to truth comes in. The twin of this passage, in Al-Ma'arij, says it openly: [they stand by their testimony](70:32-33)."
+        },
+        {
+          "pillar": "amal sabr",
+          "text": "And the list ends where it began: [they guard their prayers](23:9). The first time it was about the heart inside the prayer. This time it is about never letting it slip, and that takes patience, day after day. Prayer stands like a wall around a city, and everything good is kept safe inside it."
+        },
+        {
+          "pillar": "iman amal",
+          "text": "[They are the heirs of Al-Firdaws](23:10-11), the highest garden. Al-Asr says \"good deeds\" in passing. Here you can see what those words look like from the time you wake until the time you sleep. One question remains. What if life turns hard? The last star is for that day."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 10, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "أَفْلَحَ",
@@ -511,26 +1331,217 @@
       ],
       "quranCrossRefs": [
         {
-          "reference": "2:45",
-          "arabic": "وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلْخَٰشِعِينَ",
-          "english": "Seek help in patience and prayer. It is hard, except for the humble.",
-          "why": "A humble heart is what makes prayer light."
+          "reference": "23:1",
+          "why": "Success: something opens, and the real person comes out."
         },
         {
-          "reference": "70:22-23",
-          "arabic": "إِلَّا ٱلْمُصَلِّينَ ۝ ٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَآئِمُونَ",
-          "english": "Except those who pray, and are constant in their prayer.",
-          "why": "Read next to this passage in the Nisab."
+          "reference": "95:4-6",
+          "why": "Made the best, able to fall the lowest. Faith and good deeds are the way back."
+        },
+        {
+          "reference": "17:70",
+          "why": "How honoured we are."
+        },
+        {
+          "reference": "38:75",
+          "why": "Adam was made by Allah's own hands."
+        },
+        {
+          "reference": "4:28",
+          "why": "How weak we are."
+        },
+        {
+          "reference": "21:37",
+          "why": "How hasty we are."
+        },
+        {
+          "reference": "3:14",
+          "why": "And how easily things attract us."
+        },
+        {
+          "reference": "70:19-23",
+          "why": "The twin passage names the illness first. We panic in trouble and hold back in ease, except those who pray."
+        },
+        {
+          "reference": "12:53",
+          "why": "The voice that pushes."
+        },
+        {
+          "reference": "75:2",
+          "why": "The voice that blames: our conscience."
+        },
+        {
+          "reference": "89:27-28",
+          "why": "The soul that has come to rest."
+        },
+        {
+          "reference": "6:95-96",
+          "why": "Allah splits the seed, and He splits the dawn."
+        },
+        {
+          "reference": "59:19",
+          "why": "Whoever forgets Allah ends up forgetting their own self."
+        },
+        {
+          "reference": "51:21",
+          "why": "There are signs inside you. Will you not look?"
+        },
+        {
+          "reference": "16:97",
+          "why": "The good life that such a person is given."
+        },
+        {
+          "reference": "23:2",
+          "why": "First: a heart that is present in prayer."
+        },
+        {
+          "reference": "33:56",
+          "why": "The same word, salah, is used for Allah and the angels blessing the Prophet ﷺ."
+        },
+        {
+          "reference": "33:43",
+          "why": "And for His care for believers."
+        },
+        {
+          "reference": "6:79",
+          "why": "Prayer begins by turning your face to Him."
+        },
+        {
+          "reference": "20:14",
+          "why": "What prayer is for: remembering Him."
+        },
+        {
+          "reference": "27:7",
+          "why": "Musa's fire, to warm his family. The word salah can also mean warming oneself."
+        },
+        {
+          "reference": "4:103",
+          "why": "Prayer has fixed times."
+        },
+        {
+          "reference": "29:45",
+          "why": "Real prayer holds you back from what is shameful."
+        },
+        {
+          "reference": "23:3",
+          "why": "Second: no time for what is useless."
+        },
+        {
+          "reference": "70:26-28",
+          "why": "In the twin passage this place is taken by being sure of the Last Day."
+        },
+        {
+          "reference": "29:64",
+          "why": "The real life is the next one."
+        },
+        {
+          "reference": "103:1",
+          "why": "By time: the capital that is running out."
+        },
+        {
+          "reference": "23:4",
+          "why": "Third: always cleaning the heart."
+        },
+        {
+          "reference": "87:14-17",
+          "why": "Success is to purify yourself, remember and pray. Yet we prefer this life."
+        },
+        {
+          "reference": "75:20-21",
+          "why": "We love what comes quickly."
+        },
+        {
+          "reference": "89:20",
+          "why": "We love wealth too much."
+        },
+        {
+          "reference": "104:2-3",
+          "why": "As if money could make us live for ever."
+        },
+        {
+          "reference": "70:24-25",
+          "why": "Others have a known share in what we own."
+        },
+        {
+          "reference": "2:177",
+          "why": "Giving because you care, as well as zakat."
+        },
+        {
+          "reference": "2:219",
+          "why": "How much? Whatever you can spare."
+        },
+        {
+          "reference": "3:92",
+          "why": "Give from what you love."
+        },
+        {
+          "reference": "91:9-10",
+          "why": "Whoever purifies the soul succeeds."
+        },
+        {
+          "reference": "23:5-7",
+          "why": "Fourth: a guarded private life. The lecture also explains here how Islam opened ways to free slaves."
+        },
+        {
+          "reference": "24:33",
+          "why": "Slaves who ask for a contract of freedom should be given one, and helped with money."
+        },
+        {
+          "reference": "90:11-13",
+          "why": "Freeing a person is the first step on the steep road."
+        },
+        {
+          "reference": "23:8",
+          "why": "Fifth and sixth: trusts and promises."
+        },
+        {
+          "reference": "1:5",
+          "why": "The biggest promise is the one we make in every prayer."
+        },
+        {
+          "reference": "70:32-33",
+          "why": "The twin passage adds standing by your testimony."
+        },
+        {
+          "reference": "2:140",
+          "why": "Hiding what you know from Allah is a great wrong."
+        },
+        {
+          "reference": "2:143",
+          "why": "We were made witnesses for other people."
+        },
+        {
+          "reference": "22:78",
+          "why": "The verse just before this surah: strive, and be witnesses."
+        },
+        {
+          "reference": "23:9",
+          "why": "Seventh: prayer again, never let slip."
+        },
+        {
+          "reference": "23:10-11",
+          "why": "What they inherit."
+        },
+        {
+          "reference": "70:34-35",
+          "why": "The twin passage ends the same way, with prayer and the Garden."
         }
       ],
       "hadith": [
         {
           "text": "When you ask Allah, ask for Al-Firdaws. It is the best and highest part of Paradise.",
           "source": "Sahih al-Bukhari 2790"
+        },
+        {
+          "text": "Pray as you have seen me praying.",
+          "source": "Sahih al-Bukhari 631"
+        },
+        {
+          "text": "Part of a person's good Islam is to leave what does not concern him.",
+          "source": "Jami at-Tirmidhi 2317"
         }
       ],
       "explanation": {
-        "summary": "A seed splits and a green shoot comes out. These verses show what opens a person up: prayer at the start, prayer at the end, and clean living in between.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -549,7 +1560,6 @@
           }
         ]
       },
-      "linkBack": "Al-Asr speaks of loss. This surah opens with its opposite, success, and shows the good deeds that lead there.",
       "opensNext": "al-baqarah-sabr",
       "reviewed": false
     },
@@ -565,7 +1575,45 @@
       "arabicReference": "41:33",
       "arabic": "وَمَنْ أَحْسَنُ قَوْلًۭا مِّمَّن دَعَآ إِلَى ٱللَّهِ وَعَمِلَ صَٰلِحًۭا وَقَالَ إِنَّنِى مِنَ ٱلْمُسْلِمِينَ",
       "urdu": "",
-      "english": "Who speaks better than one who calls to Allah, does good, and says: I am one of those who surrender to Him?",
+      "english": "Who speaks better than one who calls to Allah, does good, and says: I am one of the Muslims?",
+      "story": [
+        {
+          "text": "Al-Asr is the least a person needs. Ayat al-Birr climbs higher, and Luqman higher still. This passage is the top of the mountain, and the Qur'an has a name for reaching it: [great good fortune](41:35). The same four words are here, each at its full height."
+        },
+        {
+          "pillar": "iman",
+          "text": "It begins with people who [said \"Our Lord is Allah\", and then stood firm](41:30). Saying it takes a second. Standing firm takes a life. It means that when the job goes, or the bad news comes, or someone powerful frightens you, the heart stays where it was. You do your part, and then you say: [I hand my affairs over to Allah](40:44)."
+        },
+        {
+          "pillar": "amal",
+          "text": "It also means that the day itself changes. [My prayer, my living and my dying are for Allah](6:162). Dr. Israr says that everything the earlier lessons asked for is folded into these two words, \"stood firm\"."
+        },
+        {
+          "pillar": "iman",
+          "text": "To such people the angels come down and say: do not fear, and do not grieve. This happens when a believer dies and is welcomed like a guest arriving from a journey. But the angels also say, [we are your friends in this life too](41:31), and at Badr they were sent to [steady the believers' hearts](8:12). Think of a hand on your back in the middle of a hard fight: keep going, you are not alone. It is [the promise made to the friends of Allah](10:62-63). And the Garden, with everything they ever wished for, is called only [the first welcome](41:32), like the cool drink a host brings you at the door."
+        },
+        {
+          "pillar": "haqq",
+          "text": "What does a person want once the heart has settled like this? One wish is left: to bring others to the same peace. Everybody who speaks well is speaking for something, a party, a brand, a nation, a right. The Qur'an asks: [who speaks better than one who calls to Allah](41:33)? [He is the Truth itself](22:6), so this is urging to truth at its highest."
+        },
+        {
+          "pillar": "haqq amal",
+          "text": "Three things keep that call clean. Do good yourself, because a life that says the opposite will ruin the words. Stay humble, and say \"I am one of the Muslims\", one among you and not one above you. People jump back from pride as if from an electric shock, and even the Prophet ﷺ was told to [lower his wing to the believers](15:88). And call people to Allah, not to your own group."
+        },
+        {
+          "pillar": "sabr",
+          "text": "Then comes the hard part. Some will laugh at you, and some will hurt you. [Answer with what is better, and your enemy may become a close friend](41:34). This is patience at its peak. It goes beyond keeping quiet, and gives back a flower for a stone. In Ta'if the Prophet ﷺ was stoned until he bled. When he was offered the destruction of those people, he hoped instead that their children would believe. Khalid ibn al-Walid led the charge that hurt the Muslims so badly at Uhud, and later he was called a sword of Allah."
+        },
+        {
+          "pillar": "sabr",
+          "text": "Nobody reaches this easily, and nobody stays there without help. One flash of anger can undo a year of kindness. So the passage ends gently: [if you feel that sting, turn to Allah at once. He hears, and He knows](41:36)."
+        },
+        {
+          "pillar": "iman amal haqq sabr",
+          "text": "Look back over it. Faith that stands firm, deeds that match, truth offered kindly, and patience that wins hearts. These are Al-Asr's four words seen from the top. How does anyone come to a faith like this? The next stars go back to the beginning of that journey, and the first is a prayer you already know by heart."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 4, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "ٱسْتَقَٰمُوا۟",
@@ -585,26 +1633,117 @@
       ],
       "quranCrossRefs": [
         {
-          "reference": "16:125",
-          "arabic": "ٱدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ ۖ وَجَٰدِلْهُم بِٱلَّتِى هِىَ أَحْسَنُ",
-          "english": "Call to the way of your Lord with wisdom and good advice, and reason with them in the better way.",
-          "why": "This tells us how to call."
+          "reference": "31:17",
+          "why": "Luqman's level was firm resolve. This passage goes one step higher."
         },
         {
-          "reference": "46:13",
-          "arabic": "إِنَّ ٱلَّذِينَ قَالُوا۟ رَبُّنَا ٱللَّهُ ثُمَّ ٱسْتَقَٰمُوا۟ فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
-          "english": "Those who say \"Our Lord is Allah\" and then stand firm: no fear shall come upon them, nor shall they grieve.",
-          "why": "The same promise for those who stand firm."
+          "reference": "41:30",
+          "why": "Saying it, then standing firm, and the angels' good news."
+        },
+        {
+          "reference": "40:44",
+          "why": "Do your part, then leave the result with Allah."
+        },
+        {
+          "reference": "10:62-63",
+          "why": "No fear and no grief: the same promise, made to the friends of Allah."
+        },
+        {
+          "reference": "12:53",
+          "why": "The struggle is also inside us."
+        },
+        {
+          "reference": "41:31",
+          "why": "The angels are friends in this life too."
+        },
+        {
+          "reference": "8:12",
+          "why": "At Badr the angels made believers firm."
+        },
+        {
+          "reference": "79:40-41",
+          "why": "Those who held their desires back find them all satisfied there."
+        },
+        {
+          "reference": "41:32",
+          "why": "All of that is only the first welcome."
+        },
+        {
+          "reference": "22:6",
+          "why": "Allah is the Truth, so calling to Him is the highest truth."
+        },
+        {
+          "reference": "41:33",
+          "why": "The best words a person can say."
+        },
+        {
+          "reference": "6:162",
+          "why": "A whole life with one aim."
+        },
+        {
+          "reference": "6:163",
+          "why": "The caller is the first to live by the call."
+        },
+        {
+          "reference": "7:143",
+          "why": "Musa, too, says \"I am the first to believe\"."
+        },
+        {
+          "reference": "19:30",
+          "why": "The first words of Isa: I am a servant of Allah."
+        },
+        {
+          "reference": "15:88",
+          "why": "Be gentle and humble with people."
+        },
+        {
+          "reference": "13:28",
+          "why": "What we invite people to: a heart at rest."
+        },
+        {
+          "reference": "3:104",
+          "why": "A group should always be there to call people to good."
+        },
+        {
+          "reference": "41:34",
+          "why": "Answer harm with something better."
+        },
+        {
+          "reference": "41:35",
+          "why": "Only the patient are given this."
+        },
+        {
+          "reference": "28:79",
+          "why": "People once called Qarun's riches \"great fortune\". This is the real one."
+        },
+        {
+          "reference": "41:36",
+          "why": "When anger stings, turn to Allah."
+        },
+        {
+          "reference": "3:128",
+          "why": "Whether people are guided or punished is for Allah to decide."
         }
       ],
       "hadith": [
         {
           "text": "A man asked for one saying about Islam that would be enough for him. The Prophet ﷺ said: Say, I believe in Allah, then stand firm.",
           "source": "Sahih Muslim 38"
+        },
+        {
+          "text": "Allah says: I have prepared for My righteous servants what no eye has seen, no ear has heard, and no human heart has imagined.",
+          "source": "Sahih al-Bukhari 3244 and Sahih Muslim 2824"
+        },
+        {
+          "text": "After Ta'if, the angel of the mountains offered to crush its people. The Prophet ﷺ said: No, I hope Allah will bring from them children who worship Him alone.",
+          "source": "Sahih al-Bukhari 3231 and Sahih Muslim 1795"
+        },
+        {
+          "text": "When people gather in a house of Allah to recite His Book and study it, calm comes down on them, mercy covers them, and the angels surround them.",
+          "source": "Sahih Muslim 2699"
         }
       ],
       "explanation": {
-        "summary": "First stand firm. Then speak. Then answer harm with something better, and watch an enemy turn into a close friend.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -623,7 +1762,6 @@
           }
         ]
       },
-      "linkBack": "Al-Asr says \"urge one another to truth\". Fussilat shows how: firm feet, good deeds, kind words.",
       "opensNext": "al-fatiha",
       "reviewed": false
     },
@@ -631,7 +1769,7 @@
       "id": "al-baqarah-sabr",
       "title": "Al-Baqarah",
       "reference": "2:153-157",
-      "nisabLesson": "Part 5",
+      "nisabLesson": "Part 5, lesson 3",
       "branch": "sabr",
       "mapPath": "Al-Asr > Patience > Al-Baqarah",
       "status": "open",
@@ -640,6 +1778,43 @@
       "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
       "urdu": "",
       "english": "You who believe, seek help in patience and prayer. Allah is with the patient.",
+      "story": [
+        {
+          "text": "There are days when good advice is no use. The test result comes back. The business closes. Somebody's chair is empty. This passage is for such days, and it was sent down before they came."
+        },
+        {
+          "text": "The first Muslims had left their homes and reached Madinah. They might have thought the hard part was over. But Allah had given them a great task, [to be witnesses for all people](2:143), and a great task is heavy. So He told them early what the road would be like."
+        },
+        {
+          "pillar": "sabr",
+          "text": "First He gives them two things to hold on with: [patience and prayer](2:153). In the Qur'an, patience is much more than sitting still and putting up with things. Nothing frightens you off the road, and nothing tempts you off it. How do you hold on when you are tired? We can bear almost anything for someone we love. Prayer keeps us close to the One we are doing it for."
+        },
+        {
+          "pillar": "iman",
+          "text": "Then comes a line to keep for life: Allah is with the patient. He is [with everyone, wherever they are](57:4), but this is something nearer. It is help. Musa stood with the sea in front of him and an army behind him, and his people cried out that they were caught. He said: [no, my Lord is with me](26:61-62). In the cave, with the search party close by, the Prophet ﷺ told his friend: [do not grieve, Allah is with us](9:40)."
+        },
+        {
+          "pillar": "sabr",
+          "text": "The road can cost a great deal, and the Qur'an does not hide it. [Do not call those who are killed in the way of Allah dead](2:154). They are alive in a way we cannot perceive, and [their Lord provides for them](3:169-171)."
+        },
+        {
+          "pillar": "sabr",
+          "text": "Then the list. [We will surely test you with something of fear and hunger, and loss of wealth, lives and fruits](2:155). Fruits can mean crops. They can also mean whatever your work was meant to grow into: a career, a business built from nothing, even your children. Notice the words \"something of\". From far away a wave looks like a wall. For the one who stands firm, it comes, it breaks, and it passes. [Those before you were tested too](2:214)."
+        },
+        {
+          "pillar": "iman",
+          "text": "And what do patient people say? [We belong to Allah, and to Him we return](2:156). We say it when someone dies, but it is a way of seeing all of life. I came from Him. This is a stop on the way. I am going back. So what I lost was never out of His hands, and neither am I."
+        },
+        {
+          "pillar": "iman",
+          "text": "[On them are blessings from their Lord, and mercy, and they are the ones who are guided](2:157). It goes both ways: [remember Me, and I will remember you](2:152). In Al-Fatiha we asked to be guided. Here are the people who arrived."
+        },
+        {
+          "pillar": "iman amal haqq sabr",
+          "text": "Now you can see why Al-Asr ends with patience. Faith, good deeds and truth all need something to hold them up on the hard days. And Al-Asr says it to people together: they urge one another. Elsewhere the Qur'an says: [be patient, and be stronger in patience than others](3:200). So if someone you know is in the middle of such a day, go and sit with them. That is the fourth word of Al-Asr, and you will be living it."
+        }
+      ],
+      "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 22, and his Bayan ul Quran",
       "keyTerms": [
         {
           "arabic": "ٱلصَّبْر",
@@ -659,26 +1834,205 @@
       ],
       "quranCrossRefs": [
         {
-          "reference": "2:214",
-          "arabic": "أَمْ حَسِبْتُمْ أَن تَدْخُلُوا۟ ٱلْجَنَّةَ وَلَمَّا يَأْتِكُم مَّثَلُ ٱلَّذِينَ خَلَوْا۟ مِن قَبْلِكُم",
-          "english": "Do you think you will enter Paradise without what came to those who passed away before you?",
-          "why": "Those before us were tested too."
+          "reference": "3:200",
+          "why": "The heading for this whole part of the course: patience, and more patience."
         },
         {
-          "reference": "39:10",
-          "arabic": "إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍۢ",
-          "english": "The patient will be given their reward in full, without measure.",
-          "why": "What waits on the other side of patience."
+          "reference": "5:93",
+          "why": "Faith and care for what Allah wants can keep growing, step by step."
+        },
+        {
+          "reference": "103:3",
+          "why": "Al-Asr puts patience last, as the thing that holds the rest."
+        },
+        {
+          "reference": "2:177",
+          "why": "The verse of goodness also ends on patience."
+        },
+        {
+          "reference": "31:17",
+          "why": "So does Luqman's advice."
+        },
+        {
+          "reference": "41:35",
+          "why": "And so does the summit, in Fussilat."
+        },
+        {
+          "reference": "25:75",
+          "why": "The high rooms of Paradise are the reward of patience."
+        },
+        {
+          "reference": "79:40-41",
+          "why": "To hold a desire back is patience too."
+        },
+        {
+          "reference": "74:7",
+          "why": "One of the very first commands to the Prophet ﷺ: be patient for your Lord."
+        },
+        {
+          "reference": "68:48",
+          "why": "Wait for your Lord's decision."
+        },
+        {
+          "reference": "76:24",
+          "why": "Be patient, and do not give in to pressure."
+        },
+        {
+          "reference": "70:5",
+          "why": "A beautiful patience, with no hitting back."
+        },
+        {
+          "reference": "16:127",
+          "why": "Your patience comes only with Allah's help."
+        },
+        {
+          "reference": "46:35",
+          "why": "Be patient like the great messengers before you."
+        },
+        {
+          "reference": "68:4",
+          "why": "When people mocked him, Allah answered: your character is great."
+        },
+        {
+          "reference": "2:143",
+          "why": "The task: a middle community, witnesses for all people."
+        },
+        {
+          "reference": "22:78",
+          "why": "The same task: He chose you."
+        },
+        {
+          "reference": "2:151",
+          "why": "Ibrahim's prayer had been answered: a messenger from among you."
+        },
+        {
+          "reference": "4:165",
+          "why": "Messengers came so that nobody could say they were never told."
+        },
+        {
+          "reference": "73:5",
+          "why": "A heavy word was coming to the Prophet ﷺ."
+        },
+        {
+          "reference": "73:10",
+          "why": "And with it: be patient with what they say."
+        },
+        {
+          "reference": "2:144",
+          "why": "The change of prayer direction marked the new community."
+        },
+        {
+          "reference": "2:153",
+          "why": "The two things to hold on with."
+        },
+        {
+          "reference": "2:45",
+          "why": "The same advice was given earlier to the Children of Israel."
+        },
+        {
+          "reference": "29:45",
+          "why": "In Makkah, too, prayer was the answer to pressure."
+        },
+        {
+          "reference": "17:78",
+          "why": "And again: keep up the prayer."
+        },
+        {
+          "reference": "57:4",
+          "why": "Allah is with everyone, by His knowledge."
+        },
+        {
+          "reference": "4:143",
+          "why": "Those who stay on the fence do not get that special help."
+        },
+        {
+          "reference": "29:69",
+          "why": "Those who strive are shown the way."
+        },
+        {
+          "reference": "26:61-62",
+          "why": "Musa at the sea: my Lord is with me."
+        },
+        {
+          "reference": "9:40",
+          "why": "In the cave: Allah is with us."
+        },
+        {
+          "reference": "2:154",
+          "why": "Alive, though you cannot perceive it."
+        },
+        {
+          "reference": "3:169-171",
+          "why": "Alive with their Lord, and happy."
+        },
+        {
+          "reference": "3:144",
+          "why": "Even the Prophet ﷺ could die. The message goes on."
+        },
+        {
+          "reference": "2:155",
+          "why": "The tests, named in advance."
+        },
+        {
+          "reference": "2:156",
+          "why": "What patient people say."
+        },
+        {
+          "reference": "2:157",
+          "why": "What they are given."
+        },
+        {
+          "reference": "2:152",
+          "why": "Remember Me, and I will remember you."
+        },
+        {
+          "reference": "47:7",
+          "why": "Help Allah's cause, and He will help you."
+        },
+        {
+          "reference": "33:43",
+          "why": "His blessings are sent on ordinary believers too."
+        },
+        {
+          "reference": "4:77",
+          "why": "For years the Muslims were told to hold back their hands."
+        },
+        {
+          "reference": "22:39",
+          "why": "Then those who were wronged were allowed to fight back."
+        },
+        {
+          "reference": "2:190",
+          "why": "Fight only those who fight you, and do not go beyond the limits."
+        },
+        {
+          "reference": "2:193",
+          "why": "The aim: that nobody is persecuted for faith."
+        },
+        {
+          "reference": "2:214",
+          "why": "Those before you were tested too."
+        },
+        {
+          "reference": "2:216",
+          "why": "You may dislike something that is good for you."
         }
       ],
       "hadith": [
         {
           "text": "How wonderful is the believer's case: there is good in all of it. In ease he gives thanks, and that is good for him. In hardship he is patient, and that is good for him.",
           "source": "Sahih Muslim 2999"
+        },
+        {
+          "text": "Allah says: if My servant remembers Me to himself, I remember him to Myself. If he remembers Me in a gathering, I mention him in a better one.",
+          "source": "Sahih al-Bukhari 7405 and Sahih Muslim 2675"
+        },
+        {
+          "text": "Whoever is struck by a loss and says \"We belong to Allah and to Him we return\", and asks Him for something better, will be given something better.",
+          "source": "Sahih Muslim 918"
         }
       ],
       "explanation": {
-        "summary": "Two hands to hold on with: patience and prayer. The tests are named in advance, and so is the good news for those who hold on.",
         "scholars": [
           {
             "name": "Dr. Israr Ahmed",
@@ -697,7 +2051,6 @@
           }
         ]
       },
-      "linkBack": "Al-Asr ends with patience, because truth brings tests. Here the tests are named, and so is the One who stays with the patient.",
       "opensNext": "",
       "reviewed": false
     }

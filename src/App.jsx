@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { STEPS, branchById, branches, lessonById, lessons, root } from './lib/lessons.js'
-import { branchPath, homePath, lessonPath, useRoute } from './lib/route.js'
+import { branchPath, homePath, lessonPath, openingPath, useRoute } from './lib/route.js'
 import { useProgress } from './lib/progress.js'
 import { buildLayout } from './lib/layout.js'
 import { Rosette } from './map/shapes.jsx'
@@ -9,6 +9,10 @@ import StarMap from './map/StarMap.jsx'
 import LessonPanel from './panel/LessonPanel.jsx'
 import Search from './ui/Search.jsx'
 import Bar from './ui/Bar.jsx'
+import Opening from './ui/Opening.jsx'
+
+const SEEN = 'muntakhab-opening-seen'
+const seenOpening = () => { try { return !!localStorage.getItem(SEEN) } catch { return true } }
 
 function useSize() {
   const read = () => ({ w: innerWidth, h: innerHeight })
@@ -38,7 +42,9 @@ export default function App() {
   }, [theme])
 
   const { start, isDone, complete, reopen } = progress
-  const inLesson = route.view === 'lesson'
+  const inLesson = route.view === 'lesson', opening = route.view === 'opening'
+  useEffect(() => { if (route.view === 'home' && !seenOpening()) go(openingPath(), { replace: true }) }, []) // eslint-disable-line
+  const endOpening = (path) => { try { localStorage.setItem(SEEN, '1') } catch { /* it will simply play again */ } move(path) }
   useEffect(() => {
     if (inLesson) { setFinished(null); if (!isDone(route.lesson)) start(route.lesson) }
     // eslint-disable-next-line
@@ -57,23 +63,23 @@ export default function App() {
   const arrive = useCallback(() => setFinished((f) => f && { ...f, arrived: true }), [])
 
   useEffect(() => {
-    const key = (e) => { if (e.key === 'Escape' && !searching) { if (inLesson) close(); else if (route.view === 'branch') move(homePath()) } }
+    const key = (e) => { if (e.key === 'Escape' && !searching) { if (inLesson) close(); else if (opening) endOpening(homePath()); else if (route.view === 'branch') move(homePath()) } }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)
   })
 
   // the part of the screen the map can use
   const free = useMemo(() => {
-    const top = 58
-    if (inLesson) return wide ? { x: 0, y: top, w: size.w - 470, h: size.h - top - 20 } : { x: 0, y: top, w: size.w, h: size.h * 0.4 - top - 4 }
-    const bottom = finished ? (wide ? 150 : 200) : route.view === 'branch' ? 84 : 64
+    const top = route.view === 'branch' && !finished ? 104 : 58
+    if (inLesson) return wide ? { x: 0, y: top, w: size.w - 560, h: size.h - top - 20 } : { x: 0, y: top, w: size.w, h: size.h * 0.4 - top - 4 }
+    const bottom = opening ? (wide ? 270 : 300) : finished ? (wide ? 150 : 200) : route.view === 'branch' ? 84 : 64
     return { x: 0, y: top, w: size.w, h: size.h - top - bottom }
-  }, [inLesson, wide, size, finished, route.view])
+  }, [inLesson, opening, wide, size, finished, route.view])
 
   const lesson = route.lesson && lessonById(route.lesson)
   const names = lesson ? lesson.mapPath.split(' > ') : route.branch ? [root.title, branchById(route.branch).title] : [root.title]
   const trail = names.map((label, i) => ({ label, go: () => move(i === 0 ? homePath() : i === 1 && route.branch ? branchPath(route.branch) : lessonPath(route.lesson)) }))
-  if (lesson && route.step !== 'verse') trail.push({ label: STEPS.find((s) => s.id === route.step).label })
+  if (lesson && route.step !== 'story') trail.push({ label: STEPS.find((s) => s.id === route.step).label })
 
   const doneCount = lessons.filter((l) => isDone(l.id)).length
   const last = finished && lessonById(finished.id), next = last?.opensNext && lessonById(last.opensNext)
@@ -88,12 +94,19 @@ export default function App() {
       <Bar trail={trail} theme={theme} onTheme={() => setTheme(theme === 'night' ? 'day' : 'night')} onSearch={() => setSearching(true)} />
 
       <AnimatePresence>
+        {opening && <Opening key="opening" beat={route.beat} onBeat={(n) => go(openingPath(n), { replace: true })} onClose={() => endOpening(homePath())} onRead={() => endOpening(lessonPath(root.id))} />}
+        {route.view === 'branch' && !finished && (
+          <motion.p key={`from-${route.branch}`} className="branch-words pointer-events-none fixed inset-x-0 z-10 m-0 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.7, duration: 0.6 } }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
+            <span lang="ar" dir="rtl" className="font-arabic text-[18px] text-gold">{branchById(route.branch).arabic}</span>
+            <span className="ml-3 text-[17px] text-ink-2">“{branchById(route.branch).words}”</span>
+          </motion.p>
+        )}
         {route.view === 'home' && !finished && (
           <motion.p key="hint" className="pointer-events-none fixed inset-x-0 bottom-7 m-0 text-center text-[17px] text-ink-2" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 1.6, duration: 1 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
             {doneCount ? `${doneCount} of ${lessons.length} lessons finished` : 'Touch a star to begin'}
           </motion.p>
         )}
-        {route.view !== 'home' && !finished && (
+        {(inLesson || route.view === 'branch') && !finished && (
           <motion.button key="home" onClick={() => move(homePath())} aria-label="Zoom out, back to Al-Asr" className={`home-button fixed ${branches.findIndex((b) => b.id === route.branch) % 2 ? 'on-right' : ''} z-10 flex min-h-11 items-center gap-2.5 rounded-full text-[17px] text-ink`} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.6 } }} exit={{ opacity: 0 }}>
             <svg viewBox="-23 -23 46 46" className="size-11" aria-hidden="true"><Rosette r={21} /></svg>
             <span>Back to Al-Asr</span>
@@ -113,7 +126,7 @@ export default function App() {
       </AnimatePresence>
 
       <AnimatePresence>
-        {inLesson && <LessonPanel key="panel" id={route.lesson} step={route.step} done={isDone(route.lesson)} onStep={setStep} onClose={close} onFinish={finish} onReopen={() => reopen(route.lesson)} onOpenNext={() => openLesson(lesson.opensNext)} />}
+        {inLesson && <LessonPanel key="panel" id={route.lesson} step={route.step} done={isDone(route.lesson)} onStep={setStep} onClose={close} onFinish={finish} onOpening={() => move(openingPath())} onReopen={() => reopen(route.lesson)} onOpenNext={() => openLesson(lesson.opensNext)} />}
       </AnimatePresence>
       <AnimatePresence>
         {searching && <Search key="search" isDone={isDone} onClose={() => setSearching(false)} onOpen={(id) => { setSearching(false); openLesson(id) }} />}

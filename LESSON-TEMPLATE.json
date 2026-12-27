@@ -11,22 +11,27 @@
   "arabic": "الصق الآية هنا",
   "urdu": "",
   "english": "Write the meaning of the key verse",
+  "story": [
+    { "text": "Start with something from everyday life. This paragraph lights no word of Al-Asr." },
+    { "pillar": "amal", "text": "Tell the story. Link a verse like this: [hold on together](3:103). It opens when touched." },
+    { "pillar": "haqq sabr", "text": "A paragraph can light more than one word of Al-Asr. End by leading into the next lesson." }
+  ],
+  "storySource": "Dr. Israr Ahmed's Muntakhab Nisab, lesson 14",
   "keyTerms": [
     { "arabic": "كلمة", "word": "Kalimah", "meaning": "What it means, in a few words" }
   ],
   "quranCrossRefs": [
-    { "reference": "3:103", "arabic": "الصق الآية هنا", "english": "Its meaning", "why": "Why it belongs here" }
+    { "reference": "3:103", "why": "Why it belongs here", "arabic": "الصق الآية هنا", "english": "Its meaning" },
+    { "reference": "2:177", "why": "This verse is already in the app, so its number and a reason are enough" }
   ],
   "hadith": [
     { "text": "The hadith in brief", "source": "Sahih Muslim 0000" }
   ],
   "explanation": {
-    "summary": "Two or three short sentences. A picture helps.",
     "scholars": [
       { "name": "Dr. Israr Ahmed", "says": "His main point, in one or two sentences", "source": "Bayan ul Quran, on 49:10" }
     ]
   },
-  "linkBack": "How this passage grows out of Al-Asr",
   "opensNext": "",
   "reviewed": false
 }

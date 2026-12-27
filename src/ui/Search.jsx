@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { branchById, branches, lessons, root } from '../lib/lessons.js'
+import { branchById, branches, lessons, plainStory, root } from '../lib/lessons.js'
 import { starPoints } from '../map/shapes.jsx'
 
 const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed'’-]/g, '').replace(/[ٱأإآ]/g, 'ا')
 const everything = [root, ...lessons].map((l) => ({
   l,
-  text: plain([l.title, l.reference, l.english, l.arabic, l.urdu, l.questionItAnswers, l.explanation.summary, branchById(l.branch)?.title, branchById(l.branch)?.name,
+  text: plain([l.title, l.reference, l.english, l.arabic, l.urdu, l.questionItAnswers, plainStory(l), branchById(l.branch)?.title, branchById(l.branch)?.name,
     ...l.keyTerms.flatMap((t) => [t.word, t.arabic, t.meaning]), ...l.quranCrossRefs.flatMap((r) => [r.reference, r.english])].join(' ')),
 }))
 

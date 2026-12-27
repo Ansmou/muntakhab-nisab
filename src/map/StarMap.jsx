@@ -65,7 +65,8 @@ function Lesson({ lesson, place, order, status, focused, quiet, onOpen }) {
   )
 }
 
-// The six parts of an open lesson, in a ring around its star.
+// The parts of an open lesson, in a ring around its star.
+const flat = (n) => Math.abs(n) < 1e-6
 function Steps({ place, isRoot, step, zoom, onStep }) {
   const font = Math.max(14.5, 13.5 / zoom) // stays readable on small phones
   const ring = isRoot ? place.r + 44 : 80
@@ -73,16 +74,16 @@ function Steps({ place, isRoot, step, zoom, onStep }) {
   return (
     <motion.g transform={`translate(${place.x} ${place.y})`} exit={{ opacity: 0, transition: { duration: 0.25 } }}>
       {STEPS.map((s, i) => {
-        const a = (i * Math.PI) / 3, x = ring * Math.sin(a), y = -ring * Math.cos(a), on = i === active
-        const mid = i % 3 === 0, dir = i < 3 ? 1 : -1, from = isRoot ? (place.r + 6) / ring : 0.36
+        const a = (i * 2 * Math.PI) / STEPS.length, x = ring * Math.sin(a), y = -ring * Math.cos(a), on = i === active
+        const mid = flat(x), dir = x > 0 ? 1 : -1, from = isRoot ? (place.r + 6) / ring : 0.36
         return (
           <motion.g key={s.id} className="star" {...press(() => onStep(s.id))} aria-label={s.label} aria-current={on ? 'step' : undefined}
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: timing.stepDelay(i), duration: 0.5 }}>
-            <line x1={x * from} y1={y * from} x2={x * 0.86} y2={y * 0.86} stroke={i <= active ? 'var(--gold)' : 'var(--line)'} strokeWidth={i <= active ? 1.6 : 0.9} opacity={i <= active ? 0.9 : 0.4} />
+            <line x1={x * from} y1={y * from} x2={x * 0.86} y2={y * 0.86} stroke={on ? 'var(--gold)' : 'var(--line)'} strokeWidth={on ? 1.6 : 0.9} opacity={on ? 0.9 : 0.4} />
             <g transform={`translate(${x} ${y})`}>
               <circle r="22" fill="transparent" />
               {on && <Glow r={26} />}
-              <polygon points="0,-7 7,0 0,7 -7,0" fill={i <= active ? 'var(--gold)' : 'var(--node)'} stroke="var(--line)" strokeWidth="1.2" />
+              <polygon points="0,-7 7,0 0,7 -7,0" fill={on ? 'var(--gold)' : 'var(--node)'} stroke="var(--line)" strokeWidth="1.2" />
               <text x={mid ? 0 : dir * 15} y={mid ? (i ? 10 + font : -14) : font / 3} fontSize={font} textAnchor={mid ? 'middle' : dir > 0 ? 'start' : 'end'} style={{ fill: on ? 'var(--ink)' : 'var(--ink-2)' }}>{s.label}</text>
             </g>
           </motion.g>
@@ -127,15 +128,20 @@ export default function StarMap({ layout, route, finished, size, free, theme, st
   const move = useCallback((c) => sky.current?.move(c), [])
   const { svg, world } = useCamera(target, size, move)
 
+  // in the opening, each branch appears when its words are read
+  const opening = route.view === 'opening', beat = opening ? root.opening[route.beat - 1] : null
+  const grown = opening ? branches.filter((b) => root.opening.findIndex((x) => x.branch === b.id) < route.beat) : branches
+
   const travelling = finished && !finished.arrived
   // the finished star only turns gold once its light has reached home
   const status = (id) => (travelling && finished.id === id ? 'current' : statusOf(id))
   const lit = useMemo(() => {
     const on = new Set()
     for (const b of branches) for (const l of lessonsIn(b.id)) if (status(l.id) === 'completed') wayHome(layout, l.id).forEach((s) => on.add(s))
+    if (beat?.branch) on.add(beat.branch)
     return on
     // eslint-disable-next-line
-  }, [layout, finished, statusOf])
+  }, [layout, finished, statusOf, beat])
 
   const seen = useRef(false) // the opening bloom plays once
   useEffect(() => { const t = setTimeout(() => { seen.current = true }, 1500); return () => clearTimeout(t) }, [])
@@ -151,8 +157,8 @@ export default function StarMap({ layout, route, finished, size, free, theme, st
             <stop offset="1" stopColor="var(--gold)" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <g ref={world}>
-          {branches.map((b, i) => <Line key={b.id + wide} line={lines[b.id]} lit={lit.has(b.id)} delay={0.3 + i * 0.12} faint={inLesson || (route.branch && route.branch !== b.id)} />)}
+        <g ref={world} style={opening ? { pointerEvents: 'none' } : undefined}>
+          {grown.map((b, i) => <Line key={b.id + wide} line={lines[b.id]} lit={lit.has(b.id)} delay={opening ? 0.1 : seen.current ? 0 : 0.3 + i * 0.12} faint={inLesson || (route.branch && route.branch !== b.id)} />)}
           <AnimatePresence>
             {route.branch && lessonsIn(route.branch).map((l, i) => (
               <Line key={l.id + wide} line={lines[l.id]} lit={lit.has(l.id)} delay={timing.lineDelay(i)} faint={inLesson} />
@@ -171,14 +177,14 @@ export default function StarMap({ layout, route, finished, size, free, theme, st
             {status(root.id) === 'completed' && <circle r={at[root.id].r + 5} fill="none" stroke="var(--gold)" strokeWidth="2.4" />}
           </g>
 
-          {branches.map((b, i) => {
+          {grown.map((b, i) => {
             const p = at[b.id], own = lessonsIn(b.id), all = own.length > 0 && own.every((l) => status(l.id) === 'completed')
             const open = route.branch === b.id, away = route.branch && !open, hide = inLesson || away, sideways = open && !wide
             const top = p.sy < 0 ? -(p.r + 50) : p.r + 32
             return (
               <g key={b.id} transform={`translate(${p.x} ${p.y})`}>
                 <motion.g className="star" {...press(() => onBranch(b.id))} aria-label={`${b.title}, ${own.length} ${own.length === 1 ? 'lesson' : 'lessons'}`} aria-expanded={open}
-                  initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: finished && away ? 0.08 : hide && !open ? 0.22 : inLesson ? 0.4 : 1 }} transition={{ ...timing.bloom, delay: hide || seen.current ? 0 : 0.55 + i * 0.12 }}>
+                  initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: finished && away ? 0.08 : hide && !open ? 0.22 : inLesson ? 0.4 : 1 }} transition={{ ...timing.bloom, delay: opening ? 0.5 : hide || seen.current ? 0 : 0.55 + i * 0.12 }}>
                   <circle r="46" fill="transparent" />
                   <Glow r={p.r * (open || lit.has(b.id) ? 3.6 : 2.8)} o={open || lit.has(b.id) ? 1 : 0.7} />
                   <polygon points={starPoints(p.r)} strokeWidth="1.5" style={{ fill: all ? 'var(--gold)' : 'var(--node)', stroke: lit.has(b.id) ? 'var(--gold)' : 'var(--line)', transition: 'fill .8s' }} />

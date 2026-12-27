@@ -10,15 +10,16 @@ const shots = fileURLToPath(new URL('../test-shots/', import.meta.url))
 fs.mkdirSync(shots, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome' })
 const failures = []
-const STEPS = ['Verse', 'Key words', 'Linked verses', 'Hadith', 'Meaning', 'Link back']
+const STEPS = ['Key words', 'Every verse', 'Hadith', 'The scholars']
 
-async function run(name, options, theme, body) {
+async function run(name, options, theme, body, { first = false } = {}) {
   const context = await browser.newContext(options), page = await context.newPage()
   const ok = (cond, what) => { if (!cond) { failures.push(`${name}: ${what}`); console.log(`  FAIL ${name}: ${what}`) } }
   page.on('pageerror', (e) => ok(false, `page error: ${e.message}`))
   page.on('console', (m) => { if (m.type() === 'error') ok(false, `console: ${m.text()}`) })
   page.on('request', (r) => { if (/^https?:/.test(r.url())) ok(false, `asked the internet for ${r.url()}`) })
   await page.addInitScript((t) => { if (!localStorage.getItem('muntakhab-theme')) localStorage.setItem('muntakhab-theme', t) }, theme)
+  if (!first) await page.addInitScript(() => localStorage.setItem('muntakhab-opening-seen', '1'))
   const shot = (n) => page.screenshot({ path: `${shots}${name}-${n}.png` })
   try { await page.goto(url); await page.evaluate(() => document.fonts.ready); await body({ page, ok, shot }) } catch (e) { ok(false, e.message.split('\n').slice(0, 3).join(' ')) }
   await context.close()
@@ -54,15 +55,25 @@ const journey = (small) => async ({ page, ok, shot }) => {
   ok(await panel(page).isVisible(), 'lesson panel opens')
   ok((await page.locator('nav').innerText()).replace(/\s+/g, ' ').trim() === 'Al-Asr Faith An-Nur', 'breadcrumb shows the path')
   ok(!(await labelsInside(page)), `labels cut off in the lesson: ${await labelsInside(page)}`)
-  await shot('3-verse')
-  for (const [i, s] of STEPS.slice(1).entries()) {
-    await page.locator('.panel-foot > button').click()
-    await page.waitForTimeout(s === 'Key words' ? 1500 : 800)
+  await shot('3-story')
+  // read the story: a linked verse opens in place, the four words light up, the panel makes room
+  const tall = (await panel(page).boundingBox()).height
+  await page.locator('.ref').first().scrollIntoViewIfNeeded(); await page.locator('.ref').first().click(); await page.waitForTimeout(1100)
+  ok(await page.locator('.panel [data-open]').count() === 1, 'a linked verse opens inside the story')
+  ok(await page.locator('.thread.on').count() > 0, 'the word of Al-Asr being read about is lit')
+  if (small) ok((await panel(page).boundingBox()).height > tall + 100, 'the story gets more room while reading')
+  await shot('4-reading')
+  await page.locator('.ref').first().click(); await page.waitForTimeout(600)
+  ok(await page.locator('.panel [data-open]').count() === 0, 'and closes again')
+  for (const [i, s] of STEPS.entries()) {
+    await page.locator('.panel li button').filter({ hasText: s }).first().click(); await page.waitForTimeout(800)
     ok((await page.locator('nav').innerText()).trim().endsWith(s), `breadcrumb reaches ${s}`)
     const f = await fits(page); ok(!f, `${s}: ${f}`)
-    await shot(`${4 + i}-${s.toLowerCase().replace(' ', '-')}`)
+    await shot(`${5 + i}-${s.toLowerCase().replace(' ', '-')}`)
+    await page.getByRole('button', { name: 'Back to the story' }).click(); await page.waitForTimeout(700)
   }
-  await page.locator('.panel-foot > button').click()
+  ok(await page.locator('.panel-body').evaluate((b) => b.scrollTop) > 100, 'the story opens again where it was left')
+  await page.getByRole('button', { name: 'Finish lesson' }).click()
   await page.waitForTimeout(2300); await shot('9-light')
   await page.waitForTimeout(3000); await shot('10-arrived')
   ok(await page.getByText('An-Nur now lights the way home').isVisible(), 'finishing lights the way home')
@@ -80,7 +91,6 @@ const journey = (small) => async ({ page, ok, shot }) => {
   ok(!(await panel(page).isVisible()), 'Back closes the lesson'); ok(page.url().endsWith('#/iman'), 'Back returns to the branch')
   // un-finish
   await star(page, 'An-Nur').click(); await page.waitForTimeout(900)
-  await page.locator('.panel-foot button[aria-label="Link back"]').click(); await page.waitForTimeout(600)
   await page.getByText('Mark as not finished').click(); await page.waitForTimeout(400)
   ok(!(await page.evaluate(() => JSON.parse(localStorage.getItem('muntakhab-progress-v1')).completed['an-nur'])), 'a lesson can be marked not finished')
   await page.getByRole('button', { name: 'Close lesson' }).click()
@@ -88,8 +98,8 @@ const journey = (small) => async ({ page, ok, shot }) => {
   ok(await page.locator('svg [role=button]').count() === 5, 'zoom out folds everything back to Al-Asr')
   // search and filter
   await page.getByRole('button', { name: 'Find a lesson' }).click()
-  await page.getByRole('searchbox').fill('light'); await page.waitForTimeout(400)
-  ok(await page.getByRole('dialog').getByText('An-Nur').isVisible(), 'search finds An-Nur by "light"')
+  await page.getByRole('searchbox').fill('olive tree'); await page.waitForTimeout(400)
+  ok(await page.getByRole('dialog').getByText('An-Nur').isVisible(), 'search finds An-Nur by "olive tree"')
   await page.getByRole('searchbox').fill('الصبر'); await page.waitForTimeout(200)
   ok(await page.getByRole('dialog').locator('li button').count() > 0, 'search works in plain Arabic')
   await page.getByRole('searchbox').fill('')
@@ -110,19 +120,50 @@ const journey = (small) => async ({ page, ok, shot }) => {
 
 // every step of every lesson, checking that nothing spills out
 const everyLesson = (list) => async ({ page, ok, shot }) => {
-  for (const l of list) for (const s of ['verse', 'words', 'links', 'hadith', 'meaning', 'asr']) {
+  for (const l of list) for (const s of ['story', 'words', 'links', 'hadith', 'meaning']) {
     await page.evaluate(([l, s]) => { location.hash = l.branch ? `#/${l.branch}/${l.id}/${s}` : `#/${l.id}/${s}` }, [l, s])
-    const title = { verse: l.questionItAnswers, words: 'Key words', links: 'opens the Qur', hadith: 'From the Prophet', meaning: 'What it means', asr: l.id === data.root.id ? 'The centre' : 'Back to Al-Asr' }[s]
+    const title = { story: l.questionItAnswers, words: 'Key words', links: 'Every verse', hadith: 'From the Prophet', meaning: 'What the scholars' }[s]
     await page.waitForFunction((t) => { const h = document.querySelectorAll('.panel h2'); return h.length === 1 && h[0].textContent.includes(t) }, title, { timeout: 8000 })
     await page.waitForTimeout(330)
     const f = await fits(page); ok(!f, `${l.id} ${s}: ${f}`)
-    ok(await page.locator('.panel h2').count() === 1, `${l.id} ${s}: one heading`)
-    const tabs = page.locator('.panel [role=tab]')
-    for (let i = 1; i < await tabs.count(); i++) { await tabs.nth(i).click(); await page.waitForTimeout(300); const g = await fits(page); ok(!g, `${l.id} ${s} tab ${i}: ${g}`) }
-    const scroll = await page.locator('.panel-body').evaluate((b) => b.scrollHeight - b.clientHeight)
-    if (scroll > 4) console.log(`  note: ${l.id} ${s} scrolls ${scroll}px`)
-    if (s === 'verse') { await page.waitForTimeout(900); await shot(l.id) }
+    if (s === 'story') { await page.waitForTimeout(900); await shot(l.id) }
+    // open every linked verse: each must show its Arabic and its meaning, and nothing may spill out
+    const open = page.locator(s === 'story' ? '.ref' : s === 'links' ? '.panel li button' : '.none'), n = await open.count()
+    if (s === 'links') ok(n === l.quranCrossRefs.length, `${l.id}: ${n} verses listed, expected ${l.quranCrossRefs.length}`)
+    const bad = await open.evaluateAll(async (all) => {
+      const out = []
+      for (const el of all) {
+        el.click(); await new Promise((r) => setTimeout(r, 30))
+        const box = [...document.querySelectorAll('.panel [data-open]')].at(-1)
+        if (el.getAttribute('aria-expanded') !== 'true' || !box) out.push(`${el.textContent} does not open`)
+        else if (!box.querySelector('.verse')?.textContent.trim() || !box.querySelector('.meaning')?.textContent.trim()) out.push(`${el.textContent} is empty`)
+        if (document.querySelector('.panel-body').scrollWidth > document.querySelector('.panel-body').clientWidth + 1) out.push(`${el.textContent} spills out`)
+        el.click(); await new Promise((r) => setTimeout(r, 10))
+      }
+      return out
+    })
+    ok(!bad.length, `${l.id} ${s}: ${bad.join('; ')}`)
   }
+}
+const opening = async ({ page, ok, shot }) => {
+  await page.waitForTimeout(1500)
+  ok(page.url().endsWith('#/begin/1'), 'the first visit starts with the opening')
+  const stars = () => page.locator('svg [aria-label*="lesson"][aria-expanded]').count(), want = [0, 0, 1, 2, 3, 4, 4]
+  for (const [i, n] of want.entries()) {
+    await page.waitForTimeout(1300)
+    ok(await stars() === n, `opening ${i + 1}: ${await stars()} branches, expected ${n}`)
+    ok(!(await labelsInside(page)), `opening ${i + 1}: labels cut off: ${await labelsInside(page)}`)
+    // the words may not run into the map above them, nor off the screen
+    const clash = await page.evaluate(() => { const o = document.querySelector('.opening').getBoundingClientRect(), low = Math.max(0, ...[...document.querySelectorAll('.star-label')].map((x) => x.getBoundingClientRect()).filter((r) => r.right > innerWidth / 2 - 150 && r.left < innerWidth / 2 + 150).map((r) => r.bottom)); return o.bottom > innerHeight + 1 || low > o.top + 6 ? `text starts at ${o.top}, map ends at ${low}` : '' })
+    ok(!clash, `opening ${i + 1}: ${clash}`)
+    await shot(`beat-${i + 1}`)
+    await page.getByRole('button', { name: i < 6 ? 'Next' : 'Open the map', exact: true }).click()
+  }
+  await page.waitForTimeout(900); ok(await page.getByText('Touch a star to begin').isVisible(), 'the opening ends at the map')
+  await page.reload(); await page.waitForTimeout(700); ok(!page.url().includes('begin'), 'it does not play again by itself')
+  await page.evaluate(() => { location.hash = '#/al-asr' }); await page.waitForTimeout(1000)
+  await page.getByRole('button', { name: 'Watch the map grow' }).click(); await page.waitForTimeout(500)
+  ok(page.url().endsWith('#/begin/1'), 'it can be watched again from Al-Asr')
 }
 const keyboard = async ({ page, ok }) => {
   await page.waitForTimeout(400)
@@ -130,10 +171,12 @@ const keyboard = async ({ page, ok }) => {
   await star(page, 'Fussilat').focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(900)
   ok(await panel(page).isVisible(), 'works with a keyboard, with motion turned off')
   ok(await page.evaluate(() => document.activeElement?.tagName === 'H2'), 'focus moves into the lesson')
-  for (let i = 0; i < 6; i++) { await page.locator('.panel-foot > button').click(); await page.waitForTimeout(350) }
+  await page.locator('.ref').first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(400)
+  ok(await page.locator('.panel [data-open]').count() === 1, 'a linked verse opens with the keyboard')
+  await page.getByRole('button', { name: 'Finish lesson' }).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500)
   ok(await page.getByText('Fussilat now lights the way home').isVisible(), 'finishing works with motion turned off')
-  await page.evaluate(() => { location.hash = '#/al-asr/asr' }); await page.waitForTimeout(700)
-  await page.locator('.panel-foot > button').click(); await page.waitForTimeout(500)
+  await page.evaluate(() => { location.hash = '#/al-asr' }); await page.waitForTimeout(700)
+  await page.getByRole('button', { name: 'Finish lesson' }).click(); await page.waitForTimeout(500)
   ok(await page.getByText('The centre is lit').isVisible(), 'Al-Asr itself can be finished')
 }
 
@@ -144,6 +187,8 @@ await Promise.all([
   run('desktop-light', { viewport: { width: 1440, height: 900 } }, 'day', journey(false)),
   run('lessons-a', { ...phone, viewport: { width: 360, height: 640 } }, 'day', everyLesson(all.slice(0, half))),
   run('lessons-b', { ...phone, viewport: { width: 360, height: 640 } }, 'night', everyLesson(all.slice(half))),
+  run('opening-phone', { ...phone, viewport: { width: 360, height: 640 } }, 'night', opening, { first: true }),
+  run('opening-desktop', { viewport: { width: 1280, height: 720 } }, 'day', opening, { first: true }),
   run('keyboard', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }, 'night', keyboard),
 ])
 await browser.close()

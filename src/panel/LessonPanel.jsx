@@ -1,47 +1,74 @@
-// The open lesson. One idea on screen at a time.
+// The open lesson: one story to read from top to bottom, with everything else a touch away.
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { STEPS, lessonById, root } from '../lib/lessons.js'
+import { STEPS, branches, lessonById, nameOf, pieces, readOnline, root, verseIn } from '../lib/lessons.js'
 
-const Title = ({ children }) => <h2 tabIndex={-1} className="font-title pr-12 text-[26px] leading-[1.2] outline-none [text-wrap:balance] md:text-[30px]">{children}</h2>
-const Arabic = ({ children, long }) => <p lang="ar" className={`verse my-0 ${long ? 'text-[23px] md:text-[27px]' : 'text-[29px] md:text-[34px]'}`}>{children}</p>
-const size = (t) => t.length > 130
 // a little room around the blessing sign, which is wider than its letter space
 const Text = ({ children }) => children.split(/\s*(ﷺ)\s*/).map((p, i) => (p === 'ﷺ' ? <span key={i} className="saw">ﷺ</span> : p))
+const Title = ({ children }) => <h2 tabIndex={-1} className="font-title m-0 text-[27px] leading-[1.2] outline-none [text-wrap:balance] md:text-[31px]">{children}</h2>
+// opens in place, then moves just enough to be seen
+const Unfold = ({ children }) => (
+  <motion.div className="overflow-hidden" onAnimationComplete={() => document.querySelector('.panel [data-open]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.3, 0, 0.1, 1] }}>{children}</motion.div>
+)
 
-// A few small choices with one shown at a time, so nothing piles up.
-function OneByOne({ names, label, children }) {
-  const [i, setI] = useState(0)
+function VerseText({ r, why }) {
   return (
-    <>
-      {names.length > 1 && (
-        <div role="tablist" aria-label={label} className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-          {names.map((n, k) => (
-            <button key={n} role="tab" aria-selected={k === i} onClick={() => setI(k)}
-              className={`min-h-11 border-b-2 px-0.5 text-[17px] transition-colors ${k === i ? 'border-gold text-ink' : 'border-transparent text-ink-2'}`}>{n}</button>
-          ))}
-        </div>
-      )}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={i} role="tabpanel" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>{children(i)}</motion.div>
-      </AnimatePresence>
-    </>
+    <div data-open="" className="scroll-my-10 border-l-2 border-line pl-4">
+      <p className="meaning m-0 text-[18px] md:text-[19px]">{r.english}</p>
+      <p lang="ar" className="verse side m-0 mt-1 text-[19px] md:text-[21px]">{r.arabic}</p>
+      {why && <p className="meaning m-0 mt-1 text-[17px] text-ink-2"><Text>{r.why}</Text></p>}
+      <a href={readOnline(r.reference)} target="_blank" rel="noopener noreferrer" className="inline-block py-2 text-[16px] text-ink-2 underline decoration-line underline-offset-4">{nameOf(r.reference)}{r.part && ', part of the verse'}</a>
+    </div>
   )
 }
 
-function Verse({ l }) {
-  const link = `https://quran.com/${l.reference.replace(':', '/')}`
+// One paragraph. A linked verse opens right under it, so the place is never lost.
+function Paragraph({ l, p }) {
+  const [open, setOpen] = useState(null)
+  const toggle = (ref) => setOpen(open === ref ? null : ref)
+  return (
+    <div data-pillar={p.pillar || ''} className="mt-4">
+      <p className="meaning story m-0">
+        {pieces(p.text).map((x, i) => typeof x === 'string' ? <Text key={i}>{x}</Text>
+          : <span key={i} role="button" tabIndex={0} className="ref" aria-expanded={open === x.ref} onClick={() => toggle(x.ref)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(x.ref) } }}><Text>{x.words}</Text></span>)}
+      </p>
+      <AnimatePresence initial={false} mode="wait">{open && <Unfold key={open}><div className="pt-4 pb-1"><VerseText r={verseIn(l, open)} /></div></Unfold>}</AnimatePresence>
+    </div>
+  )
+}
+
+function Story({ l, done, onStep, onFinish, onReopen, onOpenNext, onClose, onOpening }) {
+  const next = l.opensNext && lessonById(l.opensNext)
+  const rows = [
+    { id: 'words', label: 'Key words', note: l.keyTerms.map((t) => t.word).join(', ') },
+    { id: 'links', label: 'Every verse', note: `${l.quranCrossRefs.length} verses, and why each one is here` },
+    { id: 'hadith', label: 'Hadith', note: `${l.hadith.length} ${l.hadith.length === 1 ? 'saying' : 'sayings'}, with sources` },
+    { id: 'meaning', label: 'The scholars', note: l.explanation.scholars.map((s) => s.name).join(', ') },
+  ]
   return (
     <>
       <Title>{l.questionItAnswers}</Title>
-      <div className="my-auto py-4">
-        <Arabic long={size(l.arabic)}>{l.arabic}</Arabic>
-        <p className="meaning mx-auto mt-3 max-w-[34ch] text-center text-[20px]">{l.english}</p>
+      <div className="mt-4 mb-6">
+        <p className="meaning m-0 text-[20px] leading-[1.4] text-ink md:text-[21px]">{l.english}</p>
+        <p lang="ar" className="verse side m-0 mt-2 text-[19px] md:text-[21px]">{l.arabic}</p>
+        <p className="m-0 mt-1 text-[16px] text-ink-2">{l.title} {l.arabicReference}</p>
       </div>
-      <p className="text-center text-[16px] text-ink-2">
-        {l.title} {l.arabicReference}{' '}
-        <a href={link} target="_blank" rel="noopener noreferrer" className="ml-2 inline-block py-2 underline decoration-line underline-offset-4">Read the whole passage</a>
-      </p>
+      {l.story.map((p, i) => <Paragraph key={i} l={l} p={p} />)}
+      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1">
+        {done
+          ? <button className="big" onClick={next ? onOpenNext : onClose}>{next ? `Next: ${next.title}` : 'Back to the map'}</button>
+          : <button className="big" onClick={onFinish}>Finish lesson</button>}
+        {done && <button onClick={onReopen} className="min-h-11 text-[16px] text-ink-2 underline decoration-line underline-offset-4">Mark as not finished</button>}
+      </div>
+      <h3 className="font-title mt-10 mb-1 text-[21px] font-normal">Look closer</h3>
+      <ul className="m-0 list-none p-0">
+        {rows.map((r) => (
+          <li key={r.id} className="border-t border-edge"><button onClick={() => onStep(r.id)} className="w-full py-3 text-left"><span className="text-[19px]">{r.label}</span><br /><span className="text-[16px] text-ink-2">{r.note}</span></button></li>
+        ))}
+        {l.id === root.id && <li className="border-t border-edge"><button onClick={onOpening} className="w-full py-3 text-left"><span className="text-[19px]">Watch the map grow</span><br /><span className="text-[16px] text-ink-2">The four branches, word by word</span></button></li>}
+      </ul>
+      <p className="meaning mt-6 mb-0 text-[16px] text-ink-2">{l.storySource && `Retold from ${l.storySource}. `}{!l.reviewed && 'Draft, not yet checked by a scholar.'}</p>
     </>
   )
 }
@@ -50,12 +77,12 @@ function Words({ l }) {
   return (
     <>
       <Title>Key words</Title>
-      <dl className="my-auto py-3">
-        {l.keyTerms.map((t, i) => (
-          <motion.div key={t.word} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.35, duration: 0.5 }} className="grid grid-cols-[minmax(92px,38%)_1fr] items-center gap-x-5 py-2">
-            <dt lang="ar" dir="rtl" className="font-arabic text-center text-[24px] leading-[1.9] text-gold md:text-[27px]">{t.arabic}</dt>
-            <dd><span className="font-title text-[18px]">{t.word}</span><br />{t.meaning}</dd>
-          </motion.div>
+      <dl className="mt-3 mb-0">
+        {l.keyTerms.map((t) => (
+          <div key={t.word} className="border-t border-edge py-3 first:border-t-0">
+            <dt className="flex items-baseline justify-between gap-4"><span className="font-title text-[20px]">{t.word}</span><span lang="ar" dir="rtl" className="font-arabic text-[20px] leading-[1.9] text-gold">{t.arabic}</span></dt>
+            <dd className="meaning m-0 text-ink-2"><Text>{t.meaning}</Text></dd>
+          </div>
         ))}
       </dl>
     </>
@@ -63,21 +90,21 @@ function Words({ l }) {
 }
 
 function Links({ l }) {
+  const [open, setOpen] = useState(null)
   return (
     <>
-      <Title>The Qur'an opens the Qur'an</Title>
-      <OneByOne names={l.quranCrossRefs.map((r) => r.reference)} label="Linked verses">
-        {(i) => {
-          const r = l.quranCrossRefs[i]
-          return (
-            <div className="pt-3">
-              <Arabic long={size(r.arabic) || r.arabic.length > 90}>{r.arabic}</Arabic>
-              <p className="meaning mt-2 text-center text-[19px]">{r.english}</p>
-              <p className="meaning mt-4 text-ink-2"><Text>{r.why}</Text></p>
-            </div>
-          )
-        }}
-      </OneByOne>
+      <Title>Every verse in this lesson</Title>
+      <p className="meaning mt-2 mb-3 text-ink-2">Touch one to read it.</p>
+      <ul className="m-0 list-none p-0">
+        {l.quranCrossRefs.map((r) => (
+          <li key={r.reference} className="border-t border-edge">
+            <button aria-expanded={open === r.reference} onClick={() => setOpen(open === r.reference ? null : r.reference)} className="w-full py-3 text-left">
+              <span className="font-title text-[18px]">{nameOf(r.reference)}</span><br /><span className="text-ink-2"><Text>{r.why}</Text></span>
+            </button>
+            <AnimatePresence initial={false}>{open === r.reference && <Unfold><div className="pb-4"><VerseText r={r} /></div></Unfold>}</AnimatePresence>
+          </li>
+        ))}
+      </ul>
     </>
   )
 }
@@ -86,81 +113,91 @@ function Hadith({ l }) {
   return (
     <>
       <Title><Text>From the Prophet ﷺ and his Companions</Text></Title>
-      <div className="my-auto space-y-6 py-4">
-        {l.hadith.map((h) => (
-          <figure key={h.source} className="m-0">
-            <blockquote className="meaning m-0 text-[22px] leading-[1.45]"><Text>{h.text}</Text></blockquote>
-            <figcaption className="mt-3 text-ink-2">In brief, from {h.source}</figcaption>
-          </figure>
-        ))}
-      </div>
+      {l.hadith.map((h) => (
+        <figure key={h.text} className="m-0 mt-6">
+          <blockquote className="meaning m-0 text-[20px] leading-[1.45]"><Text>{h.text}</Text></blockquote>
+          <figcaption className="mt-1 text-[16px] text-ink-2">In brief, from {h.source}</figcaption>
+        </figure>
+      ))}
     </>
   )
 }
 
 function Meaning({ l }) {
-  const s = l.explanation.scholars
   return (
     <>
-      <Title>What it means</Title>
-      <p className="meaning mt-3 text-[20px]">{l.explanation.summary}</p>
-      <OneByOne names={s.map((x) => x.name)} label="Scholars">
-        {(i) => <><p className="meaning pt-2">{s[i].says}</p><p className="mt-2 text-[16px] text-ink-2">{s[i].source}</p></>}
-      </OneByOne>
-      {!l.reviewed && <p className="mt-auto pt-4 text-[16px] text-ink-2">Draft summary, not yet checked by a scholar.</p>}
+      <Title>What the scholars say</Title>
+      {l.explanation.scholars.map((s) => (
+        <div key={s.name} className="mt-6">
+          <h3 className="font-title m-0 text-[20px] font-normal">{s.name}</h3>
+          <p className="meaning m-0 mt-1"><Text>{s.says}</Text></p>
+          <p className="m-0 mt-1 text-[16px] text-ink-2">{s.source}</p>
+        </div>
+      ))}
     </>
   )
 }
 
-function BackToAsr({ l, done, onReopen }) {
+// Al-Asr's four words, always in sight. The one you are reading about is lit.
+function Thread({ l, now, onGo }) {
+  const has = (id) => l.story.some((p) => (p.pillar || '').includes(id))
   return (
-    <>
-      <Title>{l.id === root.id ? 'The centre of the map' : 'Back to Al-Asr'}</Title>
-      <div className="my-auto py-4">
-        <p className="meaning text-[22px] leading-[1.45]">{l.linkBack}</p>
-        {l.opensNext && <p className="mt-5 text-ink-2">It opens the way to {lessonById(l.opensNext).title}.</p>}
-      </div>
-      {done && <p className="text-[16px] text-ink-2">You finished this lesson. <button onClick={onReopen} className="min-h-11 underline decoration-line underline-offset-4">Mark as not finished</button></p>}
-    </>
+    <div role="group" aria-label="The four words of Al-Asr in this lesson" className="-ml-1.5 flex min-w-0">
+      {branches.map((b) => {
+        const on = now.includes(b.id)
+        return <button key={b.id} disabled={!has(b.id)} aria-current={on || undefined} onClick={() => onGo(b.id)} className={`thread ${on ? 'on' : ''}`}>{b.short}</button>
+      })}
+    </div>
   )
 }
 
-const BODY = { verse: Verse, words: Words, links: Links, hadith: Hadith, meaning: Meaning, asr: BackToAsr }
+const BODY = { story: Story, words: Words, links: Links, hadith: Hadith, meaning: Meaning }
 
-export default function LessonPanel({ id, step, done, onStep, onClose, onFinish, onReopen, onOpenNext }) {
-  const l = lessonById(id), i = STEPS.findIndex((s) => s.id === step), Body = BODY[step], next = STEPS[i + 1]
-  const box = useRef(null), first = useRef(true)
+export default function LessonPanel({ id, step, ...does }) {
+  const l = lessonById(id), Body = BODY[step], box = useRef(null), first = useRef(true), left = useRef({})
+  const [reading, setReading] = useState(false), [now, setNow] = useState('')
+  const story = step === 'story'
+
   useEffect(() => {
     // keep keyboard and screen-reader users with the content as it changes
     const t = setTimeout(() => box.current?.querySelector('h2')?.focus({ preventScroll: true }), first.current ? 500 : 320)
     first.current = false
     return () => clearTimeout(t)
   }, [id, step])
+
+  const look = () => {
+    const b = box.current
+    if (!b) return
+    if (b.scrollTop > 24) setReading(true); else if (b.scrollTop <= 0) setReading(false)
+    if (!story) return
+    left.current[id] = b.scrollTop
+    const line = b.getBoundingClientRect().top + b.clientHeight * 0.45, all = [...b.querySelectorAll('[data-pillar]')]
+    const at = all.filter((p) => p.getBoundingClientRect().top < line).at(-1)
+    setNow(at?.dataset.pillar ?? '')
+  }
+  // a new page starts at its top; the story opens again where it was left
+  const settle = () => { if (box.current) { box.current.scrollTop = story ? left.current[id] || 0 : 0; look() } }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const go = (pillar) => {
+    const b = box.current, p = [...b.querySelectorAll('[data-pillar]')].find((x) => x.dataset.pillar.includes(pillar))
+    b.scrollTo({ top: b.scrollTop + p.getBoundingClientRect().top - b.getBoundingClientRect().top - 24, behavior: still ? 'auto' : 'smooth' })
+  }
+
   return (
-    <motion.section aria-label={`Lesson: ${l.title}`} className="panel fixed z-20 flex flex-col border-edge bg-sheet"
+    <motion.section aria-label={`Lesson: ${l.title}`} className={`panel fixed z-20 flex flex-col border-edge bg-sheet ${reading ? 'reading' : ''}`}
       initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 60, transition: { duration: 0.3 } }} transition={{ type: 'spring', stiffness: 120, damping: 20 }}>
-      <button onClick={onClose} aria-label="Close lesson" className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-sheet text-ink-2 md:top-7 md:right-7">
-        <svg viewBox="0 0 24 24" className="size-6 fill-none stroke-current" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
-      </button>
-      <div ref={box} className="panel-body flex-1 overflow-y-auto overscroll-contain">
+      <div className="panel-top flex items-center justify-between">
+        {story ? <Thread l={l} now={now} onGo={go} /> : <button onClick={() => does.onStep('story')} className="flex min-h-11 items-center gap-2 text-[17px] text-ink-2"><svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500" /></svg>Back to the story</button>}
+        <button onClick={does.onClose} aria-label="Close lesson" className="-mr-2.5 grid size-11 shrink-0 place-items-center text-ink-2">
+          <svg viewBox="0 0 24 24" className="size-6 fill-none stroke-current" strokeWidth="1.6" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      <div ref={box} onScroll={look} className="panel-body flex-1 overflow-y-auto overscroll-contain">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={id + step} className="flex min-h-full flex-col" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.28 }}>
-            <Body l={l} done={done} onReopen={onReopen} />
+          <motion.div key={id + step} ref={(el) => { if (el && el !== box.shown) { box.shown = el; settle() } }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}>
+            <Body l={l} {...does} />
           </motion.div>
         </AnimatePresence>
-      </div>
-      <div className="panel-foot flex items-center justify-between gap-3">
-        <div className="-ml-2 flex min-w-[108px] flex-1">
-          {STEPS.map((s, k) => (
-            <button key={s.id} onClick={() => onStep(s.id)} aria-label={s.label} aria-current={k === i ? 'step' : undefined} className="grid h-11 min-w-0 max-w-[26px] flex-1 place-items-center">
-              <span className={`diamond ${k <= i ? 'on' : ''} ${k === i ? 'here' : ''}`} />
-            </button>
-          ))}
-        </div>
-        <button className="min-h-12 rounded-full bg-btn px-5 text-[18px] font-medium whitespace-nowrap text-btn-ink transition-transform active:scale-95"
-          onClick={next ? () => onStep(next.id) : done ? (l.opensNext ? onOpenNext : onClose) : onFinish}>
-          {next ? `Next: ${next.next}` : done ? (l.opensNext ? `Next: ${lessonById(l.opensNext).title}` : 'Back to the map') : 'Finish lesson'}
-        </button>
       </div>
     </motion.section>
   )

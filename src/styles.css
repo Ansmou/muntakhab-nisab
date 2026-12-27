@@ -37,7 +37,7 @@ body {
 }
 .backdrop { position: fixed; inset: 0; background: radial-gradient(120% 80% at 50% 42%, var(--sky-a), var(--sky-b) 48%, var(--sky-c)); }
 button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 h2:focus-visible { outline: none; }
 
@@ -53,29 +53,43 @@ svg text.ar { font-family: var(--font-arabic); }
 .breathing { animation: breathe 6s ease-in-out infinite; }
 .turning { animation: turn 240s linear infinite; transform-origin: 0 0; }
 
-.verse { font-family: var(--font-arabic); direction: rtl; text-align: center; color: var(--gold); line-height: 2.1; text-wrap: balance; }
+.verse { font-family: var(--font-arabic); direction: rtl; text-align: center; color: var(--gold); line-height: 1.95; text-wrap: balance; }
+.verse.side { text-align: right; text-wrap: pretty; }
 .meaning { text-wrap: pretty; }
 .saw { padding-inline: .22em .3em; line-height: 1; }
-.diamond { width: 9px; height: 9px; rotate: 45deg; border: 1.3px solid var(--line); transition: all .4s; }
-.diamond.on { background: var(--gold); border-color: var(--gold); }
-.diamond.here { width: 12px; height: 12px; }
+
+.story { font-size: 19px; line-height: 1.58; }
+.wide .story { font-size: 20px; }
+.ref { cursor: pointer; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.ref[aria-expanded="true"] { color: var(--gold); }
+.big { min-height: 48px; padding: 0 28px; border-radius: 99px; background: var(--btn); color: var(--btn-ink); font-size: 18px; font-weight: 500; transition: transform .2s; }
+.big:active { transform: scale(.96); }
+.thread { min-height: 44px; padding: 0 6px; font-size: 15.5px; color: var(--ink-2); white-space: nowrap; transition: color .5s, opacity .5s; }
+.thread::after { content: ""; display: block; height: 2px; margin-top: 1px; background: var(--gold); transform: scaleX(0); transition: transform .5s; }
+.thread.on { color: var(--gold); }
+.thread.on::after { transform: none; }
+.thread:disabled { opacity: .45; cursor: default; }
 
 @media (prefers-reduced-motion: reduce) {
   .breathing, .turning { animation: none; }
+  .panel, .thread, .thread::after { transition: none; }
 }
 
 /* Lesson panel: a sheet from below on phones, a side page on wide screens */
 .bar { right: 0; padding: max(10px, env(safe-area-inset-top)) 22px 0; }
-.panel { left: 0; right: 0; bottom: 0; height: 60%; border-radius: 28px 28px 0 0; border-top-width: 1px; }
-.panel-body { padding: 24px 26px 14px; mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
-.panel-foot { padding: 8px 26px max(18px, env(safe-area-inset-bottom)); }
+.panel { left: 0; right: 0; bottom: 0; height: 60%; border-radius: 28px 28px 0 0; border-top-width: 1px; transition: height .4s cubic-bezier(.3, 0, .1, 1); }
+.panel.reading { height: calc(100% - 64px); }
+.panel-top { padding: 8px 26px 0; }
+.panel-body { padding: 14px 26px max(36px, env(safe-area-inset-bottom)); mask-image: linear-gradient(transparent, #000 14px calc(100% - 26px), transparent); }
+.opening { padding: 0 24px max(26px, env(safe-area-inset-bottom)); }
+.branch-words { top: calc(max(10px, env(safe-area-inset-top)) + 52px); }
 .home-button { left: 18px; bottom: max(24px, env(safe-area-inset-bottom)); }
 .home-button.on-right { left: auto; right: 18px; }
 .in-lesson .home-button { left: 18px; right: auto; bottom: calc(60% + 10px); }
 .in-lesson .home-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.wide .panel { left: auto; top: 0; width: 470px; height: auto; border-radius: 0; border-top-width: 0; border-left-width: 1px; }
-.wide .panel-body { padding: 76px 48px 10px; }
-.wide .panel-foot { padding: 12px 48px 40px; }
+.wide .panel, .wide .panel.reading { left: auto; top: 0; width: 560px; height: auto; border-radius: 0; border-top-width: 0; border-left-width: 1px; }
+.wide .panel-top { padding: 14px 56px 0; }
+.wide .panel-body { padding: 20px 56px 48px; }
 .wide .home-button, .wide.in-lesson .home-button { left: 24px; right: auto; bottom: 24px; }
 .wide.in-lesson .home-button span { position: static; width: auto; height: auto; clip-path: none; }
-.wide.in-lesson .bar { right: 470px; }
+.wide.in-lesson .bar { right: 560px; }

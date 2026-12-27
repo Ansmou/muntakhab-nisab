@@ -7,13 +7,14 @@ try { data = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) {
   console.error(`lessons.json cannot be read. Usually a comma or a quote mark is missing.\n${e.message}`)
   process.exit(1)
 }
+const verses = JSON.parse(fs.readFileSync(new URL('../src/data/verses.json', import.meta.url), 'utf8'))
 const all = [data.root, ...data.lessons], ids = all.map((l) => l.id), branchIds = data.branches.map((b) => b.id)
 const say = (l, m) => problems.push(`${l.id || l.title || 'A lesson with no id'}: ${m}`)
 const arabicOnly = /[\u0600-\u06ff]/
 for (const l of all) {
   if (!/^[a-z0-9-]+$/.test(l.id || '')) say(l, 'id must be small letters, numbers and dashes, like "al-hujurat"')
   if (ids.indexOf(l.id) !== ids.lastIndexOf(l.id)) say(l, 'this id is used twice')
-  for (const k of ['title', 'reference', 'nisabLesson', 'questionItAnswers', 'arabic', 'arabicReference', 'english', 'linkBack', 'mapPath']) if (!l[k]?.trim?.()) say(l, `"${k}" is empty`)
+  for (const k of ['title', 'reference', 'nisabLesson', 'questionItAnswers', 'arabic', 'arabicReference', 'english', 'mapPath']) if (!l[k]?.trim?.()) say(l, `"${k}" is empty`)
   if (typeof l.urdu !== 'string') say(l, '"urdu" is missing. Leave it as "" for now')
   if (!/^\d+:\d+(-\d+)?$/.test(l.reference || '')) say(l, '"reference" must look like 49:1-18')
   if (l.arabic && !arabicOnly.test(l.arabic)) say(l, '"arabic" has no Arabic in it')
@@ -31,9 +32,18 @@ for (const l of all) {
     l[k].forEach((x, i) => fields.forEach((f) => { if (!x[f]?.trim?.()) say(l, `"${k}" number ${i + 1}: "${f}" is empty`) }))
   }
   list('keyTerms', ['arabic', 'word', 'meaning'])
-  list('quranCrossRefs', ['reference', 'arabic', 'english', 'why'])
+  list('quranCrossRefs', ['reference', 'why'])
+  const linked = (Array.isArray(l.quranCrossRefs) ? l.quranCrossRefs : []).map((r) => r.reference)
+  l.quranCrossRefs?.forEach?.((r) => {
+    if (linked.indexOf(r.reference) !== linked.lastIndexOf(r.reference)) say(l, `${r.reference} is listed twice in "quranCrossRefs"`)
+    if (!verses[r.reference] && !(r.arabic?.trim?.() && r.english?.trim?.())) say(l, `${r.reference} is new to the app, so give it "arabic" and "english"`)
+  })
+  list('story', ['text'])
+  l.story?.forEach?.((p, i) => {
+    for (const x of (p.pillar || '').split(' ').filter(Boolean)) if (!branchIds.includes(x)) say(l, `story paragraph ${i + 1}: "pillar" must be made of ${branchIds.join(', ')}`)
+    for (const m of String(p.text).matchAll(/\]\(([^)]*)\)/g)) if (!linked.includes(m[1])) say(l, `story paragraph ${i + 1} links to ${m[1]}, so add ${m[1]} to "quranCrossRefs"`)
+  })
   list('hadith', ['text', 'source'])
-  if (!l.explanation?.summary?.trim?.()) say(l, '"explanation" needs a "summary"')
   if (!l.explanation?.scholars?.length) say(l, '"explanation" needs at least one scholar')
   else l.explanation.scholars.forEach((s, i) => ['name', 'says', 'source'].forEach((f) => { if (!s[f]?.trim?.()) say(l, `scholar number ${i + 1}: "${f}" is empty`) }))
 }
