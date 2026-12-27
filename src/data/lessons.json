@@ -1,0 +1,705 @@
+{
+  "root": {
+    "id": "al-asr",
+    "title": "Al-Asr",
+    "reference": "103:1-3",
+    "nisabLesson": "Part 1, lesson 1",
+    "branch": "",
+    "mapPath": "Al-Asr",
+    "status": "open",
+    "questionItAnswers": "What saves a person from loss?",
+    "arabicReference": "103:1-3",
+    "arabic": "وَٱلْعَصْرِ ۝ إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ ۝ إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ",
+    "urdu": "",
+    "english": "By time. Humankind is in loss, except those who believe and do good deeds, and urge one another to truth, and urge one another to patience.",
+    "keyTerms": [
+      {
+        "arabic": "ٱلْعَصْر",
+        "word": "Al-Asr",
+        "meaning": "Time that is running out. It is called as a witness."
+      },
+      {
+        "arabic": "خُسْر",
+        "word": "Khusr",
+        "meaning": "Loss. Not only of money, but of a whole life."
+      },
+      {
+        "arabic": "تَوَاصَوْا۟",
+        "word": "Tawasaw",
+        "meaning": "They urge one another. It takes at least two people."
+      }
+    ],
+    "quranCrossRefs": [
+      {
+        "reference": "90:17",
+        "arabic": "ثُمَّ كَانَ مِنَ ٱلَّذِينَ ءَامَنُوا۟ وَتَوَاصَوْا۟ بِٱلصَّبْرِ وَتَوَاصَوْا۟ بِٱلْمَرْحَمَةِ",
+        "english": "Then to be one of those who believe, and urge one another to patience, and urge one another to mercy.",
+        "why": "The same call to urge one another, with mercy added."
+      },
+      {
+        "reference": "31:17",
+        "arabic": "وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ",
+        "english": "Call to what is good, forbid what is wrong, and be patient with whatever befalls you.",
+        "why": "Luqman gives his son the same road."
+      }
+    ],
+    "hadith": [
+      {
+        "text": "When two Companions met, they would not part until one had recited Surah Al-Asr to the other.",
+        "source": "At-Tabarani, quoted by Ibn Kathir on Surah 103"
+      }
+    ],
+    "explanation": {
+      "summary": "Life is like ice melting in a seller's hands. Four things together turn the loss into gain: faith, good deeds, truth and patience.",
+      "scholars": [
+        {
+          "name": "Dr. Israr Ahmed",
+          "says": "All four are needed. One, two or three of them are not enough. Patience follows truth, because standing for truth brings tests.",
+          "source": "Bayan ul Quran, on 103:2-3"
+        },
+        {
+          "name": "Ibn Kathir",
+          "says": "He quotes Imam Ash-Shafi'i: if people pondered this surah, it would be enough for them.",
+          "source": "Tafsir, on Surah 103"
+        },
+        {
+          "name": "Maududi",
+          "says": "He retells Imam Razi's story of the ice seller, whose goods melt away while he calls for buyers.",
+          "source": "Tafhim ul Quran, on 103:1-3"
+        },
+        {
+          "name": "Nouman Ali Khan",
+          "says": "The three verses are one sentence, and every passage of the Qur'an comes back to one of these four.",
+          "source": "Bayyinah, The Four Things in Surah Al-Asr"
+        }
+      ]
+    },
+    "linkBack": "This is the centre. Every star on the map grows out of these three verses.",
+    "opensNext": "ayat-al-birr",
+    "reviewed": false
+  },
+  "branches": [
+    {
+      "id": "iman",
+      "title": "Faith",
+      "name": "Iman",
+      "arabic": "ءَامَنُوا۟",
+      "line": "What do I hold to be true?"
+    },
+    {
+      "id": "amal",
+      "title": "Good deeds",
+      "name": "Amal-e-Saleh",
+      "arabic": "عَمِلُوا۟ ٱلصَّٰلِحَٰتِ",
+      "line": "How does faith show in my life?"
+    },
+    {
+      "id": "haqq",
+      "title": "Truth",
+      "name": "Tawasi bil-Haqq",
+      "arabic": "تَوَاصَوْا۟ بِٱلْحَقِّ",
+      "line": "How do I invite others to it?"
+    },
+    {
+      "id": "sabr",
+      "title": "Patience",
+      "name": "Tawasi bis-Sabr",
+      "arabic": "تَوَاصَوْا۟ بِٱلصَّبْرِ",
+      "line": "How do we hold on when it is hard?"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "al-fatiha",
+      "title": "Al-Fatiha",
+      "reference": "1:1-7",
+      "nisabLesson": "Part 2, lesson 1",
+      "branch": "iman",
+      "mapPath": "Al-Asr > Faith > Al-Fatiha",
+      "status": "open",
+      "questionItAnswers": "What do I ask for, once I know my Lord?",
+      "arabicReference": "1:5-6",
+      "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "urdu": "",
+      "english": "You alone we worship; You alone we ask for help. Show us the straight path.",
+      "keyTerms": [
+        {
+          "arabic": "نَعْبُدُ",
+          "word": "Na'budu",
+          "meaning": "We worship. It holds adoration, obedience and service together."
+        },
+        {
+          "arabic": "نَسْتَعِينُ",
+          "word": "Nasta'in",
+          "meaning": "We ask for help. A promise this big cannot be kept alone."
+        },
+        {
+          "arabic": "ٱلصِّرَٰط",
+          "word": "As-Sirat",
+          "meaning": "The path, straight and clear."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "4:69",
+          "arabic": "وَمَن يُطِعِ ٱللَّهَ وَٱلرَّسُولَ فَأُو۟لَٰٓئِكَ مَعَ ٱلَّذِينَ أَنْعَمَ ٱللَّهُ عَلَيْهِم مِّنَ ٱلنَّبِيِّۦنَ وَٱلصِّدِّيقِينَ وَٱلشُّهَدَآءِ وَٱلصَّٰلِحِينَ",
+          "english": "Whoever obeys Allah and the Messenger is with those Allah has favoured: the prophets, the truthful, the martyrs and the righteous.",
+          "why": "This names the people whose path we ask for."
+        },
+        {
+          "reference": "2:2",
+          "arabic": "ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًۭى لِّلْمُتَّقِينَ",
+          "english": "This is the Book in which there is no doubt, a guidance for those who are mindful of Allah.",
+          "why": "We ask for guidance, and the next surah opens with the answer."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "Allah says: I have divided the prayer into two halves between Me and My servant, and My servant shall have what he asks for.",
+          "source": "Sahih Muslim 395"
+        }
+      ],
+      "explanation": {
+        "summary": "Think of a handshake. The servant makes a promise, then asks at once for the help to keep it. The help we ask for is guidance.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "Verse 5 is a covenant, like a handshake. Deciding to serve Allah is easy; keeping to it is hard, so we ask for His help straight away.",
+            "source": "Bayan ul Quran, on 1:5"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "The surah is itself called \"the prayer\", because it is shared between Allah and His servant.",
+            "source": "Tafsir, on Surah 1"
+          },
+          {
+            "name": "Maududi",
+            "says": "Worship here means adoration, obedience and service, all three at the same time.",
+            "source": "Tafhim ul Quran, note 6"
+          }
+        ]
+      },
+      "linkBack": "Al-Asr begins the way out of loss with faith. Al-Fatiha puts that faith into words, and asks to be led on.",
+      "opensNext": "aal-e-imran",
+      "reviewed": false
+    },
+    {
+      "id": "aal-e-imran",
+      "title": "Aal-e-Imran",
+      "reference": "3:190-195",
+      "nisabLesson": "Part 2, lesson 2",
+      "branch": "iman",
+      "mapPath": "Al-Asr > Faith > Aal-e-Imran",
+      "status": "open",
+      "questionItAnswers": "How do thinking people arrive at faith?",
+      "arabicReference": "3:190",
+      "arabic": "إِنَّ فِى خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ لَءَايَٰتٍۢ لِّأُو۟لِى ٱلْأَلْبَٰبِ",
+      "urdu": "",
+      "english": "In the creation of the heavens and the earth, and in the turning of night and day, there are signs for people of understanding.",
+      "keyTerms": [
+        {
+          "arabic": "ءَايَٰت",
+          "word": "Ayat",
+          "meaning": "Signs. The sky is full of them, and so is the Book."
+        },
+        {
+          "arabic": "أُو۟لِى ٱلْأَلْبَٰبِ",
+          "word": "Ulul-albab",
+          "meaning": "People of understanding, who look past the surface."
+        },
+        {
+          "arabic": "يَتَفَكَّرُونَ",
+          "word": "Yatafakkarun",
+          "meaning": "They think deeply."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "10:6",
+          "arabic": "إِنَّ فِى ٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ وَمَا خَلَقَ ٱللَّهُ فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَتَّقُونَ",
+          "english": "In the turning of night and day, and in all that Allah has created in the heavens and the earth, there are signs for people who are mindful of Him.",
+          "why": "The same signs, for the same kind of heart."
+        },
+        {
+          "reference": "38:29",
+          "arabic": "كِتَٰبٌ أَنزَلْنَٰهُ إِلَيْكَ مُبَٰرَكٌۭ لِّيَدَّبَّرُوٓا۟ ءَايَٰتِهِۦ وَلِيَتَذَكَّرَ أُو۟لُوا۟ ٱلْأَلْبَٰبِ",
+          "english": "A blessed Book We have sent down to you, so that they may ponder its verses, and people of understanding may take it to heart.",
+          "why": "The same people read the sky and the Book."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "Ibn Abbas saw the Prophet ﷺ rise in the last third of the night, look up at the sky and recite this verse. Then he stood in prayer.",
+          "source": "Sahih al-Bukhari 4569"
+        }
+      ],
+      "explanation": {
+        "summary": "Look up. Remember. Think. The sky leads to its Maker, and its order tells us that life has a purpose and an answer to give.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "Seeing the signs is the first step. The next is to keep remembering Allah. Thought and remembrance travel together.",
+            "source": "Bayan ul Quran, on 3:190"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "They remember Allah in every state, standing, sitting and lying down, in heart and in speech.",
+            "source": "Tafsir, on 3:191"
+          },
+          {
+            "name": "Maududi",
+            "says": "An order this wise cannot leave a thinking, choosing person unanswerable. So reflection leads to certainty about the life to come.",
+            "source": "Tafhim ul Quran, note 136"
+          }
+        ]
+      },
+      "linkBack": "The first way out of loss is faith. Here faith grows with open eyes, from the sky above to a prayer in the heart.",
+      "opensNext": "an-nur",
+      "reviewed": false
+    },
+    {
+      "id": "an-nur",
+      "title": "An-Nur",
+      "reference": "24:35-40",
+      "nisabLesson": "Part 2, lesson 3",
+      "branch": "iman",
+      "mapPath": "Al-Asr > Faith > An-Nur",
+      "status": "open",
+      "questionItAnswers": "Where does the light of faith come from?",
+      "arabicReference": "24:35, the opening",
+      "arabic": "ٱللَّهُ نُورُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ ۚ مَثَلُ نُورِهِۦ كَمِشْكَوٰةٍۢ فِيهَا مِصْبَاحٌ ۖ ٱلْمِصْبَاحُ فِى زُجَاجَةٍ ۖ ٱلزُّجَاجَةُ كَأَنَّهَا كَوْكَبٌۭ دُرِّىٌّۭ",
+      "urdu": "",
+      "english": "Allah is the Light of the heavens and the earth. His light is like a niche with a lamp in it. The lamp is in a glass, and the glass is like a shining star.",
+      "keyTerms": [
+        {
+          "arabic": "مِشْكَوٰة",
+          "word": "Mishkat",
+          "meaning": "A niche in the wall that holds a lamp."
+        },
+        {
+          "arabic": "زُجَاجَة",
+          "word": "Zujajah",
+          "meaning": "Clear glass that lets the light through."
+        },
+        {
+          "arabic": "نُّورٌ عَلَىٰ نُورٍۢ",
+          "word": "Nurun ala nur",
+          "meaning": "Light upon light."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "42:52",
+          "arabic": "مَا كُنتَ تَدْرِى مَا ٱلْكِتَٰبُ وَلَا ٱلْإِيمَٰنُ وَلَٰكِن جَعَلْنَٰهُ نُورًۭا نَّهْدِى بِهِۦ مَن نَّشَآءُ مِنْ عِبَادِنَا",
+          "english": "You did not know what the Book was, nor what faith was. But We made it a light by which We guide whom We will.",
+          "why": "Here revelation itself is called a light."
+        },
+        {
+          "reference": "57:12",
+          "arabic": "يَوْمَ تَرَى ٱلْمُؤْمِنِينَ وَٱلْمُؤْمِنَٰتِ يَسْعَىٰ نُورُهُم بَيْنَ أَيْدِيهِمْ وَبِأَيْمَٰنِهِم",
+          "english": "On the day you see the believing men and women, their light shining before them and on their right.",
+          "why": "The light held now is the light that leads the way then."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "In his night prayer the Prophet ﷺ asked: O Allah, place light in my heart, light in my sight and light in my hearing.",
+          "source": "Sahih al-Bukhari 6316"
+        }
+      ],
+      "explanation": {
+        "summary": "Picture an old lamp. In Dr. Israr's reading the chest is the niche and the heart is the lamp. The oil almost glows already. Then revelation touches it: light upon light.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "The light of faith is made of two lights: the light already in our nature, and the light of revelation that wakes it.",
+            "source": "Bayan ul Quran, on 24:35"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "The believer's heart is clear like glass. What it is naturally drawn to and what it learns from the Qur'an agree with each other.",
+            "source": "Tafsir, on 24:35"
+          },
+          {
+            "name": "Maududi",
+            "says": "He reads the lamp differently, as Allah's own light. It fills the whole universe and never fades, yet limited eyes can miss it.",
+            "source": "Tafhim ul Quran, notes 62-66"
+          }
+        ]
+      },
+      "linkBack": "Al-Asr says \"except those who believe\". An-Nur lets us look inside that belief, and shows a lamp being lit.",
+      "opensNext": "al-muminun",
+      "reviewed": false
+    },
+    {
+      "id": "ayat-al-birr",
+      "title": "Ayat al-Birr",
+      "reference": "2:177",
+      "nisabLesson": "Part 1, lesson 2",
+      "branch": "amal",
+      "mapPath": "Al-Asr > Good deeds > Ayat al-Birr",
+      "status": "open",
+      "questionItAnswers": "What does real goodness look like?",
+      "arabicReference": "2:177, the opening",
+      "arabic": "لَّيْسَ ٱلْبِرَّ أَن تُوَلُّوا۟ وُجُوهَكُمْ قِبَلَ ٱلْمَشْرِقِ وَٱلْمَغْرِبِ وَلَٰكِنَّ ٱلْبِرَّ مَنْ ءَامَنَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ وَٱلْمَلَٰٓئِكَةِ وَٱلْكِتَٰبِ وَٱلنَّبِيِّۦنَ وَءَاتَى ٱلْمَالَ عَلَىٰ حُبِّهِۦ",
+      "urdu": "",
+      "english": "Goodness is not that you turn your faces to the east or the west. Goodness is to believe in Allah and the Last Day, the angels, the Book and the prophets, and to give wealth away though it is loved.",
+      "keyTerms": [
+        {
+          "arabic": "ٱلْبِرّ",
+          "word": "Al-Birr",
+          "meaning": "Goodness, all the way through."
+        },
+        {
+          "arabic": "عَلَىٰ حُبِّهِۦ",
+          "word": "Ala hubbihi",
+          "meaning": "Though it is loved. Giving what you would rather keep."
+        },
+        {
+          "arabic": "ٱلْمُوفُونَ",
+          "word": "Al-Mufun",
+          "meaning": "Those who keep their promises."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "49:15",
+          "arabic": "إِنَّمَا ٱلْمُؤْمِنُونَ ٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرَسُولِهِۦ ثُمَّ لَمْ يَرْتَابُوا۟ وَجَٰهَدُوا۟ بِأَمْوَٰلِهِمْ وَأَنفُسِهِمْ فِى سَبِيلِ ٱللَّهِ",
+          "english": "The believers are those who believe in Allah and His Messenger, then never doubt, and strive with their wealth and their lives in the way of Allah.",
+          "why": "Faith and action, side by side again."
+        },
+        {
+          "reference": "59:9",
+          "arabic": "وَيُؤْثِرُونَ عَلَىٰٓ أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌۭ",
+          "english": "They put others before themselves, even when they are in need.",
+          "why": "The giving goes one step further."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "The Prophet ﷺ was asked about goodness. He said: Goodness is good character.",
+          "source": "Sahih Muslim 2553"
+        }
+      ],
+      "explanation": {
+        "summary": "Think of a tree. Faith is the root, out of sight. Care for people is the first fruit. Then come prayer, charity, kept promises and patience.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "People each hold one piece of goodness, like the blind men who each touched one part of an elephant. This verse shows the whole of it.",
+            "source": "Bayan ul Quran, on 2:177"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "Whoever gathers the qualities in this verse has taken hold of every part of Islam.",
+            "source": "Tafsir, on 2:177"
+          },
+          {
+            "name": "Maududi",
+            "says": "Turning east or west is only an example. Outward forms alone are not the goodness that counts with Allah.",
+            "source": "Tafhim ul Quran, note 175"
+          }
+        ]
+      },
+      "linkBack": "Faith at the root, good deeds as the fruit, and patience to the end. Al-Asr opens up inside a single verse.",
+      "opensNext": "luqman",
+      "reviewed": false
+    },
+    {
+      "id": "luqman",
+      "title": "Luqman",
+      "reference": "31:12-19",
+      "nisabLesson": "Part 1, lesson 3",
+      "branch": "amal",
+      "mapPath": "Al-Asr > Good deeds > Luqman",
+      "status": "open",
+      "questionItAnswers": "What would a wise father tell his child?",
+      "arabicReference": "31:17",
+      "arabic": "يَٰبُنَىَّ أَقِمِ ٱلصَّلَوٰةَ وَأْمُرْ بِٱلْمَعْرُوفِ وَٱنْهَ عَنِ ٱلْمُنكَرِ وَٱصْبِرْ عَلَىٰ مَآ أَصَابَكَ ۖ إِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
+      "urdu": "",
+      "english": "My dear son, establish prayer, call to what is good, forbid what is wrong, and be patient with whatever befalls you. That takes firm resolve.",
+      "keyTerms": [
+        {
+          "arabic": "ٱلْحِكْمَة",
+          "word": "Al-Hikmah",
+          "meaning": "Wisdom. Its first sign is thankfulness."
+        },
+        {
+          "arabic": "شِرْك",
+          "word": "Shirk",
+          "meaning": "Giving partners to Allah, the greatest wrong."
+        },
+        {
+          "arabic": "عَزْمِ ٱلْأُمُورِ",
+          "word": "Azm al-umur",
+          "meaning": "Matters that need a firm heart."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "17:23",
+          "arabic": "وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوٓا۟ إِلَّآ إِيَّاهُ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًا",
+          "english": "Your Lord has decreed that you worship none but Him, and be kind to parents.",
+          "why": "Allah first, then parents: the same order as Luqman."
+        },
+        {
+          "reference": "6:82",
+          "arabic": "ٱلَّذِينَ ءَامَنُوا۟ وَلَمْ يَلْبِسُوٓا۟ إِيمَٰنَهُم بِظُلْمٍ أُو۟لَٰٓئِكَ لَهُمُ ٱلْأَمْنُ وَهُم مُّهْتَدُونَ",
+          "english": "Those who believe and do not mix their belief with wrong: safety is theirs, and they are rightly guided.",
+          "why": "The Prophet ﷺ explained this \"wrong\" with Luqman's words."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "The Companions were worried: who has never done wrong? The Prophet ﷺ told them it meant what Luqman told his son: to give partners to Allah is a great wrong.",
+          "source": "Sahih al-Bukhari 4776"
+        }
+      ],
+      "explanation": {
+        "summary": "A father hands his son a small map: know your Lord, honour your parents, pray, stand for good, be patient, and walk humbly.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "Luqman's advice and Surah Al-Asr hold the same four things in different words. Only the terms change.",
+            "source": "Bayan ul Quran, on 31:17"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "Luqman knew that whoever calls people to good will be hurt by some of them. So he added: be patient.",
+            "source": "Tafsir, on 31:17"
+          },
+          {
+            "name": "Maududi",
+            "says": "Setting things right among people needs great courage. It is no task for a weak will.",
+            "source": "Tafhim ul Quran, note 30"
+          }
+        ]
+      },
+      "linkBack": "Al-Asr, spoken by a father. One God is faith, prayer and parents are good deeds, calling to good is truth, and patience is patience.",
+      "opensNext": "fussilat",
+      "reviewed": false
+    },
+    {
+      "id": "al-muminun",
+      "title": "Al-Mu'minun",
+      "reference": "23:1-11",
+      "nisabLesson": "Part 3, lesson 1",
+      "branch": "amal",
+      "mapPath": "Al-Asr > Good deeds > Al-Mu'minun",
+      "status": "open",
+      "questionItAnswers": "What do successful people do every day?",
+      "arabicReference": "23:1-2",
+      "arabic": "قَدْ أَفْلَحَ ٱلْمُؤْمِنُونَ ۝ ٱلَّذِينَ هُمْ فِى صَلَاتِهِمْ خَٰشِعُونَ",
+      "urdu": "",
+      "english": "Successful indeed are the believers, who are humble in their prayers.",
+      "keyTerms": [
+        {
+          "arabic": "أَفْلَحَ",
+          "word": "Aflaha",
+          "meaning": "He succeeded. The root means to split open, as a farmer opens the soil."
+        },
+        {
+          "arabic": "خَٰشِعُونَ",
+          "word": "Khashi'un",
+          "meaning": "Humble and still, in heart and body."
+        },
+        {
+          "arabic": "ٱللَّغْو",
+          "word": "Al-Laghw",
+          "meaning": "Empty talk and things of no use."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "2:45",
+          "arabic": "وَٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى ٱلْخَٰشِعِينَ",
+          "english": "Seek help in patience and prayer. It is hard, except for the humble.",
+          "why": "A humble heart is what makes prayer light."
+        },
+        {
+          "reference": "70:22-23",
+          "arabic": "إِلَّا ٱلْمُصَلِّينَ ۝ ٱلَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَآئِمُونَ",
+          "english": "Except those who pray, and are constant in their prayer.",
+          "why": "Read next to this passage in the Nisab."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "When you ask Allah, ask for Al-Firdaws. It is the best and highest part of Paradise.",
+          "source": "Sahih al-Bukhari 2790"
+        }
+      ],
+      "explanation": {
+        "summary": "A seed splits and a green shoot comes out. These verses show what opens a person up: prayer at the start, prayer at the end, and clean living in between.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "Success here is like a seed breaking open. The believer tears the covers off the soul and lets it grow.",
+            "source": "Bayan ul Quran, on 23:1"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "Humility in prayer comes to the one who empties the heart of everything else. Then prayer becomes a joy.",
+            "source": "Tafsir, on 23:2"
+          },
+          {
+            "name": "Maududi",
+            "says": "Humility lives in the heart and shows in the body. It is the very spirit of prayer.",
+            "source": "Tafhim ul Quran, note 3"
+          }
+        ]
+      },
+      "linkBack": "Al-Asr speaks of loss. This surah opens with its opposite, success, and shows the good deeds that lead there.",
+      "opensNext": "al-baqarah-sabr",
+      "reviewed": false
+    },
+    {
+      "id": "fussilat",
+      "title": "Fussilat",
+      "reference": "41:30-36",
+      "nisabLesson": "Part 1, lesson 4",
+      "branch": "haqq",
+      "mapPath": "Al-Asr > Truth > Fussilat",
+      "status": "open",
+      "questionItAnswers": "What are the best words a person can say?",
+      "arabicReference": "41:33",
+      "arabic": "وَمَنْ أَحْسَنُ قَوْلًۭا مِّمَّن دَعَآ إِلَى ٱللَّهِ وَعَمِلَ صَٰلِحًۭا وَقَالَ إِنَّنِى مِنَ ٱلْمُسْلِمِينَ",
+      "urdu": "",
+      "english": "Who speaks better than one who calls to Allah, does good, and says: I am one of those who surrender to Him?",
+      "keyTerms": [
+        {
+          "arabic": "ٱسْتَقَٰمُوا۟",
+          "word": "Istaqamu",
+          "meaning": "They stood firm, and stayed that way."
+        },
+        {
+          "arabic": "دَعَآ إِلَى ٱللَّهِ",
+          "word": "Da'a ilallah",
+          "meaning": "Called to Allah."
+        },
+        {
+          "arabic": "بِٱلَّتِى هِىَ أَحْسَنُ",
+          "word": "Billati hiya ahsan",
+          "meaning": "In the way that is better. Answer harm with good."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "16:125",
+          "arabic": "ٱدْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِٱلْحِكْمَةِ وَٱلْمَوْعِظَةِ ٱلْحَسَنَةِ ۖ وَجَٰدِلْهُم بِٱلَّتِى هِىَ أَحْسَنُ",
+          "english": "Call to the way of your Lord with wisdom and good advice, and reason with them in the better way.",
+          "why": "This tells us how to call."
+        },
+        {
+          "reference": "46:13",
+          "arabic": "إِنَّ ٱلَّذِينَ قَالُوا۟ رَبُّنَا ٱللَّهُ ثُمَّ ٱسْتَقَٰمُوا۟ فَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
+          "english": "Those who say \"Our Lord is Allah\" and then stand firm: no fear shall come upon them, nor shall they grieve.",
+          "why": "The same promise for those who stand firm."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "A man asked for one saying about Islam that would be enough for him. The Prophet ﷺ said: Say, I believe in Allah, then stand firm.",
+          "source": "Sahih Muslim 38"
+        }
+      ],
+      "explanation": {
+        "summary": "First stand firm. Then speak. Then answer harm with something better, and watch an enemy turn into a close friend.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "Standing firm is the peak of the faith and good deeds in Al-Asr. From that peak, one longing remains: to call others to Allah.",
+            "source": "Bayan ul Quran, on 41:30 and 41:33"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "The caller lives by the words too, so they help the speaker as well as the listener.",
+            "source": "Tafsir, on 41:33"
+          },
+          {
+            "name": "Maududi",
+            "says": "Saying \"I am a Muslim\" was dangerous then. Even so, the caller's own conduct had to stay beyond blame.",
+            "source": "Tafhim ul Quran, note 36"
+          }
+        ]
+      },
+      "linkBack": "Al-Asr says \"urge one another to truth\". Fussilat shows how: firm feet, good deeds, kind words.",
+      "opensNext": "al-fatiha",
+      "reviewed": false
+    },
+    {
+      "id": "al-baqarah-sabr",
+      "title": "Al-Baqarah",
+      "reference": "2:153-157",
+      "nisabLesson": "Part 5",
+      "branch": "sabr",
+      "mapPath": "Al-Asr > Patience > Al-Baqarah",
+      "status": "open",
+      "questionItAnswers": "What holds me up when things get hard?",
+      "arabicReference": "2:153",
+      "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+      "urdu": "",
+      "english": "You who believe, seek help in patience and prayer. Allah is with the patient.",
+      "keyTerms": [
+        {
+          "arabic": "ٱلصَّبْر",
+          "word": "As-Sabr",
+          "meaning": "Patience: holding firm, not giving up."
+        },
+        {
+          "arabic": "لَنَبْلُوَنَّكُم",
+          "word": "Lanabluwannakum",
+          "meaning": "We shall surely test you."
+        },
+        {
+          "arabic": "إِنَّا لِلَّهِ",
+          "word": "Inna lillah",
+          "meaning": "We belong to Allah."
+        }
+      ],
+      "quranCrossRefs": [
+        {
+          "reference": "2:214",
+          "arabic": "أَمْ حَسِبْتُمْ أَن تَدْخُلُوا۟ ٱلْجَنَّةَ وَلَمَّا يَأْتِكُم مَّثَلُ ٱلَّذِينَ خَلَوْا۟ مِن قَبْلِكُم",
+          "english": "Do you think you will enter Paradise without what came to those who passed away before you?",
+          "why": "Those before us were tested too."
+        },
+        {
+          "reference": "39:10",
+          "arabic": "إِنَّمَا يُوَفَّى ٱلصَّٰبِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍۢ",
+          "english": "The patient will be given their reward in full, without measure.",
+          "why": "What waits on the other side of patience."
+        }
+      ],
+      "hadith": [
+        {
+          "text": "How wonderful is the believer's case: there is good in all of it. In ease he gives thanks, and that is good for him. In hardship he is patient, and that is good for him.",
+          "source": "Sahih Muslim 2999"
+        }
+      ],
+      "explanation": {
+        "summary": "Two hands to hold on with: patience and prayer. The tests are named in advance, and so is the good news for those who hold on.",
+        "scholars": [
+          {
+            "name": "Dr. Israr Ahmed",
+            "says": "These verses open the road of carrying the message to people. The tests are announced first, so that nobody is surprised.",
+            "source": "Bayan ul Quran, on 2:153-155 and 103:3"
+          },
+          {
+            "name": "Ibn Kathir",
+            "says": "Patience is needed to do what is right, to stay away from what is wrong, and to bear what hurts.",
+            "source": "Tafsir, on 2:153"
+          },
+          {
+            "name": "Maududi",
+            "says": "A heavy duty needs strength. Patience and prayer are where that strength comes from.",
+            "source": "Tafhim ul Quran, note 154"
+          }
+        ]
+      },
+      "linkBack": "Al-Asr ends with patience, because truth brings tests. Here the tests are named, and so is the One who stays with the patient.",
+      "opensNext": "",
+      "reviewed": false
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { STEPS, branchById, branches, lessonById, lessons, root } from './lib/lessons.js'
+import { branchPath, homePath, lessonPath, useRoute } from './lib/route.js'
+import { useProgress } from './lib/progress.js'
+import { buildLayout } from './lib/layout.js'
+import { Rosette } from './map/shapes.jsx'
+import StarMap from './map/StarMap.jsx'
+import LessonPanel from './panel/LessonPanel.jsx'
+import Search from './ui/Search.jsx'
+import Bar from './ui/Bar.jsx'
+
+function useSize() {
+  const read = () => ({ w: innerWidth, h: innerHeight })
+  const [size, set] = useState(read)
+  useEffect(() => {
+    const on = () => set(read())
+    addEventListener('resize', on)
+    return () => removeEventListener('resize', on)
+  }, [])
+  return size
+}
+
+export default function App() {
+  const [route, go] = useRoute()
+  const progress = useProgress()
+  const size = useSize()
+  const wide = size.w >= 820 && size.w > size.h
+  const layout = useMemo(() => buildLayout(wide), [wide])
+  const [searching, setSearching] = useState(false)
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme)
+  const [finished, setFinished] = useState(null) // { id, arrived } while the light travels home
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name=theme-color]').content = theme === 'night' ? '#0a1a44' : '#fbfcff'
+    try { localStorage.setItem('muntakhab-theme', theme) } catch { /* not saved in private mode */ }
+  }, [theme])
+
+  const { start, isDone, complete, reopen } = progress
+  const inLesson = route.view === 'lesson'
+  useEffect(() => {
+    if (inLesson) { setFinished(null); if (!isDone(route.lesson)) start(route.lesson) }
+    // eslint-disable-next-line
+  }, [route.lesson])
+
+  const move = (path, options) => { setFinished(null); go(path, options) }
+  const openLesson = (id, step) => move(lessonPath(id, step))
+  const setStep = (step) => go(lessonPath(route.lesson, step), { replace: true })
+  const close = () => move(route.branch ? branchPath(route.branch) : homePath())
+  const finish = () => {
+    const id = route.lesson
+    complete(id)
+    setFinished({ id, arrived: id === root.id })
+    go(route.branch ? branchPath(route.branch) : homePath())
+  }
+  const arrive = useCallback(() => setFinished((f) => f && { ...f, arrived: true }), [])
+
+  useEffect(() => {
+    const key = (e) => { if (e.key === 'Escape' && !searching) { if (inLesson) close(); else if (route.view === 'branch') move(homePath()) } }
+    addEventListener('keydown', key)
+    return () => removeEventListener('keydown', key)
+  })
+
+  // the part of the screen the map can use
+  const free = useMemo(() => {
+    const top = 58
+    if (inLesson) return wide ? { x: 0, y: top, w: size.w - 470, h: size.h - top - 20 } : { x: 0, y: top, w: size.w, h: size.h * 0.4 - top - 4 }
+    const bottom = finished ? (wide ? 150 : 200) : route.view === 'branch' ? 84 : 64
+    return { x: 0, y: top, w: size.w, h: size.h - top - bottom }
+  }, [inLesson, wide, size, finished, route.view])
+
+  const lesson = route.lesson && lessonById(route.lesson)
+  const names = lesson ? lesson.mapPath.split(' > ') : route.branch ? [root.title, branchById(route.branch).title] : [root.title]
+  const trail = names.map((label, i) => ({ label, go: () => move(i === 0 ? homePath() : i === 1 && route.branch ? branchPath(route.branch) : lessonPath(route.lesson)) }))
+  if (lesson && route.step !== 'verse') trail.push({ label: STEPS.find((s) => s.id === route.step).label })
+
+  const doneCount = lessons.filter((l) => isDone(l.id)).length
+  const last = finished && lessonById(finished.id), next = last?.opensNext && lessonById(last.opensNext)
+
+  return (
+    <main className={`${wide ? 'wide' : ''} ${inLesson ? 'in-lesson' : ''}`}>
+      <h1 className="sr-only">Muntakhab Nisab, a map of the Qur'an growing out of Surah Al-Asr</h1>
+      <div className="backdrop" />
+      <StarMap layout={layout} route={route} finished={finished} size={size} free={free} theme={theme} statusOf={progress.statusOf}
+        onBranch={(id) => (route.view === 'branch' && route.branch === id ? move(homePath()) : move(branchPath(id)))}
+        onLesson={openLesson} onStep={setStep} onArrive={arrive} />
+      <Bar trail={trail} theme={theme} onTheme={() => setTheme(theme === 'night' ? 'day' : 'night')} onSearch={() => setSearching(true)} />
+
+      <AnimatePresence>
+        {route.view === 'home' && !finished && (
+          <motion.p key="hint" className="pointer-events-none fixed inset-x-0 bottom-7 m-0 text-center text-[17px] text-ink-2" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 1.6, duration: 1 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+            {doneCount ? `${doneCount} of ${lessons.length} lessons finished` : 'Touch a star to begin'}
+          </motion.p>
+        )}
+        {route.view !== 'home' && !finished && (
+          <motion.button key="home" onClick={() => move(homePath())} aria-label="Zoom out, back to Al-Asr" className={`home-button fixed ${branches.findIndex((b) => b.id === route.branch) % 2 ? 'on-right' : ''} z-10 flex min-h-11 items-center gap-2.5 rounded-full text-[17px] text-ink`} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.6 } }} exit={{ opacity: 0 }}>
+            <svg viewBox="-23 -23 46 46" className="size-11" aria-hidden="true"><Rosette r={21} /></svg>
+            <span>Back to Al-Asr</span>
+          </motion.button>
+        )}
+        {last && (
+          <motion.div key="finished" role="status" className="fixed inset-x-0 bottom-8 z-10 flex flex-col items-center gap-1 px-6 text-center" initial={{ opacity: 0, y: 20 }} animate={finished.arrived ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
+            {finished.arrived && <>
+              <p className="font-title m-0 text-[22px]">{last.id === root.id ? 'The centre is lit' : `${last.title} now lights the way home`}</p>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+                {next && <button onClick={() => openLesson(next.id)} className="min-h-12 rounded-full bg-btn px-6 text-[18px] font-medium text-btn-ink">Next: {next.title}</button>}
+                <button onClick={() => move(homePath())} className="min-h-11 px-2 text-[17px] text-ink-2">Back to Al-Asr</button>
+              </div>
+            </>}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {inLesson && <LessonPanel key="panel" id={route.lesson} step={route.step} done={isDone(route.lesson)} onStep={setStep} onClose={close} onFinish={finish} onReopen={() => reopen(route.lesson)} onOpenNext={() => openLesson(lesson.opensNext)} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {searching && <Search key="search" isDone={isDone} onClose={() => setSearching(false)} onOpen={(id) => { setSearching(false); openLesson(id) }} />}
+      </AnimatePresence>
+    </main>
+  )
+}

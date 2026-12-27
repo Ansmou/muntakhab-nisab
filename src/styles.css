@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Marcellus"; src: url("@fontsource/marcellus/files/marcellus-latin-400-normal.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; src: url("@fontsource/alegreya-sans/files/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; src: url("@fontsource/alegreya-sans/files/alegreya-sans-latin-500-normal.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Amiri Quran"; src: url("@fontsource/amiri-quran/files/amiri-quran-arabic-400-normal.woff2") format("woff2"); font-display: block; }
+
+:root {
+  --sky-a: #16306b; --sky-b: #0a1a44; --sky-c: #050d28;
+  --gold: #e6c070; --line: #c9a35c; --ink: #f3ecdc; --ink-2: #adb9d8;
+  --node: #0d2050; --sheet: #0b1a42; --edge: #2a407c; --btn: #e6c070; --btn-ink: #0a1a44;
+  --glow-a: .55; --glow-b: .15;
+  color-scheme: dark;
+}
+:root[data-theme="day"] {
+  --sky-a: #ffffff; --sky-b: #fbfcff; --sky-c: #e6edfa;
+  --gold: #a87820; --line: #c2963f; --ink: #17305f; --ink-2: #546488;
+  --node: #ffffff; --sheet: #ffffff; --edge: #dfe5f1; --btn: #8a6116; --btn-ink: #ffffff;
+  --glow-a: .34; --glow-b: .1;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-gold: var(--gold); --color-line: var(--line); --color-ink: var(--ink); --color-ink-2: var(--ink-2);
+  --color-sheet: var(--sheet); --color-edge: var(--edge); --color-btn: var(--btn); --color-btn-ink: var(--btn-ink);
+  --font-title: "Marcellus", serif;
+  --font-text: "Alegreya Sans", "Amiri Quran", sans-serif;
+  --font-arabic: "Amiri Quran", serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0; overflow: hidden; overscroll-behavior: none;
+  background: var(--sky-b);
+  color: var(--ink); font-family: var(--font-text); font-size: 18px; line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+.backdrop { position: fixed; inset: 0; background: radial-gradient(120% 80% at 50% 42%, var(--sky-a), var(--sky-b) 48%, var(--sky-c)); }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+h2:focus-visible { outline: none; }
+
+svg text { font-family: var(--font-text); }
+svg text.en { font-family: var(--font-title); }
+svg text.ar { font-family: var(--font-arabic); }
+.star, .star-label { cursor: pointer; }
+.star:focus { outline: none; }
+.star:focus-visible > circle:first-child { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 3 5; }
+
+@keyframes breathe { 50% { opacity: .62; } }
+@keyframes turn { to { transform: rotate(360deg); } }
+.breathing { animation: breathe 6s ease-in-out infinite; }
+.turning { animation: turn 240s linear infinite; transform-origin: 0 0; }
+
+.verse { font-family: var(--font-arabic); direction: rtl; text-align: center; color: var(--gold); line-height: 2.1; text-wrap: balance; }
+.meaning { text-wrap: pretty; }
+.saw { padding-inline: .22em .3em; line-height: 1; }
+.diamond { width: 9px; height: 9px; rotate: 45deg; border: 1.3px solid var(--line); transition: all .4s; }
+.diamond.on { background: var(--gold); border-color: var(--gold); }
+.diamond.here { width: 12px; height: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .breathing, .turning { animation: none; }
+}
+
+/* Lesson panel: a sheet from below on phones, a side page on wide screens */
+.bar { right: 0; padding: max(10px, env(safe-area-inset-top)) 22px 0; }
+.panel { left: 0; right: 0; bottom: 0; height: 60%; border-radius: 28px 28px 0 0; border-top-width: 1px; }
+.panel-body { padding: 24px 26px 14px; mask-image: linear-gradient(#000 calc(100% - 22px), transparent); }
+.panel-foot { padding: 8px 26px max(18px, env(safe-area-inset-bottom)); }
+.home-button { left: 18px; bottom: max(24px, env(safe-area-inset-bottom)); }
+.home-button.on-right { left: auto; right: 18px; }
+.in-lesson .home-button { left: 18px; right: auto; bottom: calc(60% + 10px); }
+.in-lesson .home-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.wide .panel { left: auto; top: 0; width: 470px; height: auto; border-radius: 0; border-top-width: 0; border-left-width: 1px; }
+.wide .panel-body { padding: 76px 48px 10px; }
+.wide .panel-foot { padding: 12px 48px 40px; }
+.wide .home-button, .wide.in-lesson .home-button { left: 24px; right: auto; bottom: 24px; }
+.wide.in-lesson .home-button span { position: static; width: auto; height: auto; clip-path: none; }
+.wide.in-lesson .bar { right: 470px; }

@@ -1,0 +1,32 @@
+{
+  "id": "al-hujurat",
+  "title": "Al-Hujurat",
+  "reference": "49:1-18",
+  "nisabLesson": "Part 3, lesson 5",
+  "branch": "amal",
+  "mapPath": "Al-Asr > Good deeds > Al-Hujurat",
+  "status": "open",
+  "questionItAnswers": "Write the one question this passage answers",
+  "arabicReference": "49:10",
+  "arabic": "الصق الآية هنا",
+  "urdu": "",
+  "english": "Write the meaning of the key verse",
+  "keyTerms": [
+    { "arabic": "كلمة", "word": "Kalimah", "meaning": "What it means, in a few words" }
+  ],
+  "quranCrossRefs": [
+    { "reference": "3:103", "arabic": "الصق الآية هنا", "english": "Its meaning", "why": "Why it belongs here" }
+  ],
+  "hadith": [
+    { "text": "The hadith in brief", "source": "Sahih Muslim 0000" }
+  ],
+  "explanation": {
+    "summary": "Two or three short sentences. A picture helps.",
+    "scholars": [
+      { "name": "Dr. Israr Ahmed", "says": "His main point, in one or two sentences", "source": "Bayan ul Quran, on 49:10" }
+    ]
+  },
+  "linkBack": "How this passage grows out of Al-Asr",
+  "opensNext": "",
+  "reviewed": false
+}
