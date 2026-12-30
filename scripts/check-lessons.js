@@ -47,6 +47,10 @@ for (const l of all) {
   if (!l.explanation?.scholars?.length) say(l, '"explanation" needs at least one scholar')
   else l.explanation.scholars.forEach((s, i) => ['name', 'says', 'source'].forEach((f) => { if (!s[f]?.trim?.()) say(l, `scholar number ${i + 1}: "${f}" is empty`) }))
 }
+const p = data.preface || {}
+for (const k of ['title', 'meaning', 'source']) if (!p[k]?.trim?.()) problems.push(`preface: "${k}" is empty`)
+if (!p.parts?.length) problems.push('preface: "parts" needs at least one entry')
+p.parts?.forEach?.((x, i) => ['heading', 'text'].forEach((f) => { if (!x[f]?.trim?.()) problems.push(`preface part ${i + 1}: "${f}" is empty`) }))
 // the Next button follows "opensNext" from Al-Asr, so the lessons must form one unbroken path
 const way = []
 for (let l = data.root; l; l = all.find((x) => x.id === l.opensNext)) { if (way.includes(l)) { say(l, `the course goes round in a circle here. Check "opensNext" of ${way.at(-1).id}`); break } way.push(l) }

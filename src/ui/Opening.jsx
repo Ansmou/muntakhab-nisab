@@ -10,7 +10,7 @@ export default function Opening({ beat, onBeat, onClose, onRead }) {
   useEffect(() => {
     const key = (e) => {
       if (e.key === 'ArrowRight' && !last) onBeat(beat + 1)
-      if (e.key === 'ArrowLeft' && beat > 1) onBeat(beat - 1)
+      if (e.key === 'ArrowLeft') onBeat(beat - 1)
     }
     addEventListener('keydown', key)
     return () => removeEventListener('keydown', key)

@@ -9,6 +9,7 @@ export const beats = root.opening.length
 export function parse(hash) {
   const [a, b, c] = hash.replace(/^#\/?/, '').split('/')
   const step = (s) => (STEPS.some((x) => x.id === s) ? s : 'story')
+  if (a === 'about') return { ...HOME, view: 'opening', beat: 0 } // the preface, before the first words
   if (a === 'begin') return { ...HOME, view: 'opening', beat: Math.min(beats, Math.max(1, parseInt(b) || 1)) }
   if (a === root.id) return { view: 'lesson', branch: null, lesson: root.id, step: step(b) }
   if (!branchById(a)) return HOME
@@ -18,7 +19,7 @@ export function parse(hash) {
 }
 
 export const homePath = () => '#/'
-export const openingPath = (beat = 1) => `#/begin/${beat}`
+export const openingPath = (beat = 1) => (beat ? `#/begin/${beat}` : '#/about')
 export const branchPath = (id) => `#/${id}`
 export const lessonPath = (id, step = 'story') => {
   const l = lessonById(id)

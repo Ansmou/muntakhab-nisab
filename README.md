@@ -2,7 +2,7 @@
 
 A star map for studying the Qur'an through Dr. Israr Ahmed's Muntakhab Nisab. Everything grows out of Surah Al-Asr.
 
-The first visit opens with the surah read phrase by phrase, and each branch grows out of its own words. Every lesson is one story to read from top to bottom. One Next button walks through the whole course in its original order: it turns the pages of a story, then opens the next lesson. Home and each branch show "Carry on" for coming back later. The key words, verses, hadith and scholars are there for a closer look.
+The first visit opens with a short preface: what the course is, who put it together and who it is for. Then the surah is read phrase by phrase, and each branch grows out of its own words. Every lesson is one story to read from top to bottom. One Next button walks through the whole course in its original order: it turns the pages of a story, then opens the next lesson. Home and each branch show "Carry on" for coming back later. Under the map, "About this course" opens the preface again, and "Start over" clears the saved progress after asking once. The key words, verses, hadith and scholars are there for a closer look.
 
 **To open it:** https://ansmou.github.io/muntakhab-nisab/
 
@@ -47,11 +47,12 @@ The order of lessons in the file is the order of stars on the branch. A new less
 
 ## Where things are
 
-- `src/data/lessons.json`: all the words, and the opening (`root`, then `opening`)
+- `src/data/lessons.json`: all the words, the preface (`preface`) and the opening (`root`, then `opening`)
 - `src/data/verses.json`: the text and meaning of every linked verse
 - `src/map/`: the stars, the lines and the camera. `timing.js` holds every animation speed.
 - `src/panel/`: the open lesson
-- `src/ui/Opening.jsx`: the opening
+- `src/ui/Preface.jsx` and `src/ui/Opening.jsx`: the preface and the opening
+- `src/ui/HomeFoot.jsx`: the buttons under the map, with "Start over"
 - `src/lib/progress.js`: saving, on this device only for now
 
 ## Sources

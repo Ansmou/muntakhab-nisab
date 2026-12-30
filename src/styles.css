@@ -86,6 +86,12 @@ svg text.ar { font-family: var(--font-arabic); }
 .carry-on.on-left { right: auto; left: 18px; }
 main:not(.wide) .home-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .opening { padding: 0 24px max(26px, env(safe-area-inset-bottom)); }
+.preface { inset: 24% 0 0; }
+.preface-body { padding: 10px 26px 26px; mask-image: linear-gradient(transparent, #000 12px calc(100% - 26px), transparent); }
+.preface-foot { padding: 6px 26px max(16px, env(safe-area-inset-bottom)); }
+.wide .preface { inset: 58px 0 0 44%; justify-content: center; }
+.wide .preface-body { padding: 16px 56px 20px 0; }
+.wide .preface-foot { padding: 8px 56px 24px 0; justify-content: flex-start; }
 .branch-words { top: calc(max(10px, env(safe-area-inset-top)) + 52px); }
 .home-button { left: 18px; bottom: max(24px, env(safe-area-inset-bottom)); }
 .home-button.on-right { left: auto; right: 18px; }

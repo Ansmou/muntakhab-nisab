@@ -7,6 +7,7 @@ import surahs from '../data/surahs.json'
 const filled = (l) => ({ ...l, quranCrossRefs: l.quranCrossRefs.map((r) => ({ ...verses[r.reference], ...r })) })
 
 export const root = filled(data.root)
+export const preface = data.preface
 export const branches = data.branches
 export const lessons = data.lessons.map(filled)
 export const lessonsIn = (branchId) => lessons.filter((l) => l.branch === branchId)

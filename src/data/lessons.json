@@ -1,4 +1,24 @@
 {
+  "preface": {
+    "title": "Muntakhab Nisab",
+    "urdu": "منتخب نصاب",
+    "meaning": "“A selected course”",
+    "parts": [
+      {
+        "heading": "What it is",
+        "text": "A set of passages chosen from across the Qur'an and put in order, to answer one question: what does Allah ask of me? It begins with Surah Al-Asr, and everything else grows out of it."
+      },
+      {
+        "heading": "Who put it together",
+        "text": "Dr. Israr Ahmed (1932–2010), a Qur'an teacher from Pakistan who trained as a medical doctor. He learnt its first outline from Maulana Amin Ahsan Islahi in 1951 and 1952, added to it over the years, and taught it for decades."
+      },
+      {
+        "heading": "Who it is for",
+        "text": "Muslims who want a clear picture of what their faith asks of them, and anyone who would like to understand it. You need no Arabic and no earlier study."
+      }
+    ],
+    "source": "The history is from Dr. Israr's foreword to the printed course (2009). This map holds {lessons} of its lessons so far, retold as short stories."
+  },
   "root": {
     "id": "al-asr",
     "title": "Al-Asr",

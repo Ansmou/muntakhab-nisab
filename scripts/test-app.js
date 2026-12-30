@@ -56,9 +56,20 @@ const readOn = async (page) => {
   }
   return (await look()).map((x) => x[0]).filter((i) => !seen.has(i))
 }
+// read the preface with Next. Every part of it must have been fully on screen before the opening starts.
+const readPreface = async (page, ok) => {
+  const seen = new Set(), n = await page.locator('.preface [data-part]').count()
+  for (let i = 0; i < 8 && page.url().endsWith('#/about'); i++) {
+    for (const x of await page.evaluate(() => { const b = document.querySelector('.preface-body').getBoundingClientRect(); return [...document.querySelectorAll('.preface [data-part]')].flatMap((p, i) => { const r = p.getBoundingClientRect(); return r.top >= b.top - 1 && r.bottom <= b.bottom + 1 ? [i] : [] }) })) seen.add(x)
+    await page.locator('.preface .big').click(); await page.waitForTimeout(700)
+  }
+  await page.locator('.preface').waitFor({ state: 'detached', timeout: 5000 })
+  ok(page.url().endsWith('#/begin/1'), 'the preface leads into the opening')
+  ok(n === data.preface.parts.length + 1 && seen.size === n, `Next skipped part of the preface: saw ${[...seen]} of ${n}`)
+}
 // the whole course with nothing but the Next button
 const walk = async ({ page, ok, shot }) => {
-  await page.waitForTimeout(1200)
+  await page.waitForTimeout(1200); await readPreface(page, ok)
   for (let i = 0; i < 6; i++) { await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.waitForTimeout(150) }
   await page.getByRole('button', { name: 'Next: the story' }).click(); await page.waitForTimeout(900)
   for (const [i, id] of ORDER.entries()) {
@@ -80,7 +91,7 @@ const walk = async ({ page, ok, shot }) => {
 }
 const carryOn = async ({ page, ok, shot }) => {
   await page.waitForTimeout(2300); await shot('home')
-  await page.getByRole('button', { name: 'Start the course' }).click(); await page.waitForTimeout(700); ok(page.url().endsWith('#/begin/1'), 'Start the course plays the opening')
+  await page.getByRole('button', { name: 'Start the course' }).click(); await page.waitForTimeout(700); ok(page.url().endsWith('#/about'), 'Start the course begins with the preface')
   await page.evaluate(() => { location.hash = '#/amal/luqman' }); await page.waitForTimeout(900)
   await page.reload(); await page.evaluate(() => { location.hash = '#/' }); await page.waitForTimeout(1600)
   await page.getByRole('button', { name: 'Carry on: Luqman' }).click(); await page.waitForTimeout(900); ok(page.url().includes('luqman'), 'Carry on returns to the lesson that was open')
@@ -90,6 +101,29 @@ const carryOn = async ({ page, ok, shot }) => {
     const clash = await page.evaluate(() => { const a = document.querySelector('.carry-on').getBoundingClientRect(); return [document.querySelector('.home-button'), ...document.querySelectorAll('.star-label text')].filter((x) => { const r = x.getBoundingClientRect(); return r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top }).map((x) => x.textContent).join(', ') })
     ok(!clash, `${b.id}: Carry on covers ${clash}`); await shot(`branch-${b.id}`)
   }
+}
+
+const startOver = async ({ page, ok, shot }) => {
+  const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('muntakhab-progress-v1')))
+  await page.waitForTimeout(1200)
+  ok(!(await page.getByRole('button', { name: 'Start over' }).count()), 'nothing to clear on a fresh start')
+  await page.getByRole('button', { name: 'About this course' }).click(); await page.waitForTimeout(900)
+  ok(await page.getByText('Who put it together').isVisible(), 'the preface can be read again from home'); await shot('preface')
+  const wide = await page.evaluate(() => { const b = document.querySelector('.preface-body'); return b.scrollWidth > b.clientWidth + 1 }); ok(!wide, 'the preface is wider than its page')
+  await page.getByRole('button', { name: 'Open the map' }).click(); await page.waitForTimeout(700)
+  await page.evaluate((ids) => { localStorage.setItem('muntakhab-progress-v1', JSON.stringify({ completed: Object.fromEntries(ids.map((i) => [i, 'x'])), current: null })) }, ORDER.slice(0, 3))
+  await page.reload(); await page.waitForTimeout(1500)
+  await page.getByRole('button', { name: 'Start over' }).click(); await page.waitForTimeout(300); await shot('asking')
+  ok(await page.getByText('Clear your 3 finished lessons').isVisible(), 'it asks first and says what will be lost')
+  await page.getByRole('button', { name: 'Keep my place' }).click(); ok(Object.keys((await saved()).completed).length === 3, 'keeping changes nothing')
+  await page.getByRole('button', { name: 'Start over' }).click(); await page.keyboard.press('Escape'); await page.waitForTimeout(200)
+  ok(await page.getByText(`3 of ${all.length} lessons finished`).isVisible() && Object.keys((await saved()).completed).length === 3, 'Escape keeps the progress too')
+  const theme = await page.evaluate(() => localStorage.getItem('muntakhab-theme'))
+  await page.getByRole('button', { name: 'Start over' }).click(); await page.getByRole('alertdialog').getByRole('button', { name: 'Start over' }).click(); await page.waitForTimeout(900)
+  const s = await saved(); ok(!Object.keys(s.completed).length && !s.current, 'all progress is cleared'); ok(page.url().endsWith('#/about'), 'and the course begins again at the preface')
+  ok(theme === await page.evaluate(() => localStorage.getItem('muntakhab-theme')), 'the theme is kept')
+  await page.reload(); await page.evaluate(() => { location.hash = '#/' }); await page.waitForTimeout(1600)
+  ok(await page.getByRole('button', { name: 'Start the course' }).isVisible(), 'still cleared after reopening')
 }
 
 const journey = (small) => async ({ page, ok, shot }) => {
@@ -135,6 +169,7 @@ const journey = (small) => async ({ page, ok, shot }) => {
   await page.waitForTimeout(2000)
   ok(await page.getByText(`1 of ${all.length} lessons finished`).isVisible(), 'home counts the finished lesson')
   await shot('11-home-lit')
+  await page.waitForFunction(() => document.querySelectorAll('svg > g > g > path').length === 4, null, { timeout: 5000 }).catch(() => {})
   ok(await page.locator('svg > g > g > path').count() === 4, 'only the four branch lines are left at home')
   await page.reload(); await page.waitForTimeout(1500)
   await star(page, 'Faith').click(); await page.waitForTimeout(1800)
@@ -200,8 +235,9 @@ const everyLesson = (list) => async ({ page, ok, shot }) => {
   }
 }
 const opening = async ({ page, ok, shot }) => {
-  await page.waitForTimeout(1500)
-  ok(page.url().endsWith('#/begin/1'), 'the first visit starts with the opening')
+  await page.waitForTimeout(1500); await shot('preface')
+  ok(page.url().endsWith('#/about'), 'the first visit starts with the preface')
+  await readPreface(page, ok)
   const stars = () => page.locator('svg [aria-label*="lesson"][aria-expanded]').count(), want = [0, 0, 1, 2, 3, 4, 4]
   for (const [i, n] of want.entries()) {
     await page.waitForTimeout(1300)
@@ -227,8 +263,9 @@ const keyboard = async ({ page, ok }) => {
   ok(await page.evaluate(() => document.activeElement?.tagName === 'H2'), 'focus moves into the lesson')
   await page.locator('.ref').first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(400)
   ok(await page.locator('.panel [data-open]').count() === 1, 'a linked verse opens with the keyboard')
-  for (let i = 0; i < 30 && (await next(page).innerText()) === 'Next'; i++) { await next(page).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(80) }
+  for (let i = 0; i < 30 && (await next(page).innerText()) === 'Next'; i++) { await next(page).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200) }
   await next(page).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500)
+  await page.getByText('Fussilat now lights the way home').waitFor({ timeout: 5000 }).catch(() => {})
   ok(await page.getByText('Fussilat now lights the way home').isVisible(), 'finishing works with motion turned off')
   await page.evaluate(() => { location.hash = '#/al-asr' }); await page.waitForTimeout(700)
   await readOn(page); await next(page).click(); await page.waitForTimeout(500)
@@ -247,6 +284,8 @@ await Promise.all([
   run('walk-phone', { ...phone, viewport: { width: 360, height: 640 } }, 'night', walk, { first: true }),
   run('walk-desktop', { viewport: { width: 1280, height: 720 } }, 'day', walk, { first: true }),
   run('carry-on', { ...phone, viewport: { width: 360, height: 640 } }, 'day', carryOn),
+  run('start-over-phone', { ...phone, viewport: { width: 360, height: 640 } }, 'day', startOver),
+  run('start-over-desktop', { viewport: { width: 1280, height: 720 } }, 'night', startOver),
   run('keyboard', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }, 'night', keyboard),
 ])
 await browser.close()

@@ -37,6 +37,7 @@ export function useProgress() {
       completed: { ...p.completed, [id]: new Date().toISOString() },
       current: p.current === id ? null : p.current,
     })), [update]),
+    reset: useCallback(() => update(() => ({ completed: {}, current: null })), [update]),
     reopen: useCallback((id) => update((p) => {
       const completed = { ...p.completed }
       delete completed[id]

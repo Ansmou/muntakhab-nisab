@@ -65,6 +65,7 @@ export function frame(layout, route, finishedId) {
     const w = (big ? (wide ? 260 : 200) : 176), h = (big ? (wide ? 190 : 150) : 122)
     return { box: [p.x - w, p.y - h, p.x + w, p.y + h], max: 1.7, min: 0.4 }
   }
+  if (route.view === 'opening' && !route.beat) return { box: wide ? [-190, -170, 190, 170] : [-120, -92, 120, 92], max: 1.3, min: 0.3 } // the preface: Al-Asr alone
   if (route.view === 'opening') return { box: wide ? [-470, -315, 470, 290] : [-190, -312, 190, 312], max: 1.3, min: 0.3 }
   if (route.view === 'branch') {
     const b = at[route.branch], ids = [route.branch, ...lessonsIn(route.branch).map((l) => l.id)]

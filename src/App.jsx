@@ -10,6 +10,8 @@ import LessonPanel from './panel/LessonPanel.jsx'
 import Search from './ui/Search.jsx'
 import Bar from './ui/Bar.jsx'
 import Opening from './ui/Opening.jsx'
+import Preface from './ui/Preface.jsx'
+import HomeFoot from './ui/HomeFoot.jsx'
 
 const SEEN = 'muntakhab-opening-seen'
 const seenOpening = () => { try { return !!localStorage.getItem(SEEN) } catch { return true } }
@@ -43,7 +45,7 @@ export default function App() {
 
   const { start, isDone, complete, reopen } = progress
   const inLesson = route.view === 'lesson', opening = route.view === 'opening'
-  useEffect(() => { if (route.view === 'home' && !seenOpening()) go(openingPath(), { replace: true }) }, []) // eslint-disable-line
+  useEffect(() => { if (route.view === 'home' && !seenOpening()) go(openingPath(0), { replace: true }) }, []) // eslint-disable-line
   const endOpening = (path) => { try { localStorage.setItem(SEEN, '1') } catch { /* it will simply play again */ } move(path) }
   useEffect(() => {
     if (inLesson) { setFinished(null); if (!isDone(route.lesson)) start(route.lesson) }
@@ -72,9 +74,10 @@ export default function App() {
   const free = useMemo(() => {
     const top = route.view === 'branch' && !finished ? 104 : 58
     if (inLesson) return wide ? { x: 0, y: top, w: size.w - 560, h: size.h - top - 20 } : { x: 0, y: top, w: size.w, h: size.h * 0.4 - top - 4 }
-    const bottom = opening ? (wide ? 270 : 300) : finished ? (wide ? 150 : 200) : route.view === 'branch' ? 84 : 112
+    if (opening && !route.beat) return wide ? { x: 0, y: top, w: size.w * 0.42, h: size.h - top - 40 } : { x: 0, y: top - 6, w: size.w, h: size.h * 0.24 - top }
+    const bottom = opening ? (wide ? 270 : 300) : finished ? (wide ? 150 : 200) : route.view === 'branch' ? 84 : 150
     return { x: 0, y: top, w: size.w, h: size.h - top - bottom }
-  }, [inLesson, opening, wide, size, finished, route.view])
+  }, [inLesson, opening, wide, size, finished, route.view, !route.beat])
 
   const lesson = route.lesson && lessonById(route.lesson)
   const names = lesson ? lesson.mapPath.split(' > ') : route.branch ? [root.title, branchById(route.branch).title] : [root.title]
@@ -85,7 +88,7 @@ export default function App() {
   const doneCount = path.filter((l) => isDone(l.id)).length
   const goOn = (progress.current && !isDone(progress.current) && lessonById(progress.current)) || path.find((l) => !isDone(l.id))
   const carryOn = goOn
-    ? { label: goOn.id === root.id && !doneCount ? 'Start the course' : `Carry on: ${goOn.title}`, go: () => (goOn.id === root.id && !doneCount ? move(openingPath()) : openLesson(goOn.id)) }
+    ? { label: goOn.id === root.id && !doneCount ? 'Start the course' : `Carry on: ${goOn.title}`, go: () => (goOn.id === root.id && !doneCount ? move(openingPath(0)) : openLesson(goOn.id)) }
     : { label: 'Start again', go: () => move(openingPath()) }
   const last = finished && lessonById(finished.id), next = last && after(last.id)
 
@@ -99,7 +102,8 @@ export default function App() {
       <Bar trail={trail} theme={theme} onTheme={() => setTheme(theme === 'night' ? 'day' : 'night')} onSearch={() => setSearching(true)} />
 
       <AnimatePresence>
-        {opening && <Opening key="opening" beat={route.beat} onBeat={(n) => go(openingPath(n), { replace: true })} onClose={() => endOpening(homePath())} onRead={() => endOpening(lessonPath(root.id))} />}
+        {opening && !route.beat && <Preface key="preface" onNext={() => go(openingPath(), { replace: true })} onClose={() => endOpening(homePath())} />}
+        {opening && route.beat > 0 && <Opening key="opening" beat={route.beat} onBeat={(n) => go(openingPath(n), { replace: true })} onClose={() => endOpening(homePath())} onRead={() => endOpening(lessonPath(root.id))} />}
         {route.view === 'branch' && !finished && (
           <motion.p key={`from-${route.branch}`} className="branch-words pointer-events-none fixed inset-x-0 z-10 m-0 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.7, duration: 0.6 } }} exit={{ opacity: 0, transition: { duration: 0.15 } }}>
             <span lang="ar" dir="rtl" className="font-arabic text-[18px] text-gold">{branchById(route.branch).arabic}</span>
@@ -107,10 +111,8 @@ export default function App() {
           </motion.p>
         )}
         {route.view === 'home' && !finished && (
-          <motion.div key="hint" className="pointer-events-none fixed inset-x-0 bottom-6 z-10 flex flex-col items-center" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.9, duration: 0.8 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-            <button className="big pointer-events-auto" onClick={carryOn.go}>{carryOn.label}</button>
-            <p className="m-0 mt-2 text-[16px] text-ink-2">{goOn ? (doneCount ? `${doneCount} of ${path.length} lessons finished` : 'Or touch any star') : 'You have finished every lesson'}</p>
-          </motion.div>
+          <HomeFoot key="hint" carryOn={carryOn} done={doneCount} total={path.length} started={doneCount > 0 || !!progress.current}
+            onAbout={() => move(openingPath(0))} onReset={() => { progress.reset(); move(openingPath(0)) }} />
         )}
         {route.view === 'branch' && !finished && goOn && (
           <motion.button key="carry-on" onClick={carryOn.go} className={`big carry-on fixed z-10 ${branches.findIndex((b) => b.id === route.branch) % 2 ? 'on-left' : ''}`} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.6 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>{carryOn.label}</motion.button>
