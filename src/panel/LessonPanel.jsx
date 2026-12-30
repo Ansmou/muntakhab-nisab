@@ -1,7 +1,7 @@
 // The open lesson: one story to read from top to bottom, with everything else a touch away.
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { STEPS, branches, lessonById, nameOf, pieces, readOnline, root, verseIn } from '../lib/lessons.js'
+import { STEPS, after, before, branches, lessonById, nameOf, path, pieces, placeOf, readOnline, root, verseIn } from '../lib/lessons.js'
 
 // a little room around the blessing sign, which is wider than its letter space
 const Text = ({ children }) => children.split(/\s*(ﷺ)\s*/).map((p, i) => (p === 'ﷺ' ? <span key={i} className="saw">ﷺ</span> : p))
@@ -38,8 +38,7 @@ function Paragraph({ l, p }) {
   )
 }
 
-function Story({ l, done, onStep, onFinish, onReopen, onOpenNext, onClose, onOpening }) {
-  const next = l.opensNext && lessonById(l.opensNext)
+function Story({ l, done, onStep, onReopen, onOpening }) {
   const rows = [
     { id: 'words', label: 'Key words', note: l.keyTerms.map((t) => t.word).join(', ') },
     { id: 'links', label: 'Every verse', note: `${l.quranCrossRefs.length} verses, and why each one is here` },
@@ -55,12 +54,8 @@ function Story({ l, done, onStep, onFinish, onReopen, onOpenNext, onClose, onOpe
         <p className="m-0 mt-1 text-[16px] text-ink-2">{l.title} {l.arabicReference}</p>
       </div>
       {l.story.map((p, i) => <Paragraph key={i} l={l} p={p} />)}
-      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-1">
-        {done
-          ? <button className="big" onClick={next ? onOpenNext : onClose}>{next ? `Next: ${next.title}` : 'Back to the map'}</button>
-          : <button className="big" onClick={onFinish}>Finish lesson</button>}
-        {done && <button onClick={onReopen} className="min-h-11 text-[16px] text-ink-2 underline decoration-line underline-offset-4">Mark as not finished</button>}
-      </div>
+      <div data-end={l.id} />
+      {done && <p className="mt-5 mb-0 text-[16px] text-ink-2">You finished this lesson. <button onClick={onReopen} className="min-h-11 underline decoration-line underline-offset-4">Mark as not finished</button></p>}
       <h3 className="font-title mt-10 mb-1 text-[21px] font-normal">Look closer</h3>
       <ul className="m-0 list-none p-0">
         {rows.map((r) => (
@@ -151,11 +146,25 @@ function Thread({ l, now, onGo }) {
   )
 }
 
+// The path. Next turns the page of the story, and at its end opens the next lesson of the course.
+function Path({ l, end, onNext, onBack }) {
+  const next = after(l.id), back = before(l.id)
+  return (
+    <div className="panel-foot flex items-center justify-between gap-3 border-t border-edge">
+      <div className="-ml-3 flex items-center text-[16px] text-ink-2">
+        <button onClick={onBack} aria-label={back ? `Go back to ${back.title}` : 'Go back to the opening'} className="grid size-11 place-items-center"><svg viewBox="0 0 24 24" className="size-5 fill-none stroke-current" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14.500 5.500 8 12l6.500 6.500" /></svg></button>
+        <span className="whitespace-nowrap">{placeOf(l.id)} of {path.length}</span>
+      </div>
+      <button className="big whitespace-nowrap" onClick={onNext}>{!end ? 'Next' : next ? `Next: ${next.title}` : 'Finish the course'}</button>
+    </div>
+  )
+}
+
 const BODY = { story: Story, words: Words, links: Links, hadith: Hadith, meaning: Meaning }
 
 export default function LessonPanel({ id, step, ...does }) {
   const l = lessonById(id), Body = BODY[step], box = useRef(null), first = useRef(true), left = useRef({})
-  const [reading, setReading] = useState(false), [now, setNow] = useState('')
+  const [reading, setReading] = useState(false), [now, setNow] = useState(''), [end, setEnd] = useState(false)
   const story = step === 'story'
 
   useEffect(() => {
@@ -169,15 +178,28 @@ export default function LessonPanel({ id, step, ...does }) {
     const b = box.current
     if (!b) return
     if (b.scrollTop > 24) setReading(true); else if (b.scrollTop <= 0) setReading(false)
-    if (!story) return
+    // while one page is fading into another, wait until this story is really there
+    const last = story && b.querySelector(`[data-end="${id}"]`)
+    if (!last) return
     left.current[id] = b.scrollTop
     const line = b.getBoundingClientRect().top + b.clientHeight * 0.45, all = [...b.querySelectorAll('[data-pillar]')]
     const at = all.filter((p) => p.getBoundingClientRect().top < line).at(-1)
     setNow(at?.dataset.pillar ?? '')
+    setEnd(last.getBoundingClientRect().top <= b.getBoundingClientRect().bottom - 8)
   }
   // a new page starts at its top; the story opens again where it was left
   const settle = () => { if (box.current) { box.current.scrollTop = story ? left.current[id] || 0 : 0; look() } }
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // the panel grows while reading, so look again whenever its size changes
+  useEffect(() => { const o = new ResizeObserver(() => look()); o.observe(box.current); return () => o.disconnect() }) // eslint-disable-line
+  // turn the page: bring the first paragraph that is not fully in view to the top, so no line is ever skipped
+  const turn = () => {
+    const b = box.current, r = b.getBoundingClientRect(), low = r.bottom - 26
+    const p = [...b.querySelectorAll('[data-pillar]')].find((x) => x.getBoundingClientRect().bottom > low)
+    const far = p ? p.getBoundingClientRect().top - r.top - 20 : b.clientHeight
+    b.scrollTo({ top: b.scrollTop + (far > 60 ? far : b.clientHeight - 80), behavior: still ? 'auto' : 'smooth' })
+  }
+  const onNext = () => (!end ? turn() : does.done ? does.onForward() : does.onFinish())
   const go = (pillar) => {
     const b = box.current, p = [...b.querySelectorAll('[data-pillar]')].find((x) => x.dataset.pillar.includes(pillar))
     b.scrollTo({ top: b.scrollTop + p.getBoundingClientRect().top - b.getBoundingClientRect().top - 24, behavior: still ? 'auto' : 'smooth' })
@@ -199,6 +221,7 @@ export default function LessonPanel({ id, step, ...does }) {
           </motion.div>
         </AnimatePresence>
       </div>
+      {story && <Path l={l} end={end} onNext={onNext} onBack={does.onBack} />}
     </motion.section>
   )
 }

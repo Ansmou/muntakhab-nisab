@@ -30,6 +30,7 @@ export function useProgress() {
   }
   return {
     statusOf,
+    current: progress.current,
     isDone: (id) => statusOf(id) === 'completed',
     start: useCallback((id) => update((p) => (p.current === id ? p : { ...p, current: id })), [update]),
     complete: useCallback((id) => update((p) => ({

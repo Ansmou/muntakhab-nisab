@@ -12,6 +12,17 @@ export const lessons = data.lessons.map(filled)
 export const lessonsIn = (branchId) => lessons.filter((l) => l.branch === branchId)
 export const branchById = (id) => branches.find((b) => b.id === id)
 export const lessonById = (id) => (id === root.id ? root : lessons.find((l) => l.id === id))
+
+/** The course as one path: start at Al-Asr and follow each "opensNext". Lessons nobody points to come at the end. */
+export const path = (() => {
+  const way = []
+  for (let l = root; l && !way.includes(l); l = l.opensNext && lessonById(l.opensNext)) way.push(l)
+  return [...way, ...lessons.filter((l) => !way.includes(l))]
+})()
+export const placeOf = (id) => path.findIndex((l) => l.id === id) + 1
+export const after = (id) => path[placeOf(id)]
+export const before = (id) => path[placeOf(id) - 2]
+
 export const verseIn = (lesson, ref) => lesson.quranCrossRefs.find((r) => r.reference === ref)
 export const nameOf = (ref) => `${surahs[ref.split(':')[0] - 1]} ${ref}`
 export const readOnline = (ref) => `https://quran.com/${ref.replace(':', '/')}`

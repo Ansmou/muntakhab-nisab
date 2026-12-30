@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { STEPS, branchById, branches, lessonById, lessons, root } from './lib/lessons.js'
+import { STEPS, after, before, branchById, branches, lessonById, path, root } from './lib/lessons.js'
 import { branchPath, homePath, lessonPath, openingPath, useRoute } from './lib/route.js'
 import { useProgress } from './lib/progress.js'
 import { buildLayout } from './lib/layout.js'
@@ -72,7 +72,7 @@ export default function App() {
   const free = useMemo(() => {
     const top = route.view === 'branch' && !finished ? 104 : 58
     if (inLesson) return wide ? { x: 0, y: top, w: size.w - 560, h: size.h - top - 20 } : { x: 0, y: top, w: size.w, h: size.h * 0.4 - top - 4 }
-    const bottom = opening ? (wide ? 270 : 300) : finished ? (wide ? 150 : 200) : route.view === 'branch' ? 84 : 64
+    const bottom = opening ? (wide ? 270 : 300) : finished ? (wide ? 150 : 200) : route.view === 'branch' ? 84 : 112
     return { x: 0, y: top, w: size.w, h: size.h - top - bottom }
   }, [inLesson, opening, wide, size, finished, route.view])
 
@@ -81,8 +81,13 @@ export default function App() {
   const trail = names.map((label, i) => ({ label, go: () => move(i === 0 ? homePath() : i === 1 && route.branch ? branchPath(route.branch) : lessonPath(route.lesson)) }))
   if (lesson && route.step !== 'story') trail.push({ label: STEPS.find((s) => s.id === route.step).label })
 
-  const doneCount = lessons.filter((l) => isDone(l.id)).length
-  const last = finished && lessonById(finished.id), next = last?.opensNext && lessonById(last.opensNext)
+  // where the course goes on: the lesson that was open, or else the first one not finished
+  const doneCount = path.filter((l) => isDone(l.id)).length
+  const goOn = (progress.current && !isDone(progress.current) && lessonById(progress.current)) || path.find((l) => !isDone(l.id))
+  const carryOn = goOn
+    ? { label: goOn.id === root.id && !doneCount ? 'Start the course' : `Carry on: ${goOn.title}`, go: () => (goOn.id === root.id && !doneCount ? move(openingPath()) : openLesson(goOn.id)) }
+    : { label: 'Start again', go: () => move(openingPath()) }
+  const last = finished && lessonById(finished.id), next = last && after(last.id)
 
   return (
     <main className={`${wide ? 'wide' : ''} ${inLesson ? 'in-lesson' : ''}`}>
@@ -102,9 +107,13 @@ export default function App() {
           </motion.p>
         )}
         {route.view === 'home' && !finished && (
-          <motion.p key="hint" className="pointer-events-none fixed inset-x-0 bottom-7 m-0 text-center text-[17px] text-ink-2" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 1.6, duration: 1 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-            {doneCount ? `${doneCount} of ${lessons.length} lessons finished` : 'Touch a star to begin'}
-          </motion.p>
+          <motion.div key="hint" className="pointer-events-none fixed inset-x-0 bottom-6 z-10 flex flex-col items-center" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.9, duration: 0.8 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
+            <button className="big pointer-events-auto" onClick={carryOn.go}>{carryOn.label}</button>
+            <p className="m-0 mt-2 text-[16px] text-ink-2">{goOn ? (doneCount ? `${doneCount} of ${path.length} lessons finished` : 'Or touch any star') : 'You have finished every lesson'}</p>
+          </motion.div>
+        )}
+        {route.view === 'branch' && !finished && goOn && (
+          <motion.button key="carry-on" onClick={carryOn.go} className={`big carry-on fixed z-10 ${branches.findIndex((b) => b.id === route.branch) % 2 ? 'on-left' : ''}`} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.6 } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>{carryOn.label}</motion.button>
         )}
         {(inLesson || route.view === 'branch') && !finished && (
           <motion.button key="home" onClick={() => move(homePath())} aria-label="Zoom out, back to Al-Asr" className={`home-button fixed ${branches.findIndex((b) => b.id === route.branch) % 2 ? 'on-right' : ''} z-10 flex min-h-11 items-center gap-2.5 rounded-full text-[17px] text-ink`} initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.6 } }} exit={{ opacity: 0 }}>
@@ -113,20 +122,19 @@ export default function App() {
           </motion.button>
         )}
         {last && (
-          <motion.div key="finished" role="status" className="fixed inset-x-0 bottom-8 z-10 flex flex-col items-center gap-1 px-6 text-center" initial={{ opacity: 0, y: 20 }} animate={finished.arrived ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }}>
-            {finished.arrived && <>
-              <p className="font-title m-0 text-[22px]">{last.id === root.id ? 'The centre is lit' : `${last.title} now lights the way home`}</p>
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
-                {next && <button onClick={() => openLesson(next.id)} className="min-h-12 rounded-full bg-btn px-6 text-[18px] font-medium text-btn-ink">Next: {next.title}</button>}
-                <button onClick={() => move(homePath())} className="min-h-11 px-2 text-[17px] text-ink-2">Back to Al-Asr</button>
-              </div>
-            </>}
+          <motion.div key="finished" role="status" className="fixed inset-x-0 bottom-8 z-10 flex flex-col items-center gap-1 px-6 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }} transition={{ duration: 0.5 }}>
+            <p className="font-title m-0 min-h-[27px] text-[22px] [text-wrap:balance]" style={{ opacity: finished.arrived ? 1 : 0, transition: 'opacity .7s' }}>{!next ? 'You have walked the whole path' : last.id === root.id ? 'The centre is lit' : `${last.title} now lights the way home`}</p>
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+              {next && <button onClick={() => openLesson(next.id)} className="big">Next: {next.title}</button>}
+              <button onClick={() => move(homePath())} className={next ? 'min-h-11 px-2 text-[17px] text-ink-2' : 'big'}>Back to Al-Asr</button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
       <AnimatePresence>
-        {inLesson && <LessonPanel key="panel" id={route.lesson} step={route.step} done={isDone(route.lesson)} onStep={setStep} onClose={close} onFinish={finish} onOpening={() => move(openingPath())} onReopen={() => reopen(route.lesson)} onOpenNext={() => openLesson(lesson.opensNext)} />}
+        {inLesson && <LessonPanel key="panel" id={route.lesson} step={route.step} done={isDone(route.lesson)} onStep={setStep} onClose={close} onFinish={finish} onOpening={() => move(openingPath())} onReopen={() => reopen(route.lesson)} onForward={() => (after(route.lesson) ? openLesson(after(route.lesson).id) : move(homePath()))}
+          onBack={() => (before(route.lesson) ? openLesson(before(route.lesson).id) : move(openingPath()))} />}
       </AnimatePresence>
       <AnimatePresence>
         {searching && <Search key="search" isDone={isDone} onClose={() => setSearching(false)} onOpen={(id) => { setSearching(false); openLesson(id) }} />}

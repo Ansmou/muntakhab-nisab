@@ -80,16 +80,20 @@ svg text.ar { font-family: var(--font-arabic); }
 .panel { left: 0; right: 0; bottom: 0; height: 60%; border-radius: 28px 28px 0 0; border-top-width: 1px; transition: height .4s cubic-bezier(.3, 0, .1, 1); }
 .panel.reading { height: calc(100% - 64px); }
 .panel-top { padding: 8px 26px 0; }
-.panel-body { padding: 14px 26px max(36px, env(safe-area-inset-bottom)); mask-image: linear-gradient(transparent, #000 14px calc(100% - 26px), transparent); }
+.panel-body { padding: 14px 26px 36px; mask-image: linear-gradient(transparent, #000 14px calc(100% - 26px), transparent); }
+.panel-foot { padding: 10px 26px max(14px, env(safe-area-inset-bottom)); }
+.carry-on { right: 18px; bottom: max(22px, env(safe-area-inset-bottom)); }
+.carry-on.on-left { right: auto; left: 18px; }
+main:not(.wide) .home-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .opening { padding: 0 24px max(26px, env(safe-area-inset-bottom)); }
 .branch-words { top: calc(max(10px, env(safe-area-inset-top)) + 52px); }
 .home-button { left: 18px; bottom: max(24px, env(safe-area-inset-bottom)); }
 .home-button.on-right { left: auto; right: 18px; }
 .in-lesson .home-button { left: 18px; right: auto; bottom: calc(60% + 10px); }
-.in-lesson .home-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .wide .panel, .wide .panel.reading { left: auto; top: 0; width: 560px; height: auto; border-radius: 0; border-top-width: 0; border-left-width: 1px; }
 .wide .panel-top { padding: 14px 56px 0; }
 .wide .panel-body { padding: 20px 56px 48px; }
+.wide .panel-foot { padding: 12px 56px 18px; }
+.wide .carry-on, .wide .carry-on.on-left { right: 24px; left: auto; bottom: 24px; }
 .wide .home-button, .wide.in-lesson .home-button { left: 24px; right: auto; bottom: 24px; }
-.wide.in-lesson .home-button span { position: static; width: auto; height: auto; clip-path: none; }
 .wide.in-lesson .bar { right: 560px; }

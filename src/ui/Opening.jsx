@@ -34,9 +34,9 @@ export default function Opening({ beat, onBeat, onClose, onRead }) {
       </div>
       <div className="flex items-center justify-center gap-x-5">
         {last
-          ? <button onClick={onRead} className="min-h-12 px-2 text-[17px] whitespace-nowrap text-ink-2">Read its story</button>
+          ? <button onClick={onClose} className="min-h-12 px-2 text-[17px] whitespace-nowrap text-ink-2">Open the map</button>
           : <button onClick={onClose} className="min-h-12 px-2 text-[17px] text-ink-2">Skip</button>}
-        <button onClick={() => (last ? onClose() : onBeat(beat + 1))} className="min-h-12 rounded-full bg-btn px-7 text-[18px] font-medium whitespace-nowrap text-btn-ink transition-transform active:scale-95">{last ? 'Open the map' : 'Next'}</button>
+        <button onClick={() => (last ? onRead() : onBeat(beat + 1))} className="min-h-12 rounded-full bg-btn px-7 text-[18px] font-medium whitespace-nowrap text-btn-ink transition-transform active:scale-95">{last ? 'Next: the story' : 'Next'}</button>
       </div>
     </motion.section>
   )

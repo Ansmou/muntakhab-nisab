@@ -2,7 +2,7 @@
 
 A star map for studying the Qur'an through Dr. Israr Ahmed's Muntakhab Nisab. Everything grows out of Surah Al-Asr.
 
-The first visit opens with the surah read phrase by phrase, and each branch grows out of its own words. Every lesson is one story to read from top to bottom. The key words, verses, hadith and scholars are there for a closer look.
+The first visit opens with the surah read phrase by phrase, and each branch grows out of its own words. Every lesson is one story to read from top to bottom. One Next button walks through the whole course in its original order: it turns the pages of a story, then opens the next lesson. Home and each branch show "Carry on" for coming back later. The key words, verses, hadith and scholars are there for a closer look.
 
 **To open it:** https://ansmou.github.io/muntakhab-nisab/
 
@@ -31,11 +31,11 @@ The star, its line, its number, search, the lesson count and the breadcrumb all 
 | `story` | The lesson itself, one entry per paragraph. Link a verse with `[words to touch](3:92)`, and list that verse in `quranCrossRefs` too. |
 | `pillar` | Which words of Al-Asr light up while that paragraph is read: `iman`, `amal`, `haqq`, `sabr`, or several with spaces between. Leave it out for none. |
 | `quranCrossRefs` | Every verse in the lesson, with `why` it is there. If the verse is already in `src/data/verses.json`, its number is enough. If not, add `arabic` and `english`. |
-| `opensNext` | The `id` of the lesson that follows, or `""` |
+| `opensNext` | The `id` of the lesson that follows in the course, or `""` for the last one. The Next button and the numbers on the stars follow this. |
 | `urdu` | Leave `""` until the Urdu version is built |
 | `reviewed` | `true` once a scholar has checked it. This removes the "Draft" line. |
 
-The order of lessons in the file is the order of stars on the branch. When you add a lesson at the end, also put its `id` in `opensNext` of the lesson before it.
+The order of lessons in the file is the order of stars on the branch. A new lesson also needs a place in the course: put its `id` in `opensNext` of the lesson before it, and the lesson after it in its own `opensNext`. If you forget, the build tells you.
 
 ## Commands
 

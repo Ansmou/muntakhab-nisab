@@ -1,6 +1,6 @@
 // Works out where every star sits, for tall (phone) and wide screens.
 // Positions are in map units, with Al-Asr at 0,0.
-import { branches, lessonsIn, root } from './lessons.js'
+import { branches, lessonsIn, placeOf, root } from './lessons.js'
 
 const CORNERS = [[-1, -1], [1, -1], [-1, 1], [1, 1]]
 const pt = (p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`
@@ -28,7 +28,7 @@ export function buildLayout(wide) {
       const p = wide
         ? { x: home.x + sx * (200 + n * 185), y: home.y + (odd ? -75 : 75), r: 19, label: odd ? 'above' : 'below' }
         : { x: home.x - sx * (odd ? -92 : 92), y: home.y + sy * (118 + n * 104), r: 17, label: (home.x - sx * (odd ? -92 : 92)) > home.x ? 'left' : 'right' }
-      p.n = n + 1
+      p.n = placeOf(l.id) // its place in the course, not on the branch
       at[l.id] = p
       const a = [at[prev].x, at[prev].y], c = [p.x, p.y]
       lines[l.id] = { from: prev, ...(wide ? arc(a, c, (odd ? -0.14 : 0.14) * sx) : bend(a, c)) }

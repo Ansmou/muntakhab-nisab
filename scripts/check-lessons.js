@@ -47,5 +47,9 @@ for (const l of all) {
   if (!l.explanation?.scholars?.length) say(l, '"explanation" needs at least one scholar')
   else l.explanation.scholars.forEach((s, i) => ['name', 'says', 'source'].forEach((f) => { if (!s[f]?.trim?.()) say(l, `scholar number ${i + 1}: "${f}" is empty`) }))
 }
+// the Next button follows "opensNext" from Al-Asr, so the lessons must form one unbroken path
+const way = []
+for (let l = data.root; l; l = all.find((x) => x.id === l.opensNext)) { if (way.includes(l)) { say(l, `the course goes round in a circle here. Check "opensNext" of ${way.at(-1).id}`); break } way.push(l) }
+for (const l of all) if (!way.includes(l)) say(l, `the Next button never reaches this lesson. Put "${l.id}" in "opensNext" of the lesson before it`)
 if (problems.length) { console.error(`${problems.length} thing(s) to fix in lessons.json:\n- ${problems.join('\n- ')}`); process.exit(1) }
 console.log(`lessons.json is fine: Al-Asr and ${data.lessons.length} lessons.`)

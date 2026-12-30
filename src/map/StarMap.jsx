@@ -168,7 +168,7 @@ export default function StarMap({ layout, route, finished, size, free, theme, st
             {travelling && <TravellingLight key={finished.id} d={wayHomePath(layout, finished.id)} onArrive={onArrive} />}
           </AnimatePresence>
 
-          <g className="star" {...press(() => onLesson(root.id))} aria-label={`${root.title}, the centre, ${statusWords[status(root.id)]}`}>
+          <g className="star" style={{ opacity: !wide && route.view === 'branch' && !finished ? 0.16 : 1, transition: 'opacity .7s' }} {...press(() => onLesson(root.id))} aria-label={`${root.title}, the centre, ${statusWords[status(root.id)]}`}>
             <Glow r={at[root.id].r * 2.5} className="breathing" />
             <AnimatePresence>
               {finished?.arrived && <motion.g key="arrive" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1.5, opacity: [0, 1, 0.35] }} exit={{ opacity: 0 }} transition={{ duration: 1.6, ease: 'easeOut' }}><Glow r={at[root.id].r * 2.6} /></motion.g>}

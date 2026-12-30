@@ -10,9 +10,12 @@ const shots = fileURLToPath(new URL('../test-shots/', import.meta.url))
 fs.mkdirSync(shots, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome' })
 const failures = []
+const all = [data.root, ...data.lessons], ORDER = []
+for (let l = data.root; l; l = all.find((x) => x.id === l.opensNext)) ORDER.push(l.id)
 const STEPS = ['Key words', 'Every verse', 'Hadith', 'The scholars']
 
 async function run(name, options, theme, body, { first = false } = {}) {
+  if (process.argv[2] && !new RegExp(process.argv[2]).test(name)) return // e.g. node scripts/test-app.js walk
   const context = await browser.newContext(options), page = await context.newPage()
   const ok = (cond, what) => { if (!cond) { failures.push(`${name}: ${what}`); console.log(`  FAIL ${name}: ${what}`) } }
   page.on('pageerror', (e) => ok(false, `page error: ${e.message}`))
@@ -37,6 +40,57 @@ const fits = (page) => page.evaluate(() => {
   return bad.join('; ')
 })
 const labelsInside = (page) => page.evaluate(() => [...document.querySelectorAll('svg .star-label text, svg .star text')].filter((t) => { let o = 1; for (let n = t; n && n.style; n = n.parentElement) o *= +getComputedStyle(n).opacity; const r = t.getBoundingClientRect(); return o > 0.6 && ((r.left < 0 && r.right > 0) || (r.right > innerWidth && r.left < innerWidth) || (r.top < 0 && r.bottom > 0)) }).map((t) => t.textContent).join(', '))
+
+const next = (page) => page.locator('.panel-foot .big')
+// click Next to the end of the open story. Returns the paragraphs that were never fully on screen.
+const readOn = async (page) => {
+  const seen = new Set(), look = async () => (await page.evaluate(() => { const b = document.querySelector('.panel-body').getBoundingClientRect(); return [...document.querySelectorAll('.panel [data-pillar]')].map((p, i) => { const r = p.getBoundingClientRect(); return [i, r.top - b.top, r.bottom - b.top, b.height] }) }))
+  const lines = {}
+  for (let n = 0; n < 40; n++) {
+    for (const [i, top, bottom, h] of await look()) { // which part of each paragraph is in view
+      const from = Math.max(0, -top), to = Math.min(bottom - top, h - top)
+      if (to > from) { const part = (lines[i] ??= []); part.push([from, to]); part.sort((a, b) => a[0] - b[0]); let at = 0; for (const [f, t] of part) if (f <= at + 1) at = Math.max(at, t); if (at >= bottom - top - 2) seen.add(i) }
+    }
+    if ((await next(page).innerText()) !== 'Next') break
+    await next(page).click(); await page.waitForTimeout(650)
+  }
+  return (await look()).map((x) => x[0]).filter((i) => !seen.has(i))
+}
+// the whole course with nothing but the Next button
+const walk = async ({ page, ok, shot }) => {
+  await page.waitForTimeout(1200)
+  for (let i = 0; i < 6; i++) { await page.getByRole('button', { name: 'Next', exact: true }).click(); await page.waitForTimeout(150) }
+  await page.getByRole('button', { name: 'Next: the story' }).click(); await page.waitForTimeout(900)
+  for (const [i, id] of ORDER.entries()) {
+    const l = all.find((x) => x.id === id)
+    ok(page.url().includes(id), `lesson ${i + 1} should be ${id}, but it is ${page.url().split('#')[1]}`)
+    ok((await page.locator('.panel-foot').innerText()).includes(`${i + 1} of ${ORDER.length}`), `${id} shows its place in the course`)
+    const missed = await readOn(page); ok(!missed.length, `${id}: Next skipped part of paragraph ${missed.map((x) => x + 1)}`)
+    const after = all.find((x) => x.id === ORDER[i + 1])
+    ok((await next(page).innerText()) === (after ? `Next: ${after.title}` : 'Finish the course'), `${id}: Next names what follows, not "${await next(page).innerText()}"`)
+    if (i === 1) await shot('end-of-story')
+    await next(page).click(); await page.waitForTimeout(500)
+    if (after) { if (i === 1) { await page.waitForTimeout(700); await shot('between') } await page.locator('[role=status] .big').click(); await page.waitForTimeout(900) }
+    ok(await page.evaluate((id) => id in JSON.parse(localStorage.getItem('muntakhab-progress-v1')).completed, id), `${l.id} is saved as finished`)
+  }
+  await page.waitForTimeout(4200); await shot('the-end')
+  ok(await page.getByText('You have walked the whole path').isVisible(), 'the course has an ending')
+  await page.locator('[role=status] .big').click(); await page.waitForTimeout(1800); await shot('all-done')
+  ok(await page.getByText('You have finished every lesson').isVisible(), 'home shows that everything is finished')
+}
+const carryOn = async ({ page, ok, shot }) => {
+  await page.waitForTimeout(2300); await shot('home')
+  await page.getByRole('button', { name: 'Start the course' }).click(); await page.waitForTimeout(700); ok(page.url().endsWith('#/begin/1'), 'Start the course plays the opening')
+  await page.evaluate(() => { location.hash = '#/amal/luqman' }); await page.waitForTimeout(900)
+  await page.reload(); await page.evaluate(() => { location.hash = '#/' }); await page.waitForTimeout(1600)
+  await page.getByRole('button', { name: 'Carry on: Luqman' }).click(); await page.waitForTimeout(900); ok(page.url().includes('luqman'), 'Carry on returns to the lesson that was open')
+  await page.locator('.panel-foot button').first().click(); await page.waitForTimeout(900); ok(page.url().includes('ayat-al-birr'), 'the back arrow goes to the lesson before')
+  for (const b of data.branches) {
+    await page.evaluate((b) => { location.hash = `#/${b}` }, b.id); await page.waitForTimeout(2600)
+    const clash = await page.evaluate(() => { const a = document.querySelector('.carry-on').getBoundingClientRect(); return [document.querySelector('.home-button'), ...document.querySelectorAll('.star-label text')].filter((x) => { const r = x.getBoundingClientRect(); return r.left < a.right && r.right > a.left && r.top < a.bottom && r.bottom > a.top }).map((x) => x.textContent).join(', ') })
+    ok(!clash, `${b.id}: Carry on covers ${clash}`); await shot(`branch-${b.id}`)
+  }
+}
 
 const journey = (small) => async ({ page, ok, shot }) => {
   await page.waitForTimeout(2600)
@@ -73,13 +127,13 @@ const journey = (small) => async ({ page, ok, shot }) => {
     await page.getByRole('button', { name: 'Back to the story' }).click(); await page.waitForTimeout(700)
   }
   ok(await page.locator('.panel-body').evaluate((b) => b.scrollTop) > 100, 'the story opens again where it was left')
-  await page.getByRole('button', { name: 'Finish lesson' }).click()
+  await readOn(page); await next(page).click()
   await page.waitForTimeout(2300); await shot('9-light')
   await page.waitForTimeout(3000); await shot('10-arrived')
   ok(await page.getByText('An-Nur now lights the way home').isVisible(), 'finishing lights the way home')
   await page.getByRole('button', { name: 'Back to Al-Asr', exact: true }).click()
   await page.waitForTimeout(2000)
-  ok(await page.getByText(`1 of ${data.lessons.length} lessons finished`).isVisible(), 'home counts the finished lesson')
+  ok(await page.getByText(`1 of ${all.length} lessons finished`).isVisible(), 'home counts the finished lesson')
   await shot('11-home-lit')
   ok(await page.locator('svg > g > g > path').count() === 4, 'only the four branch lines are left at home')
   await page.reload(); await page.waitForTimeout(1500)
@@ -159,7 +213,7 @@ const opening = async ({ page, ok, shot }) => {
     await shot(`beat-${i + 1}`)
     await page.getByRole('button', { name: i < 6 ? 'Next' : 'Open the map', exact: true }).click()
   }
-  await page.waitForTimeout(900); ok(await page.getByText('Touch a star to begin').isVisible(), 'the opening ends at the map')
+  await page.waitForTimeout(1200); ok(await page.getByRole('button', { name: 'Start the course' }).isVisible(), 'the opening can end at the map')
   await page.reload(); await page.waitForTimeout(700); ok(!page.url().includes('begin'), 'it does not play again by itself')
   await page.evaluate(() => { location.hash = '#/al-asr' }); await page.waitForTimeout(1000)
   await page.getByRole('button', { name: 'Watch the map grow' }).click(); await page.waitForTimeout(500)
@@ -173,15 +227,16 @@ const keyboard = async ({ page, ok }) => {
   ok(await page.evaluate(() => document.activeElement?.tagName === 'H2'), 'focus moves into the lesson')
   await page.locator('.ref').first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(400)
   ok(await page.locator('.panel [data-open]').count() === 1, 'a linked verse opens with the keyboard')
-  await page.getByRole('button', { name: 'Finish lesson' }).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500)
+  for (let i = 0; i < 30 && (await next(page).innerText()) === 'Next'; i++) { await next(page).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(80) }
+  await next(page).focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(500)
   ok(await page.getByText('Fussilat now lights the way home').isVisible(), 'finishing works with motion turned off')
   await page.evaluate(() => { location.hash = '#/al-asr' }); await page.waitForTimeout(700)
-  await page.getByRole('button', { name: 'Finish lesson' }).click(); await page.waitForTimeout(500)
+  await readOn(page); await next(page).click(); await page.waitForTimeout(500)
   ok(await page.getByText('The centre is lit').isVisible(), 'Al-Asr itself can be finished')
 }
 
 const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }
-const all = [data.root, ...data.lessons], half = Math.ceil(all.length / 2)
+const half = Math.ceil(all.length / 2)
 await Promise.all([
   run('phone-dark', phone, 'night', journey(true)),
   run('desktop-light', { viewport: { width: 1440, height: 900 } }, 'day', journey(false)),
@@ -189,6 +244,9 @@ await Promise.all([
   run('lessons-b', { ...phone, viewport: { width: 360, height: 640 } }, 'night', everyLesson(all.slice(half))),
   run('opening-phone', { ...phone, viewport: { width: 360, height: 640 } }, 'night', opening, { first: true }),
   run('opening-desktop', { viewport: { width: 1280, height: 720 } }, 'day', opening, { first: true }),
+  run('walk-phone', { ...phone, viewport: { width: 360, height: 640 } }, 'night', walk, { first: true }),
+  run('walk-desktop', { viewport: { width: 1280, height: 720 } }, 'day', walk, { first: true }),
+  run('carry-on', { ...phone, viewport: { width: 360, height: 640 } }, 'day', carryOn),
   run('keyboard', { viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }, 'night', keyboard),
 ])
 await browser.close()
